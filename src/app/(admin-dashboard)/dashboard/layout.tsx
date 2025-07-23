@@ -1,5 +1,5 @@
-import AdminDashboardFooter from "@/layouts/dashboard-admin/AdminDashboardFooter";
-import AdminDashboardNavbar from "@/layouts/dashboard-admin/AdminDashboardNavbar";
+import AdminDashboardFooter from "@/layouts/dashboard-admin/admin-dashboard-footer";
+import AdminDashboardNavbar from "@/layouts/dashboard-admin/admin-dashboard-navbar";
 
 interface IProps {
   children: React.ReactNode;

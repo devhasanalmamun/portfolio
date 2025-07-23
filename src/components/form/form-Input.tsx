@@ -1,6 +1,6 @@
 import React from "react";
 
-import FormItem from "@/components/form/FormItem";
+import FormItem from "@/components/form/form-item";
 import { cn } from "@/lib/utils";
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {

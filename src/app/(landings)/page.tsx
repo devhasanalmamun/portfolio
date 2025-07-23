@@ -1,7 +1,7 @@
-import FormInput from "@/components/form/FormInput";
+import FormInput from "@/components/form/form-Input";
 import { Button } from "@/components/ui/Button";
-
 import Heading from "@/components/ui/Heading";
+
 import Hero from "@/partials/homepage/hero-section";
 
 export default function Home() {

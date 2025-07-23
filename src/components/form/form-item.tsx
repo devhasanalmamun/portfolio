@@ -1,4 +1,4 @@
-import FormErrorPartial from "@/components/form/partials/FormError";
+import FormErrorPartial from "@/components/form/partials/form-error";
 import { Label } from "@/components/form/partials/Label";
 
 interface IProps {

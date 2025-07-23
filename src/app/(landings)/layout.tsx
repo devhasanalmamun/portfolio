@@ -1,5 +1,5 @@
-import AppFooter from "@/layouts/landings/AppFooter";
-import AppNavbar from "@/layouts/landings/AppNavbar";
+import AppFooter from "@/layouts/landings/app-footer";
+import AppNavbar from "@/layouts/landings/app-navbar";
 
 interface IProps {
   children: React.ReactNode;
