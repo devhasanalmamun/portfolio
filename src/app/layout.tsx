@@ -14,7 +14,7 @@ interface IProps {
 export default function RootLayout(props: IProps) {
   return (
     <html lang="en">
-      <body>{props.children}</body>
+      <body className="h-[100vh] bg-gray-50">{props.children}</body>
     </html>
   );
 }

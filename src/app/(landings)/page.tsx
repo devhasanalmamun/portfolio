@@ -1,6 +1,6 @@
 import FormInput from "@/components/form/form-Input";
-import { Button } from "@/components/ui/Button";
-import Heading from "@/components/ui/Heading";
+import { Button } from "@/components/ui/button";
+import Heading from "@/components/ui/heading";
 
 import Hero from "@/partials/homepage/hero-section";
 

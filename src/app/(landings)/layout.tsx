@@ -1,4 +1,3 @@
-import AppFooter from "@/layouts/landings/app-footer";
 import AppNavbar from "@/layouts/landings/app-navbar";
 
 interface IProps {
@@ -8,9 +7,8 @@ interface IProps {
 export default function AppLayout(props: IProps) {
   return (
     <>
-      <AppNavbar />
       <main>{props.children}</main>
-      <AppFooter />
+      <AppNavbar />
     </>
   );
 }
