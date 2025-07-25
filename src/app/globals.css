@@ -3,30 +3,16 @@
 
 @theme {
   --color-primary: var(--primary);
+
+  --font-ubuntu: var(--ubuntu);
+  --font-roboto: var(--roboto);
+  --font-quicksand: var(--quicksand);
 }
 
 :root {
-  --font-roboto: "Roboto", sans-serif;
-  --font-ubuntu: "Ubuntu", sans-serif;
-  --font-quicksand: "Quicksand", sans-serif;
+  --ubuntu: "Ubuntu", sans-serif;
+  --roboto: "Roboto", sans-serif;
+  --quicksand: "Quicksand", sans-serif;
 
   --primary: #05a8d4;
-}
-
-@layer utilities {
-  .font-roboto {
-    font-family: var(--font-roboto);
-  }
-
-  .font-ubuntu {
-    font-family: var(--font-ubuntu);
-  }
-
-  .font-quicksand {
-    font-family: var(--font-quicksand);
-  }
-
-  .primary {
-    color: var(--primary);
-  }
 }
