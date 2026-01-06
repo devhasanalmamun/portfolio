@@ -1,5 +1,5 @@
 import FormErrorPartial from "@/components/form/partials/form-error";
-import { Label } from "@/components/form/partials/Label";
+import { Label } from "@/components/form/partials/label";
 
 interface IProps {
   children?: React.ReactNode;

@@ -12,11 +12,11 @@ export default function Home() {
       <Heading variant="h2">Sub Title</Heading>
       <Button variant="secondary">Submit</Button>
 
-      <p className="text-4xl font-ubuntu font-normal">Whereas disregard and contempt for human rights have resulted</p>
+      <p className="text-4xl font-ubuntu font-normal text-gray-900">Whereas disregard and contempt for human rights have resulted</p>
 
-      <p className="text-4xl font-roboto">Whereas disregard and contempt for human rights have resulted</p>
+      <p className="text-4xl font-roboto text-gray-900">Whereas disregard and contempt for human rights have resulted</p>
 
-      <p className="text-4xl">Whereas disregard and contempt for human rights have resulted</p>
+      <p className="text-4xl text-gray-900">Whereas disregard and contempt for human rights have resulted</p>
 
       <form>
         <FormInput label="Email" type="email" required />

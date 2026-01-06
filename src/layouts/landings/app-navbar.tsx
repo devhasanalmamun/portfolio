@@ -41,7 +41,7 @@ export default function AppNavbar() {
               )}
             >
               {React.createElement(link.icon, { className: "text-primary w-4 h-4" })}
-              <Link href={link.href}>{link.label}</Link>
+              <Link href={link.href} className="text-gray-900">{link.label}</Link>
             </li>
           ))}
         </ul>

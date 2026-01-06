@@ -29,7 +29,7 @@ const FormInput = React.forwardRef<HTMLInputElement, InputProps>(
         <div className="relative">
           <input
             className={cn(
-              "peer flex w-full rounded-md border border-gray-300 bg-white text-sm text-gray-600 px-4 py-3.5 outline-none transition-all duration-500 placeholder:text-gray-400 disabled:cursor-not-allowed disabled:opacity-50",
+              "peer flex w-full rounded-md border border-gray-300 bg-white text-sm text-gray-900 px-4 py-3.5 outline-none transition-all duration-500 placeholder:text-gray-400 disabled:cursor-not-allowed disabled:opacity-50",
               className
             )}
             id={props.name}

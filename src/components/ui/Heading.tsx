@@ -4,7 +4,7 @@ import React from "react";
 
 import { cn } from "@/lib/utils";
 
-const headingVariants = cva("font-poppins", {
+const headingVariants = cva("font-poppins text-gray-900", {
   variants: {
     variant: {
       h1: "text-[38px] font-bold leading-[1.4]",
