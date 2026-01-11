@@ -1,54 +1,40 @@
-'use client'
-
-import { GalleryThumbnailsIcon, PhoneIcon, UserIcon } from 'lucide-react'
-import { usePathname } from 'next/navigation'
-import Image from 'next/image'
-import Link from 'next/link'
-import React from 'react'
-
 import { cn } from '@/lib/utils'
+import Link from 'next/link'
 
-const navLinksLeftSide = [
-  { href: '/portfolio', label: 'Portfolio', icon: GalleryThumbnailsIcon },
-  { href: '/about-me', label: 'About me', icon: UserIcon },
+const pages = [
+  { href: '/', name: '_hello' },
+  { href: '/about', name: '_about-me' },
+  { href: '/projects', name: '_projects' },
 ]
 
-const navLinksRightSide = [{ href: '/contact-me', label: 'Contact me', icon: PhoneIcon }]
-
 export default function AppNavbar() {
-  const pathname = usePathname()
-
   return (
-    <section className="font-poppoins shadow-md">
-      <nav className="mx-auto flex min-w-2xl items-center justify-between rounded-2xl border border-gray-200 bg-white p-4 text-slate-800">
-        <Link href="/" className="flex items-center gap-2">
-          <Image
-            src="/assets/images/logo-hasan.png"
-            alt="logo"
-            loading="lazy"
-            width={100}
-            height={100}
-            className="w-20 cursor-pointer"
-          />
+    <nav className="flex items-center justify-between border-b border-theme-stroke">
+      <div className="flex items-center">
+        <Link href="/" className="w-72 px-6">
+          Hasan Al Mamun
         </Link>
-
-        <ul className="flex gap-4">
-          {navLinksLeftSide.map((link) => (
+        <ul className="flex items-center">
+          {pages.map((page, index) => (
             <li
-              key={link.label}
+              key={index}
               className={cn(
-                'flex items-center gap-1 font-medium transition-all duration-150 hover:scale-[1.05]',
-                pathname === link.href && 'scale-[1.05] font-semibold',
+                'cursor-pointer border-l border-theme-stroke p-4 transition-colors duration-300 hover:border-l-primary hover:text-theme-heading-foreground',
+                pages.length - 1 === index && 'border-r',
               )}
             >
-              {React.createElement(link.icon, { className: 'text-primary w-4 h-4' })}
-              <Link href={link.href} className="text-gray-900">
-                {link.label}
-              </Link>
+              <Link href={page.href}>{page.name}</Link>
             </li>
           ))}
         </ul>
-      </nav>
-    </section>
+      </div>
+
+      <Link
+        href="/contact"
+        className="flex items-center gap-2.5 border-l border-theme-stroke p-4 transition-colors duration-300 hover:border-l-primary hover:text-theme-heading-foreground"
+      >
+        _contact-me
+      </Link>
+    </nav>
   )
 }
