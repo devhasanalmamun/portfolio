@@ -1,0 +1,5 @@
+export { default as IconLinkedin } from '@/components/icons/icon-linkedin'
+export { default as IconFacebook } from '@/components/icons/icon-facebook'
+export { default as IconGithub } from '@/components/icons/icon-github'
+export { default as IconCall } from '@/components/icons/icon-call'
+export { default as IconX } from '@/components/icons/icon-x'
