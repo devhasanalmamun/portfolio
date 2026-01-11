@@ -5,6 +5,7 @@
   --fira-code: 'Fira Code', monospace, sans-serif;
 
   --primary: #ffb86a;
+  --primary-hover: #ffd6a7;
   --primary-inverted: #020618;
 
   --theme-stroke: #314158;
@@ -38,6 +39,7 @@
   --font-fira-code: var(--fira-code);
 
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-inverted: var(--primary-inverted);
 
   --color-theme-stroke: var(--theme-stroke);
