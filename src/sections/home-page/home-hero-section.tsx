@@ -3,6 +3,7 @@ import SyntaxHighlighter from 'react-syntax-highlighter'
 import { DownloadIcon } from 'lucide-react'
 import Link from 'next/link'
 
+import SnakeGame from '@/components/snake-game/snake-game'
 import Typewriter from '@/components/ui/typewriter'
 import { Button } from '@/components/ui/button'
 import Heading from '@/components/ui/heading'
@@ -66,9 +67,7 @@ export default function HomeHeroSection() {
       </div>
 
       <div className="col-span-6 justify-self-end">
-        <Heading variant="h1" className="mb-2">
-          Hasan Al Mamun
-        </Heading>
+        <SnakeGame />
       </div>
     </div>
   )
