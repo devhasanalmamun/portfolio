@@ -29,7 +29,7 @@ export default function FoodCounter(props: IProps) {
                   key={index}
                   className={cn(
                     'h-4 w-4 rounded-full',
-                    index < props.count
+                    index >= props.count
                       ? 'bg-teal-500 shadow-[0_0_8px_#6fffd2]'
                       : 'bg-teal-700 shadow-[0_0_8px_#314158]',
                   )}
