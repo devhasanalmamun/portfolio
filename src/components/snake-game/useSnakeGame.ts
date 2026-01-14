@@ -12,31 +12,33 @@ function getRandomPoint(): Point {
   }
 }
 
+const INITIAL_SNAKE: Point[] = [{ x: Math.floor(COLS / 2), y: Math.floor(ROWS / 2) }]
+
 export default function useSnakeGame() {
-  const [snake, setSnake] = useState<Point[]>([{ x: Math.floor(COLS / 2), y: Math.floor(ROWS / 2) }])
-  const [food, setFood] = useState<Point>(getRandomPoint)
+  // React state = UI // Rendering
+  const [snake, setSnake] = useState<Point[]>(INITIAL_SNAKE)
+  const [food, setFood] = useState<Point>(() => getRandomPoint())
   const [isRunning, setIsRunning] = useState(false)
   const [score, setScore] = useState(0)
 
-  const snakeRef = useRef<Point[]>(snake)
-  const directionRef = useRef<Direction>('UP')
+  // Refs = game engine state
+  const snakeRef = useRef<Point[]>(INITIAL_SNAKE)
   const foodRef = useRef(food)
+  const directionRef = useRef<Direction>('UP')
   const runningRef = useRef(false)
-
-  foodRef.current = food
-  snakeRef.current = snake
 
   function startGame() {
     const newFood = getRandomPoint()
+    foodRef.current = newFood
 
-    setSnake([{ x: Math.floor(COLS / 2), y: Math.floor(ROWS / 2) }])
+    snakeRef.current = INITIAL_SNAKE
+    directionRef.current = 'UP'
+    runningRef.current = true
+
+    setSnake(INITIAL_SNAKE)
     setFood(newFood)
     setIsRunning(true)
     setScore(0)
-
-    foodRef.current = newFood
-    directionRef.current = 'UP'
-    runningRef.current = true
   }
 
   function endGame() {
@@ -44,8 +46,8 @@ export default function useSnakeGame() {
     runningRef.current = false
   }
 
-  function getNextHead(head: Point, direction: Direction) {
-    switch (direction) {
+  function getNextHead(head: Point, dir: Direction) {
+    switch (dir) {
       case 'UP':
         return { x: head.x, y: head.y - 1 }
       case 'DOWN':
