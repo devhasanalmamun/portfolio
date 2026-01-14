@@ -1,6 +1,6 @@
 'use client'
 
-import { KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { COLS, ROWS, SNAKE_SPEED } from '@/components/snake-game/game-config'
 import { Direction, Point } from '@/components/snake-game/types'
@@ -18,11 +18,13 @@ export default function useSnakeGame() {
   const [isRunning, setIsRunning] = useState(false)
   const [score, setScore] = useState(0)
 
+  const snakeRef = useRef<Point[]>(snake)
   const directionRef = useRef<Direction>('UP')
   const foodRef = useRef(food)
   const runningRef = useRef(false)
 
   foodRef.current = food
+  snakeRef.current = snake
 
   function startGame() {
     const newFood = getRandomPoint()
@@ -58,36 +60,35 @@ export default function useSnakeGame() {
   const updateGame = useCallback(() => {
     if (!runningRef.current) return
 
-    setSnake((prev) => {
-      const head = prev[0]
-      const nextHead = getNextHead(head, directionRef.current)
+    const prevSnake = snakeRef.current
+    const head = prevSnake[0]
+    const nextHead = getNextHead(head, directionRef.current)
 
-      // Check if the snake hits the wall
-      if (nextHead.x < 0 || nextHead.x >= COLS || nextHead.y < 0 || nextHead.y >= ROWS) {
-        endGame()
-        return prev
-      }
+    // Check if the snake hits the wall
+    if (nextHead.x < 0 || nextHead.x >= COLS || nextHead.y < 0 || nextHead.y >= ROWS) {
+      endGame()
+    }
 
-      // Check if the snake hits itself
-      if (prev.some((point) => point.x === nextHead.x && point.y === nextHead.y)) {
-        endGame()
-        return prev
-      }
+    // Check if the snake hits itself
+    if (prevSnake.some((point) => point.x === nextHead.x && point.y === nextHead.y)) {
+      endGame()
+    }
 
-      const newSnake = [nextHead, ...prev]
+    const hasAteFood = nextHead.x === foodRef.current.x && nextHead.y === foodRef.current.y
+    const newSnake = [nextHead, ...prevSnake]
 
-      // Check if the snake eats the food
-      if (nextHead.x === foodRef.current.x && nextHead.y === foodRef.current.y) {
-        const newFood = getRandomPoint()
-        foodRef.current = newFood
-        setFood(newFood)
-        setScore((prev) => prev + 1)
-      } else {
-        newSnake.pop()
-      }
+    // If the snake didn't eat the food, remove the last segment
+    if (!hasAteFood) newSnake.pop()
 
-      return newSnake
-    })
+    snakeRef.current = newSnake
+    setSnake(newSnake)
+
+    if (hasAteFood) {
+      const newFood = getRandomPoint()
+      foodRef.current = newFood
+      setFood(newFood)
+      setScore((prev) => prev + 1)
+    }
   }, [food])
 
   // Update the game state every SNAKE_SPEED milliseconds
