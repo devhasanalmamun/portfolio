@@ -2,12 +2,14 @@
 
 import { useRef, useEffect } from 'react'
 
-import { ROWS, COLS, HEIGHT, WIDTH, CELL_SIZE } from '@/components/snake-game/game-config'
+import { HEIGHT, WIDTH, CELL_SIZE, SNAKE_SPEED } from '@/components/snake-game/game-config'
 import { Point } from '@/components/snake-game/types'
 
 interface IProps {
   snake: Point[]
   food: Point
+  previousSnake: Point[]
+  lastTick: number
 }
 
 export default function GameCanvas(props: IProps) {
@@ -25,10 +27,19 @@ export default function GameCanvas(props: IProps) {
     const draw = (timestamp?: number) => {
       ctx.clearRect(0, 0, WIDTH, HEIGHT)
 
-      // Draw snake
-      props.snake.forEach((p, i) => {
+      // Interpolation factor (0 -> 1)
+      const elapsed = timestamp! - props.lastTick
+      const alpha = Math.min(elapsed / SNAKE_SPEED, 1)
+
+      // Draw snake with interpolation
+      props.snake.forEach((segment, i) => {
+        const prev = props.previousSnake[i] ?? segment
+
+        const x = lerp(prev.x, segment.x, alpha)
+        const y = lerp(prev.y, segment.y, alpha)
+
         ctx.fillStyle = i === 0 ? 'green' : 'lightgreen'
-        ctx.fillRect(p.x * CELL_SIZE, p.y * CELL_SIZE, CELL_SIZE, CELL_SIZE)
+        ctx.fillRect(x * CELL_SIZE, y * CELL_SIZE, CELL_SIZE, CELL_SIZE)
       })
 
       // Draw food with pulsating effect
@@ -59,6 +70,12 @@ export default function GameCanvas(props: IProps) {
   )
 }
 
+// Convert grid position to pixel position
 function p(n: number) {
   return n * CELL_SIZE + CELL_SIZE / 2
+}
+
+// Linear interpolation
+function lerp(a: number, b: number, t: number) {
+  return a + (b - a) * t
 }

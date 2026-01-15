@@ -27,6 +27,10 @@ export default function useSnakeGame() {
   const directionRef = useRef<Direction>('UP')
   const runningRef = useRef(false)
 
+  // Refs for interpolation smooth rendering on the canvas
+  const previousSnakeRef = useRef<Point[]>(INITIAL_SNAKE)
+  const lastTickRef = useRef<number>(performance.now())
+
   function startGame() {
     const newFood = getRandomPoint()
     foodRef.current = newFood
@@ -61,6 +65,10 @@ export default function useSnakeGame() {
 
   const updateGame = useCallback(() => {
     if (!runningRef.current) return
+
+    // Interpolation smooth rendering on the canvas
+    previousSnakeRef.current = snakeRef.current
+    lastTickRef.current = performance.now()
 
     const prevSnake = snakeRef.current
     const head = prevSnake[0]
@@ -134,5 +142,7 @@ export default function useSnakeGame() {
     score,
     isRunning,
     startGame,
+    previousSnake: previousSnakeRef.current,
+    lastTick: lastTickRef.current,
   }
 }
