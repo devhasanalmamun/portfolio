@@ -75,7 +75,7 @@ function p(n: number) {
   return n * CELL_SIZE + CELL_SIZE / 2
 }
 
-// Linear interpolation
+// Linear interpolation: a (start) -> b (end) -> t (interpolation factor)
 function lerp(a: number, b: number, t: number) {
   return a + (b - a) * t
 }
