@@ -2,9 +2,9 @@
 
 import StartOverlay from '@/components/snake-game/ui/start-overlay'
 import ControlsHint from '@/components/snake-game/ui/controls-hint'
+import Leaderboard from '@/components/snake-game/ui/leaderboard'
 import GameCanvas from '@/components/snake-game/ui/game-canvas'
 import useSnakeGame from '@/components/snake-game/useSnakeGame'
-import Leaderboard from './ui/leaderboard'
 
 export default function SnakeGame() {
   const { snake, food, startGame, isRunning } = useSnakeGame()

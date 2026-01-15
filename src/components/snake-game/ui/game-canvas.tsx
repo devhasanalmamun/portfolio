@@ -33,9 +33,7 @@ export default function GameCanvas(props: IProps) {
 
       // Draw food with pulsating effect
       const time = timestamp! / 1000
-      // console.log(time)
       const pulse = Math.sin(time * 3) * 0.1 + 1 // Oscillates between 0.9 and 1.1
-      console.log(pulse)
       const foodRadius = (CELL_SIZE / 3.2) * pulse
 
       ctx.fillStyle = '#46ecd5'
