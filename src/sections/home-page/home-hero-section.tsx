@@ -23,8 +23,8 @@ const sequences = [
 
 export default function HomeHeroSection() {
   return (
-    <div className="grid h-full grid-cols-12 items-center">
-      <div className="col-span-6">
+    <div className="grid h-full grid-cols-2 items-center">
+      <div>
         <div className="mb-16">
           <p className="mb-1 text-lg">Hello all, I'm</p>
           <Heading variant="h1" className="mb-2">
@@ -66,7 +66,7 @@ export default function HomeHeroSection() {
         </div>
       </div>
 
-      <div className="col-span-6 justify-self-end">
+      <div className="justify-self-end">
         <SnakeGame />
       </div>
     </div>
