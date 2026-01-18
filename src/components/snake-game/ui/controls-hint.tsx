@@ -4,7 +4,7 @@ export default function ControlsHint() {
   return (
     <div className="space-y-3 rounded-lg bg-slate-800 p-2.5">
       <div className="text-sm text-slate-50">
-        <p>// use keyboard</p>
+        <p>// enter to start</p>
         <p>// arrows to play</p>
       </div>
 
