@@ -1,25 +1,36 @@
+import { useEffect, useState } from 'react'
+
+import LeaderBoardSkeletons from '@/components/skeletons/skeleton-leader-board'
 import IconLeaderboard from '@/components/icons/icon-leaderboard'
-import { cn } from '@/lib/utils'
 import { getLeaderboard } from '@/services/service-leaderboard'
 import { GameKey, IGameLeaderboard } from '@/types/games'
-
-import { useEffect, useState } from 'react'
+import { cn } from '@/lib/utils'
 
 interface LeaderboardProps {
   gameKey: GameKey
 }
 
 export default function Leaderboard(props: LeaderboardProps) {
-const [leaderboard, setLeaderboard] = useState<IGameLeaderboard[]>([])
+  const [leaderboard, setLeaderboard] = useState<IGameLeaderboard[]>([])
+  const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
     async function fetchLeaderboard() {
-      const leaderboardData = await getLeaderboard(props.gameKey)
-      setLeaderboard(leaderboardData)
+      setIsLoading(true)
+      try {
+        const leaderboardData = await getLeaderboard(props.gameKey)
+        setLeaderboard(leaderboardData)
+      } catch (error) {
+        console.error(error)
+      } finally {
+        setIsLoading(false)
+      }
     }
     
     fetchLeaderboard()
   }, [props.gameKey])
+
+  if (isLoading) return <LeaderBoardSkeletons />
 
   return (
     <div className="space-y-3">
