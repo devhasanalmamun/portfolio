@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/dialog'
 import LeaderBoardSkeletons from '@/components/skeletons/skeleton-leader-board'
 import IconLeaderboard from '@/components/icons/icon-leaderboard'
+import { VisuallyHidden } from '@/components/ui/visually-hidden'
 import { getLeaderboard } from '@/services/service-leaderboard'
 import { GameKey, IGameLeaderboard } from '@/types/games'
 import { cn } from '@/lib/utils'
@@ -20,14 +21,19 @@ interface LeaderboardProps {
 
 export default function Leaderboard(props: LeaderboardProps) {
   const [leaderboard, setLeaderboard] = useState<IGameLeaderboard[]>([])
+  const [top5Leaderboard, setTop5Leaderboard] = useState<IGameLeaderboard[]>([])
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
     async function fetchLeaderboard() {
       setIsLoading(true)
       try {
-        const leaderboardData = await getLeaderboard(props.gameKey)
+        const [leaderboardData, top5Leaderboard] = await Promise.all([
+          getLeaderboard(props.gameKey),
+          getLeaderboard(props.gameKey, 5),
+        ])
         setLeaderboard(leaderboardData)
+        setTop5Leaderboard(top5Leaderboard)
       } catch (error) {
         console.error(error)
       } finally {
@@ -54,26 +60,27 @@ export default function Leaderboard(props: LeaderboardProps) {
           <DialogContent className="max-h-150">
             <DialogHeader>
               <DialogTitle>Leaderboard</DialogTitle>
+              <VisuallyHidden>
+                <DialogDescription>Leaderboard scores</DialogDescription>
+              </VisuallyHidden>
             </DialogHeader>
-            <DialogDescription>
-              <div className="space-y-1">
-                {leaderboard.map((item, index) => (
-                  <div key={item.player_name} className="flex items-center justify-between gap-3 text-sm">
-                    <div className="flex items-center gap-2">
-                      <p>{index + 1}.</p>
-                      <p className={cn(index === 0 && 'lightning-effect')}>{item.player_name}</p>
-                    </div>
-                    <p>{item.score}</p>
+            <div className="space-y-1">
+              {leaderboard.map((item, index) => (
+                <div key={item.id} className="flex items-center justify-between gap-3 text-sm">
+                  <div className="flex items-center gap-2">
+                    <p>{index + 1}.</p>
+                    <p className={cn(index === 0 && 'lightning-effect')}>{item.player_name}</p>
                   </div>
-                ))}
-              </div>
-            </DialogDescription>
+                  <p>{item.score}</p>
+                </div>
+              ))}
+            </div>
           </DialogContent>
         </Dialog>
       </div>
 
       <div className="ml-3 space-y-1">
-        {leaderboard.slice(0, 5).map((item, index) => (
+        {top5Leaderboard.map((item, index) => (
           <div key={item.player_name} className="flex items-center justify-between gap-3 text-sm">
             <div className="flex items-center gap-2">
               <p>{index + 1}.</p>
