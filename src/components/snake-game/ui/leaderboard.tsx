@@ -4,6 +4,7 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -14,6 +15,7 @@ import { VisuallyHidden } from '@/components/ui/visually-hidden'
 import { getLeaderboard } from '@/services/service-leaderboard'
 import { GameKey, IGameLeaderboard } from '@/types/games'
 import { cn } from '@/lib/utils'
+import { Button } from '@/components/ui/button'
 
 interface LeaderboardProps {
   gameKey: GameKey
@@ -29,7 +31,7 @@ export default function Leaderboard(props: LeaderboardProps) {
       setIsLoading(true)
       try {
         const [leaderboardData, top5Leaderboard] = await Promise.all([
-          getLeaderboard(props.gameKey),
+          getLeaderboard(props.gameKey, 10),
           getLeaderboard(props.gameKey, 5),
         ])
         setLeaderboard(leaderboardData)
@@ -57,14 +59,14 @@ export default function Leaderboard(props: LeaderboardProps) {
             <IconLeaderboard />
           </DialogTrigger>
 
-          <DialogContent className="max-h-150">
+          <DialogContent>
             <DialogHeader>
               <DialogTitle>Leaderboard</DialogTitle>
               <VisuallyHidden>
                 <DialogDescription>Leaderboard scores</DialogDescription>
               </VisuallyHidden>
             </DialogHeader>
-            <div className="space-y-1">
+            <div className="custom-scrollbar max-h-150 space-y-1 overflow-y-auto pr-4">
               {leaderboard.map((item, index) => (
                 <div key={item.id} className="flex items-center justify-between gap-3 text-sm">
                   <div className="flex items-center gap-2">
@@ -75,6 +77,10 @@ export default function Leaderboard(props: LeaderboardProps) {
                 </div>
               ))}
             </div>
+
+            <DialogFooter>
+              <Button className="w-full">Load more</Button>
+            </DialogFooter>
           </DialogContent>
         </Dialog>
       </div>
