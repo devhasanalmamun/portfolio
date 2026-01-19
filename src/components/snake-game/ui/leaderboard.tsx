@@ -14,8 +14,8 @@ import IconLeaderboard from '@/components/icons/icon-leaderboard'
 import { VisuallyHidden } from '@/components/ui/visually-hidden'
 import { getLeaderboard } from '@/services/service-leaderboard'
 import { GameKey, IGameLeaderboard } from '@/types/games'
-import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 interface LeaderboardProps {
   gameKey: GameKey
@@ -25,17 +25,44 @@ export default function Leaderboard(props: LeaderboardProps) {
   const [leaderboard, setLeaderboard] = useState<IGameLeaderboard[]>([])
   const [top5Leaderboard, setTop5Leaderboard] = useState<IGameLeaderboard[]>([])
   const [isLoading, setIsLoading] = useState(true)
+  const [isLoadingMore, setIsLoadingMore] = useState(false)
+  const [hasMore, setHasMore] = useState(true)
+
+  async function handleLoadMore() {
+    setIsLoadingMore(true)
+    try {
+      // Fetch 11 items to check if there are more
+      const newData = await getLeaderboard(props.gameKey, 11, leaderboard.length)
+
+      // Check if there are more than 10 items and keep the first 10 items to display
+      const hasMoreData = newData.length > 10
+      const displayData = newData.slice(0, 10)
+
+      setLeaderboard((prev) => [...prev, ...displayData])
+      setHasMore(hasMoreData)
+    } catch (error) {
+      console.error(error)
+    } finally {
+      setIsLoadingMore(false)
+    }
+  }
 
   useEffect(() => {
     async function fetchLeaderboard() {
       setIsLoading(true)
       try {
         const [leaderboardData, top5Leaderboard] = await Promise.all([
-          getLeaderboard(props.gameKey, 10),
+          getLeaderboard(props.gameKey, 11),
           getLeaderboard(props.gameKey, 5),
         ])
-        setLeaderboard(leaderboardData)
+
+        // Check if there are more than 10 items and keep the first 10 items to display
+        const hasMoreData = leaderboardData.length > 10
+        const displayData = leaderboardData.slice(0, 10)
+
+        setLeaderboard(displayData)
         setTop5Leaderboard(top5Leaderboard)
+        setHasMore(hasMoreData)
       } catch (error) {
         console.error(error)
       } finally {
@@ -66,7 +93,7 @@ export default function Leaderboard(props: LeaderboardProps) {
                 <DialogDescription>Leaderboard scores</DialogDescription>
               </VisuallyHidden>
             </DialogHeader>
-            <div className="custom-scrollbar max-h-150 space-y-1 overflow-y-auto pr-4">
+            <div className="custom-scrollbar max-h-59 space-y-1 overflow-y-auto pr-4">
               {leaderboard.map((item, index) => (
                 <div key={item.id} className="flex items-center justify-between gap-3 text-sm">
                   <div className="flex items-center gap-2">
@@ -78,9 +105,13 @@ export default function Leaderboard(props: LeaderboardProps) {
               ))}
             </div>
 
-            <DialogFooter>
-              <Button className="w-full">Load more</Button>
-            </DialogFooter>
+            {hasMore && (
+              <DialogFooter>
+                <Button className="w-full" onClick={handleLoadMore} disabled={isLoadingMore}>
+                  {isLoadingMore ? 'Loading...' : 'Load more'}
+                </Button>
+              </DialogFooter>
+            )}
           </DialogContent>
         </Dialog>
       </div>

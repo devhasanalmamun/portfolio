@@ -1,7 +1,7 @@
 import { GameKey, IGameLeaderboard } from '@/types/games'
 import { supabase } from '@/lib/supabase/supabase'
 
-async function getLeaderboard(gameKey: GameKey, limit?: number): Promise<IGameLeaderboard[]> {
+async function getLeaderboard(gameKey: GameKey, limit?: number, offset?: number): Promise<IGameLeaderboard[]> {
   try {
     let query = supabase
       .from('leaderboards')
@@ -11,6 +11,10 @@ async function getLeaderboard(gameKey: GameKey, limit?: number): Promise<IGameLe
 
     if (limit !== undefined) {
       query = query.limit(limit)
+    }
+
+    if (offset !== undefined) {
+      query = query.range(offset, offset + (limit ?? 10) - 1)
     }
 
     const { data } = await query
