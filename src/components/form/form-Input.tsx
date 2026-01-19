@@ -1,17 +1,17 @@
-import React from "react";
+import React from 'react'
 
-import FormItem from "@/components/form/form-item";
-import { cn } from "@/lib/utils";
+import FormItem from '@/components/form/form-item'
+import { cn } from '@/lib/utils'
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
-  children?: React.ReactNode;
-  containerClassName?: string;
-  labelClassName?: string;
-  errorClassName?: string;
-  errorMessage?: string;
-  required?: boolean;
-  label?: string;
-  name?: string;
+  children?: React.ReactNode
+  containerClassName?: string
+  labelClassName?: string
+  errorClassName?: string
+  errorMessage?: string
+  required?: boolean
+  label?: string
+  name?: string
 }
 
 const FormInput = React.forwardRef<HTMLInputElement, InputProps>(
@@ -29,8 +29,8 @@ const FormInput = React.forwardRef<HTMLInputElement, InputProps>(
         <div className="relative">
           <input
             className={cn(
-              "peer flex w-full rounded-md border border-gray-300 bg-white text-sm text-gray-900 px-4 py-3.5 outline-none transition-all duration-500 placeholder:text-gray-400 disabled:cursor-not-allowed disabled:opacity-50",
-              className
+              'peer flex w-full rounded-md border border-gray-300 bg-white px-4 py-3.5 text-sm text-gray-900 transition-all duration-500 outline-none placeholder:text-gray-400 disabled:cursor-not-allowed disabled:opacity-50',
+              className,
             )}
             id={props.name}
             ref={ref}
@@ -40,10 +40,10 @@ const FormInput = React.forwardRef<HTMLInputElement, InputProps>(
           {children}
         </div>
       </FormItem>
-    );
-  }
-);
+    )
+  },
+)
 
-FormInput.displayName = "Input";
+FormInput.displayName = 'Input'
 
-export default FormInput;
+export default FormInput

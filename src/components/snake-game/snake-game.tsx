@@ -21,7 +21,7 @@ export default function SnakeGame() {
       {/* Right Side */}
       <div className="flex w-[220px] flex-col justify-between">
         <div className="space-y-6">
-          <ControlsHint /> 
+          <ControlsHint />
           <Leaderboard gameKey="snake_game" />
         </div>
       </div>

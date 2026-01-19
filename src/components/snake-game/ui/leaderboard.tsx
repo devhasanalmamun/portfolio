@@ -26,7 +26,7 @@ export default function Leaderboard(props: LeaderboardProps) {
         setIsLoading(false)
       }
     }
-    
+
     fetchLeaderboard()
   }, [props.gameKey])
 
@@ -35,10 +35,11 @@ export default function Leaderboard(props: LeaderboardProps) {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <p className="text-sm text-slate-50">// leaderboard <span className="text-teal-500 text-xs">top (5)</span></p>
+        <p className="text-sm text-slate-50">
+          // leaderboard <span className="text-xs text-teal-500">top (5)</span>
+        </p>
         <IconLeaderboard />
       </div>
-
 
       <div className="ml-3 space-y-1">
         {leaderboard.slice(0, 5).map((item, index) => (

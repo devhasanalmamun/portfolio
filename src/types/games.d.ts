@@ -1,6 +1,6 @@
 interface IGameLeaderboard {
   id?: string
-  game_key?: GameKey 
+  game_key?: GameKey
   player_name: string
   score: number
   created_at?: string

@@ -1,8 +1,9 @@
-Commit my changes to git. 
+Commit my changes to git.
 
 1. Ensure we're in the workspace root directory (the directory containing the git repository)
-2. Check current git status with `git status` to see what files have changed
+2. Check current git status to see what files have changed
 3. Review the actual code changes using `git diff` for modified files to understand what was changed
-4. Stage all changes using `git add .` (or selectively add files if needed)
-5. Write a short but meaningful commit message that accurately describes the code changes
-6. Commit using `git commit -m "commit message"`
+4. format code with prettier
+5. Stage all changes using `git add .` (or selectively add files if needed)
+6. Write a short but meaningful commit message that accurately describes the code changes
+7. Commit

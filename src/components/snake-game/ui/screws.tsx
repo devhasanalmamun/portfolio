@@ -1,6 +1,6 @@
-import { XIcon } from "lucide-react";
+import { XIcon } from 'lucide-react'
 
-import { cn } from "@/lib/utils";
+import { cn } from '@/lib/utils'
 
 const screws = {
   'left-top': {},
@@ -12,7 +12,7 @@ const screws = {
 export default function Screws() {
   return (
     <>
-    {Object.entries(screws).map(([key, value]) => (
+      {Object.entries(screws).map(([key, value]) => (
         <div
           key={key}
           className={cn(

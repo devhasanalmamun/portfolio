@@ -1,22 +1,22 @@
-import FormErrorPartial from "@/components/form/partials/form-error";
-import { Label } from "@/components/form/partials/label";
+import FormErrorPartial from '@/components/form/partials/form-error'
+import { Label } from '@/components/form/partials/label'
 
 interface IProps {
-  children?: React.ReactNode;
-  className?: string;
-  label?: string;
-  labelClassName?: string;
-  name?: string;
-  required?: boolean;
-  errorMessage?: string;
-  errorClassName?: string;
+  children?: React.ReactNode
+  className?: string
+  label?: string
+  labelClassName?: string
+  name?: string
+  required?: boolean
+  errorMessage?: string
+  errorClassName?: string
 }
 
 export default function FormItem(props: IProps) {
   return (
     <div className={props.className}>
       {props.label && (
-        <div className={props.label && "pb-1.5"}>
+        <div className={props.label && 'pb-1.5'}>
           <Label className={props.labelClassName} htmlFor={props.name}>
             {props.label}
           </Label>
@@ -28,5 +28,5 @@ export default function FormItem(props: IProps) {
 
       {props.errorMessage && <FormErrorPartial className={props.errorClassName} message={props.errorMessage} />}
     </div>
-  );
+  )
 }

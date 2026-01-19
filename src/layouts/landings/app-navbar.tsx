@@ -1,19 +1,26 @@
-import { cn } from '@/lib/utils'
+'use client'
+
+import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 
+import { cn, isRouteActive } from '@/lib/utils'
+
 const pages = [
-  { href: '/', name: '_hello' },
+  { href: '/', name: '_hello', exact: true },
   { href: '/about', name: '_about-me' },
   { href: '/projects', name: '_projects' },
 ]
 
 export default function AppNavbar() {
+  const pathname = usePathname()
+
   return (
     <nav className="flex items-center justify-between border-b border-theme-stroke">
       <div className="flex items-center">
         <Link href="/" className="w-72 px-6">
           Hasan Al Mamun
         </Link>
+
         <ul className="flex items-center">
           {pages.map((page, index) => (
             <li
@@ -21,6 +28,7 @@ export default function AppNavbar() {
               className={cn(
                 'cursor-pointer border-l border-theme-stroke p-4 transition-colors duration-300 hover:border-l-primary hover:text-theme-heading-foreground',
                 pages.length - 1 === index && 'border-r',
+                isRouteActive(pathname, page.href, page.exact) && 'border-l-primary text-theme-heading-foreground',
               )}
             >
               <Link href={page.href}>{page.name}</Link>
@@ -31,7 +39,10 @@ export default function AppNavbar() {
 
       <Link
         href="/contact"
-        className="flex items-center gap-2.5 border-l border-theme-stroke p-4 transition-colors duration-300 hover:border-l-primary hover:text-theme-heading-foreground"
+        className={cn(
+          'flex items-center gap-2.5 border-l border-theme-stroke p-4 transition-colors duration-300 hover:border-l-primary hover:text-theme-heading-foreground',
+          isRouteActive(pathname, '/contact', true) && 'border-l-primary text-theme-heading-foreground',
+        )}
       >
         _contact-me
       </Link>

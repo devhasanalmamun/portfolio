@@ -1,8 +1,8 @@
-import AdminDashboardFooter from "@/layouts/dashboard-admin/admin-dashboard-footer";
-import AdminDashboardNavbar from "@/layouts/dashboard-admin/admin-dashboard-navbar";
+import AdminDashboardFooter from '@/layouts/dashboard-admin/admin-dashboard-footer'
+import AdminDashboardNavbar from '@/layouts/dashboard-admin/admin-dashboard-navbar'
 
 interface IProps {
-  children: React.ReactNode;
+  children: React.ReactNode
 }
 
 export default function AdminDashboardLayout(props: IProps) {
@@ -12,5 +12,5 @@ export default function AdminDashboardLayout(props: IProps) {
       <main>{props.children}</main>
       <AdminDashboardFooter />
     </>
-  );
+  )
 }

@@ -1,3 +1,3 @@
 export default function AdminDashboardFooter() {
-  return <div>AdminDashboardFooter</div>;
+  return <div>AdminDashboardFooter</div>
 }
