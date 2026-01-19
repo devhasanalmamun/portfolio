@@ -1,5 +1,13 @@
 import { useEffect, useState } from 'react'
 
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
 import LeaderBoardSkeletons from '@/components/skeletons/skeleton-leader-board'
 import IconLeaderboard from '@/components/icons/icon-leaderboard'
 import { getLeaderboard } from '@/services/service-leaderboard'
@@ -38,7 +46,30 @@ export default function Leaderboard(props: LeaderboardProps) {
         <p className="text-sm text-slate-50">
           // leaderboard <span className="text-xs text-teal-500">top (5)</span>
         </p>
-        <IconLeaderboard />
+        <Dialog>
+          <DialogTrigger>
+            <IconLeaderboard />
+          </DialogTrigger>
+
+          <DialogContent className="max-h-150">
+            <DialogHeader>
+              <DialogTitle>Leaderboard</DialogTitle>
+            </DialogHeader>
+            <DialogDescription>
+              <div className="space-y-1">
+                {leaderboard.map((item, index) => (
+                  <div key={item.player_name} className="flex items-center justify-between gap-3 text-sm">
+                    <div className="flex items-center gap-2">
+                      <p>{index + 1}.</p>
+                      <p className={cn(index === 0 && 'lightning-effect')}>{item.player_name}</p>
+                    </div>
+                    <p>{item.score}</p>
+                  </div>
+                ))}
+              </div>
+            </DialogDescription>
+          </DialogContent>
+        </Dialog>
       </div>
 
       <div className="ml-3 space-y-1">
