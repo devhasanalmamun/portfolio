@@ -7,7 +7,7 @@ import { cn, isRouteActive } from '@/lib/utils'
 
 const pages = [
   { href: '/', name: '_hello', exact: true },
-  { href: '/about', name: '_about-me' },
+  { href: '/about-me', name: '_about-me' },
   { href: '/projects', name: '_projects' },
 ]
 
@@ -38,7 +38,7 @@ export default function AppNavbar() {
       </div>
 
       <Link
-        href="/contact"
+        href="/contact-me"
         className={cn(
           'flex items-center gap-2.5 border-l border-theme-stroke p-4 transition-colors duration-300 hover:border-l-primary hover:text-theme-heading-foreground',
           isRouteActive(pathname, '/contact', true) && 'border-l-primary text-theme-heading-foreground',
