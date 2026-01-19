@@ -41,7 +41,7 @@ export default function AppNavbar() {
         href="/contact-me"
         className={cn(
           'flex items-center gap-2.5 border-l border-theme-stroke p-4 transition-colors duration-300 hover:border-l-primary hover:text-theme-heading-foreground',
-          isRouteActive(pathname, '/contact', true) && 'border-l-primary text-theme-heading-foreground',
+          isRouteActive(pathname, '/contact-me', true) && 'border-l-primary text-theme-heading-foreground',
         )}
       >
         _contact-me
