@@ -13,6 +13,11 @@ function getRandomPoint(): Point {
   }
 }
 
+function getRandomDirection(): Direction {
+  const directions: Direction[] = ['UP', 'DOWN', 'LEFT', 'RIGHT']
+  return directions[Math.floor(Math.random() * directions.length)]
+}
+
 const INITIAL_SNAKE: Point[] = [{ x: Math.floor(COLS / 2), y: Math.floor(ROWS / 2) }]
 
 export default function useSnakeGame() {
@@ -37,7 +42,7 @@ export default function useSnakeGame() {
     foodRef.current = newFood
 
     snakeRef.current = INITIAL_SNAKE
-    directionRef.current = 'UP'
+    directionRef.current = getRandomDirection()
     runningRef.current = true
 
     setSnake(INITIAL_SNAKE)
