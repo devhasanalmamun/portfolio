@@ -20,7 +20,7 @@ function getRandomDirection(): Direction {
 
 const INITIAL_SNAKE: Point[] = [{ x: Math.floor(COLS / 2), y: Math.floor(ROWS / 2) }]
 
-export default function useSnakeGame() {
+export default function useSnakeGame(savedUsername: string) {
   // React state = UI // Rendering
   const [snake, setSnake] = useState<Point[]>(INITIAL_SNAKE)
   const [food, setFood] = useState<Point>(() => getRandomPoint())
@@ -32,10 +32,13 @@ export default function useSnakeGame() {
   const foodRef = useRef(food)
   const directionRef = useRef<Direction>('UP')
   const runningRef = useRef(false)
+  const savedUsernameRef = useRef(savedUsername)
 
   // Refs for interpolation smooth rendering on the canvas
   const previousSnakeRef = useRef<Point[]>(INITIAL_SNAKE)
   const lastTickRef = useRef<number>(performance.now())
+
+  savedUsernameRef.current = savedUsername
 
   function startGame() {
     const newFood = getRandomPoint()
@@ -84,11 +87,13 @@ export default function useSnakeGame() {
     // Check if the snake hits the wall
     if (nextHead.x < 0 || nextHead.x >= COLS || nextHead.y < 0 || nextHead.y >= ROWS) {
       endGame()
+      return
     }
 
     // Check if the snake hits itself
     if (prevSnake.some((point) => point.x === nextHead.x && point.y === nextHead.y)) {
       endGame()
+      return
     }
 
     const hasAteFood = nextHead.x === foodRef.current.x && nextHead.y === foodRef.current.y
@@ -120,8 +125,8 @@ export default function useSnakeGame() {
   // Handle keydown events
   useEffect(() => {
     function handleKey(event: globalThis.KeyboardEvent) {
-      // Press Enter to start the game
-      if (!runningRef.current && event.key === 'Enter') {
+      // Press Enter to start the game only if the username is saved and the game is not running
+      if (!runningRef.current && event.key === 'Enter' && savedUsernameRef.current) {
         startGame()
       }
 
