@@ -22,7 +22,7 @@ export default function AppFooter() {
               className={cn('border-l border-theme-stroke p-4', socialLinks.length - 1 === index && 'border-r')}
             >
               <Link href={link.href} target="_blank">
-                {createElement(link.icon, { className: 'text-primary w-4 h-4' })}
+                {createElement(link.icon)}
               </Link>
             </li>
           ))}

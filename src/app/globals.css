@@ -29,8 +29,8 @@
   --color-indigo-500: oklch(58.5% 0.233 277.117);
   --color-gray-950: oklch(13% 0.028 261.692);
 
-  --scrollbar-size: 10px;
-  --scrollbar-radius: 10px;
+  --scrollbar-size: 3px;
+  --scrollbar-radius: 4px;
   --scrollbar-thumb: var(--primary);
   --scrollbar-thumb-accent: rgba(255, 184, 106, 0.9);
   --scrollbar-bg: transparent;
@@ -99,7 +99,7 @@ main::-webkit-scrollbar-thumb {
     var(--scrollbar-thumb) 100%
   );
   border-radius: var(--scrollbar-radius);
-  border: 2px solid var(--scrollbar-border);
+  border: 1px solid var(--scrollbar-border);
   min-height: 40px;
   box-shadow: 0 2px 6px rgba(255, 184, 106, 0.25);
 }

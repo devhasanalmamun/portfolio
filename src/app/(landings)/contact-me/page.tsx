@@ -8,7 +8,7 @@ export default function Contact() {
         <ContactPageSidebarSection />
       </div>
 
-      <div className="grid flex-1 grid-cols-12 gap-12">
+      <div className="grid flex-1 grid-cols-12 gap-4">
         <ContactPageMainSection />
       </div>
     </div>

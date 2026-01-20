@@ -47,9 +47,10 @@ export default function NotFound() {
 
         <div className="col-span-12 lg:col-span-7">
           <div className="relative overflow-hidden rounded-lg border border-theme-stroke bg-theme-background/50 p-6 shadow-xl">
-            <div className="code-scrollbar max-h-[500px] overflow-auto rounded">
+            <div className="max-h-[500px] overflow-auto rounded">
               <SyntaxHighlighter
                 language="react"
+                className="custom-scrollbar"
                 style={atomOneDark}
                 showLineNumbers={true}
                 wrapLines={true}
