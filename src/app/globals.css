@@ -9,6 +9,7 @@
   --primary-inverted: #020618;
 
   --theme-stroke: #314158;
+  --theme-backdrop: #020618;
   --theme-background: #0f172b;
   --theme-foreground: #90a1b9;
   --theme-heading-foreground: #f8fafc;
@@ -44,6 +45,7 @@
 
   --color-theme-stroke: var(--theme-stroke);
   --color-theme-foreground: var(--theme-foreground);
+  --color-theme-backdrop: var(--theme-backdrop);
   --color-theme-background: var(--theme-background);
   --color-theme-heading-foreground: var(--theme-heading-foreground);
   --color-theme-link-foreground: var(--theme-link-foreground);
