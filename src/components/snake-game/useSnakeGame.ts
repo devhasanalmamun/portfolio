@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { COLS, ROWS, SNAKE_SPEED } from '@/components/snake-game/game-config'
 import { Direction, Point } from '@/components/snake-game/types'
+import sfx from '@/lib/sfx'
 
 function getRandomPoint(): Point {
   return {
@@ -48,6 +49,7 @@ export default function useSnakeGame() {
   function endGame() {
     setIsRunning(false)
     runningRef.current = false
+    sfx('blast')
   }
 
   function getNextHead(head: Point, dir: Direction) {
@@ -98,6 +100,7 @@ export default function useSnakeGame() {
       foodRef.current = newFood
       setFood(newFood)
       setScore((prev) => prev + 1)
+      sfx('tick')
     }
   }, [food])
 
@@ -113,7 +116,7 @@ export default function useSnakeGame() {
   useEffect(() => {
     function handleKey(event: globalThis.KeyboardEvent) {
       // Press Enter to start the game
-      if (event.key === 'Enter') {
+      if (!runningRef.current && event.key === 'Enter') {
         startGame()
       }
 
