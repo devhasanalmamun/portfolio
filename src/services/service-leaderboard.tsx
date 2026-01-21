@@ -9,10 +9,6 @@ async function getLeaderboard(
   const limit = opts?.limit
   const offset = opts?.offset
 
-  if (limit !== undefined && offset !== undefined) {
-    throw new Error('limit and offset cannot be used together. Please use either limit or offset, not both.')
-  }
-
   try {
     let query = supabase
       .from('leaderboards')
