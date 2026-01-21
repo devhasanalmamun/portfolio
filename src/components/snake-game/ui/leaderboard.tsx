@@ -22,6 +22,9 @@ interface LeaderboardProps {
   updatedPlayer: IGameLeaderboard | null
 }
 
+const PAGE_SIZE = 10
+const PAGE_SIZE_PLUS_ONE = PAGE_SIZE + 1
+
 export default function Leaderboard(props: LeaderboardProps) {
   const [leaderboard, setLeaderboard] = useState<IGameLeaderboard[]>([])
   const [top5Leaderboard, setTop5Leaderboard] = useState<IGameLeaderboard[]>([])
@@ -32,15 +35,14 @@ export default function Leaderboard(props: LeaderboardProps) {
   async function handleLoadMore() {
     setIsLoadingMore(true)
     try {
-      // Fetch 11 items to check if there are more
-      const newData = await getLeaderboard(props.gameKey, 11, leaderboard.length)
+      // Fetch PAGE_SIZE_PLUS_ONE items to check if there are more
+      const newData = await getLeaderboard(props.gameKey, {
+        offset: leaderboard.length,
+        limit: PAGE_SIZE_PLUS_ONE,
+      })
 
-      // Check if there are more than 10 items and keep the first 10 items to display
-      const hasMoreData = newData.length > 10
-      const displayData = newData.slice(0, 10)
-
-      setLeaderboard((prev) => [...prev, ...displayData])
-      setHasMore(hasMoreData)
+      setHasMore(newData.length > PAGE_SIZE)
+      setLeaderboard((prev) => [...prev, ...newData.slice(0, PAGE_SIZE)])
     } catch (error) {
       console.error(error)
     } finally {
@@ -53,17 +55,13 @@ export default function Leaderboard(props: LeaderboardProps) {
       setIsLoading(true)
       try {
         const [leaderboardData, top5Leaderboard] = await Promise.all([
-          getLeaderboard(props.gameKey, 11),
-          getLeaderboard(props.gameKey, 5),
+          getLeaderboard(props.gameKey, { limit: PAGE_SIZE_PLUS_ONE }),
+          getLeaderboard(props.gameKey, { limit: 5 }),
         ])
 
-        // Check if there are more than 10 items and keep the first 10 items to display
-        const hasMoreData = leaderboardData.length > 10
-        const displayData = leaderboardData.slice(0, 10)
-
-        setLeaderboard(displayData)
+        setHasMore(leaderboardData.length > PAGE_SIZE)
+        setLeaderboard(leaderboardData.slice(0, PAGE_SIZE))
         setTop5Leaderboard(top5Leaderboard)
-        setHasMore(hasMoreData)
       } catch (error) {
         console.error(error)
       } finally {
@@ -74,19 +72,26 @@ export default function Leaderboard(props: LeaderboardProps) {
     fetchLeaderboard()
   }, [props.gameKey])
 
-  // update the score of the player in the leaderboard and the top 5 leaderboard (NO REFRESH THE PAGE)
+  // update score without refresh
   useEffect(() => {
-    if (!props.updatedPlayer) return
+    if (!props.updatedPlayer || props.updatedPlayer.score == null) return
 
-    const { player_name, score } = props.updatedPlayer
-    if (score == null) return
+    setLeaderboard((prev) => {
+      const exists = prev.some((player) => player.id === props.updatedPlayer?.id)
+      if (!exists) return prev
 
-    function updateList(list: IGameLeaderboard[]) {
-      return list.map((player) => (player.player_name === player_name ? { ...player, score } : player))
-    }
+      return prev.map((player) =>
+        player.id === props.updatedPlayer?.id
+          ? { ...player, score: props.updatedPlayer?.score ?? player.score }
+          : player,
+      )
+    })
 
-    setLeaderboard((prev) => updateList(prev))
-    setTop5Leaderboard((prev) => updateList(prev))
+    // update top 5 leaderboard
+    ;(async () => {
+      const top5Leaderboard = await getLeaderboard(props.gameKey, { limit: 5 })
+      setTop5Leaderboard(top5Leaderboard)
+    })()
   }, [props.updatedPlayer])
 
   if (isLoading) return <LeaderBoardSkeletons />

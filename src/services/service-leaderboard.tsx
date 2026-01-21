@@ -2,7 +2,17 @@ import { isUniqueViolation, normalizeName } from '@/lib/utils'
 import { GameKey, IGameLeaderboard } from '@/types/games'
 import { supabase } from '@/lib/supabase/supabase'
 
-async function getLeaderboard(gameKey: GameKey, limit?: number, offset?: number): Promise<IGameLeaderboard[]> {
+async function getLeaderboard(
+  gameKey: GameKey,
+  opts?: { limit?: number; offset?: number },
+): Promise<IGameLeaderboard[]> {
+  const limit = opts?.limit
+  const offset = opts?.offset
+
+  if (limit !== undefined && offset !== undefined) {
+    throw new Error('limit and offset cannot be used together. Please use either limit or offset, not both.')
+  }
+
   try {
     let query = supabase
       .from('leaderboards')
@@ -10,15 +20,18 @@ async function getLeaderboard(gameKey: GameKey, limit?: number, offset?: number)
       .eq('game_key', gameKey)
       .order('score', { ascending: false })
 
-    if (limit !== undefined) {
+    if (offset !== undefined) {
+      const pageSize = limit ?? 10
+      query = query.range(offset, offset + pageSize - 1)
+    }
+
+    if (offset === undefined && limit !== undefined) {
       query = query.limit(limit)
     }
 
-    if (offset !== undefined) {
-      query = query.range(offset, offset + (limit ?? 10) - 1)
-    }
+    const { data, error } = await query
 
-    const { data } = await query
+    if (error) throw new Error(error.message)
 
     return data ?? []
   } catch (error: any) {
