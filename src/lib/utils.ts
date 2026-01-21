@@ -24,3 +24,11 @@ export function isRouteActive(pathname: string, href: string, exact = false) {
   if (exact) return pathname === href
   return pathname.startsWith(href)
 }
+
+export function normalizeName(name: string) {
+  return name.trim().toLowerCase()
+}
+
+export function isUniqueViolation(error: any) {
+  return error.code === '23505' // postgres unique violation error code
+}

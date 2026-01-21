@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { COLS, ROWS, SNAKE_SPEED } from '@/components/snake-game/game-config'
+import { COLS, ROWS, SNAKE_GAME_KEY, SNAKE_SPEED } from '@/components/snake-game/game-config'
+import { updateOrSaveScore } from '@/services/service-leaderboard'
 import { Direction, Point } from '@/components/snake-game/types'
 import sfx from '@/lib/sfx'
 
@@ -33,6 +34,7 @@ export default function useSnakeGame(savedUsername: string) {
   const directionRef = useRef<Direction>('UP')
   const runningRef = useRef(false)
   const savedUsernameRef = useRef(savedUsername)
+  const scoreRef = useRef(0)
 
   // Refs for interpolation smooth rendering on the canvas
   const previousSnakeRef = useRef<Point[]>(INITIAL_SNAKE)
@@ -52,12 +54,6 @@ export default function useSnakeGame(savedUsername: string) {
     setFood(newFood)
     setIsRunning(true)
     setScore(0)
-  }
-
-  function endGame() {
-    setIsRunning(false)
-    runningRef.current = false
-    sfx('blast')
   }
 
   function getNextHead(head: Point, dir: Direction) {
@@ -108,11 +104,26 @@ export default function useSnakeGame(savedUsername: string) {
     if (hasAteFood) {
       const newFood = getRandomPoint()
       foodRef.current = newFood
+      scoreRef.current = scoreRef.current + 1
       setFood(newFood)
       setScore((prev) => prev + 1)
       sfx('tick')
     }
   }, [food])
+
+  function endGame() {
+    setIsRunning(false)
+    runningRef.current = false
+    sfx('blast')
+
+    // save the score to the leaderboard
+    async function saveScoreToLeaderboard() {
+      await updateOrSaveScore(SNAKE_GAME_KEY, savedUsernameRef.current, scoreRef.current)
+    }
+
+    saveScoreToLeaderboard()
+    scoreRef.current = 0
+  }
 
   // Update the game state every SNAKE_SPEED milliseconds
   useEffect(() => {
