@@ -19,6 +19,7 @@ import { cn } from '@/lib/utils'
 
 interface LeaderboardProps {
   gameKey: GameKey
+  updatedPlayer: IGameLeaderboard | null
 }
 
 export default function Leaderboard(props: LeaderboardProps) {
@@ -72,6 +73,21 @@ export default function Leaderboard(props: LeaderboardProps) {
 
     fetchLeaderboard()
   }, [props.gameKey])
+
+  // update the score of the player in the leaderboard and the top 5 leaderboard (NO REFRESH THE PAGE)
+  useEffect(() => {
+    if (!props.updatedPlayer) return
+
+    const { player_name, score } = props.updatedPlayer
+    if (score == null) return
+
+    function updateList(list: IGameLeaderboard[]) {
+      return list.map((player) => (player.player_name === player_name ? { ...player, score } : player))
+    }
+
+    setLeaderboard((prev) => updateList(prev))
+    setTop5Leaderboard((prev) => updateList(prev))
+  }, [props.updatedPlayer])
 
   if (isLoading) return <LeaderBoardSkeletons />
 

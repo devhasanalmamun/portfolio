@@ -14,7 +14,8 @@ export default function SnakeGame() {
   const [savedUsername, setSavedUsername] = useState<string>('') // saved username from localStorage
   const [usernameInput, setUsernameInput] = useState<string>('') // username input from user
 
-  const { snake, food, startGame, isRunning, previousSnake, lastTick, score } = useSnakeGame(savedUsername)
+  const { snake, food, startGame, isRunning, previousSnake, lastTick, score, updatedPlayer } =
+    useSnakeGame(savedUsername)
 
   function handleSaveUsername() {
     const trimmedUsername = usernameInput.trim()
@@ -49,7 +50,7 @@ export default function SnakeGame() {
       <div className="flex w-[220px] flex-col justify-between">
         <div className="space-y-6">
           <ControlsHint />
-          <Leaderboard gameKey="snake_game" />
+          <Leaderboard gameKey="snake_game" updatedPlayer={updatedPlayer} />
 
           <p className="text-sm text-theme-foreground">
             {savedUsername ? `${savedUsername}'s score:` : 'score:'} <span className="text-primary">{score}</span>
