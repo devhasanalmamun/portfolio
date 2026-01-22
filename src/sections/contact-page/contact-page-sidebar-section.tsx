@@ -1,5 +1,6 @@
 import { IconCall, IconGmail, IconArrowDownFilled } from '@/components/icons'
 import IconLink from '@/components/icons/icon-link'
+import Link from 'next/link'
 
 const socialLinks = [
   { href: 'https://www.linkedin.com/in/nullishcoalesce/', label: 'LinkedIn' },
@@ -25,9 +26,14 @@ export default function ContactPageSidebarSection() {
           >
             <IconGmail className="h-4 w-5" /> dev.hasanalmamun@
           </a>
-          <a href="tel:+8801903098148" className="flex items-center gap-2" target="_blank" rel="noopener noreferrer">
-            <IconCall className="h-5 w-5" /> +8801903098148
-          </a>
+          <Link
+            href="https://wa.me/8801903098148"
+            className="flex items-center gap-2"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <IconCall className="h-5 w-5" /> WhatsApp
+          </Link>
         </div>
       </div>
 
