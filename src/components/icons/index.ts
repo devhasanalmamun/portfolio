@@ -1,4 +1,7 @@
 export { default as IconArrowDownFilled } from '@/components/icons/icon-arrow-down-filled'
+export { default as IconMarkdownFilled } from '@/components/icons/icon-markdown-filled'
+export { default as IconFolderFilled } from '@/components/icons/icon-folder-filled'
+export { default as IconArrowRight } from '@/components/icons/icon-arrow-right'
 export { default as IconLinkedin } from '@/components/icons/icon-linkedin'
 export { default as IconFacebook } from '@/components/icons/icon-facebook'
 export { default as IconGithub } from '@/components/icons/icon-github'
