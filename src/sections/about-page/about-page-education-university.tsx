@@ -20,7 +20,7 @@ export default function AboutPageEducationUniversity() {
         </div>
 
         <div className="flex flex-col items-end">
-          <p className="text-theme-link-foreground">present</p>
+          <p className="text-theme-link-foreground">2022 - Present</p>
           <p className="mt-1 text-theme-foreground">Dhaka, Bangladesh</p>
         </div>
       </div>

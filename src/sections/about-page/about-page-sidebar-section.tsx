@@ -9,6 +9,7 @@ interface IProps {
 }
 
 export default function AboutPageSidebarSection(props: IProps) {
+  const isEducations = props.activePersonalInfoSection === 'diploma' || props.activePersonalInfoSection === 'university'
   return (
     <>
       <div>
@@ -19,22 +20,35 @@ export default function AboutPageSidebarSection(props: IProps) {
 
         <div className="space-y-2 border-y border-theme-stroke px-6 py-4">
           <div className="flex items-center gap-4">
-            <IconArrowRight className="mb-0.5" />
+            <IconArrowRight
+              className={cn('mb-0.5', props.activePersonalInfoSection === 'bio' && 'text-theme-heading-foreground')}
+            />
             <div
               className="flex cursor-pointer items-center gap-2"
               onClick={() => props.setActivePersonalInfoSection('bio')}
             >
-              <IconFolderFilled className="mb-0.5 text-rose-400" /> <span>bio</span>
+              <IconFolderFilled className="mb-0.5 text-rose-400" />{' '}
+              <span className={cn(props.activePersonalInfoSection === 'bio' && 'text-theme-heading-foreground')}>
+                bio
+              </span>
             </div>
           </div>
 
           <div className="flex items-center gap-4">
-            <IconArrowRight className="mb-0.5" />
+            <IconArrowRight
+              className={cn(
+                'mb-0.5',
+                props.activePersonalInfoSection === 'interests' && 'text-theme-heading-foreground',
+              )}
+            />
             <div
               className="flex cursor-pointer items-center gap-2"
               onClick={() => props.setActivePersonalInfoSection('interests')}
             >
-              <IconFolderFilled className="mb-0.5 text-teal-400" /> <span>interests</span>
+              <IconFolderFilled className="mb-0.5 text-teal-400" />
+              <span className={cn(props.activePersonalInfoSection === 'interests' && 'text-theme-heading-foreground')}>
+                interests
+              </span>
             </div>
           </div>
 
@@ -43,7 +57,7 @@ export default function AboutPageSidebarSection(props: IProps) {
               <AccordionTrigger className="flex items-center gap-4">
                 <div className="flex items-center gap-2">
                   <IconFolderFilled className="mb-0.5 text-indigo-500" />
-                  <span>educations</span>
+                  <span className={cn(isEducations && 'text-theme-heading-foreground')}>educations</span>
                 </div>
               </AccordionTrigger>
               <AccordionContent className="mt-2 ml-10">
