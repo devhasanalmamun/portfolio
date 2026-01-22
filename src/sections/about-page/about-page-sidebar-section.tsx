@@ -1,8 +1,14 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { IconCall, IconGmail, IconArrowDownFilled, IconArrowRight, IconMarkdownFilled } from '@/components/icons'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { IconFolderFilled } from '@/components/icons'
+import { cn } from '@/lib/utils'
 
-export default function AboutPageSidebarSection() {
+interface IProps {
+  activePersonalInfoSection: PersonalInfoSection
+  setActivePersonalInfoSection: (personalInfoSection: PersonalInfoSection) => void
+}
+
+export default function AboutPageSidebarSection(props: IProps) {
   return (
     <>
       <div>
@@ -14,14 +20,20 @@ export default function AboutPageSidebarSection() {
         <div className="space-y-2 border-y border-theme-stroke px-6 py-4">
           <div className="flex items-center gap-4">
             <IconArrowRight className="mb-0.5" />
-            <div className="flex items-center gap-2">
+            <div
+              className="flex cursor-pointer items-center gap-2"
+              onClick={() => props.setActivePersonalInfoSection('bio')}
+            >
               <IconFolderFilled className="mb-0.5 text-rose-400" /> <span>bio</span>
             </div>
           </div>
 
           <div className="flex items-center gap-4">
             <IconArrowRight className="mb-0.5" />
-            <div className="flex items-center gap-2">
+            <div
+              className="flex cursor-pointer items-center gap-2"
+              onClick={() => props.setActivePersonalInfoSection('interests')}
+            >
               <IconFolderFilled className="mb-0.5 text-teal-400" /> <span>interests</span>
             </div>
           </div>
@@ -35,10 +47,22 @@ export default function AboutPageSidebarSection() {
                 </div>
               </AccordionTrigger>
               <AccordionContent className="mt-2 ml-10">
-                <p className="flex items-center gap-2">
-                  <IconMarkdownFilled className="mb-0.5" /> high-school
+                <p
+                  className={cn(
+                    'flex cursor-pointer items-center gap-2',
+                    props.activePersonalInfoSection === 'diploma' && 'text-indigo-500',
+                  )}
+                  onClick={() => props.setActivePersonalInfoSection('diploma')}
+                >
+                  <IconMarkdownFilled className="mb-0.5" /> diploma
                 </p>
-                <p className="flex items-center gap-2">
+                <p
+                  className={cn(
+                    'flex cursor-pointer items-center gap-2',
+                    props.activePersonalInfoSection === 'university' && 'text-indigo-500',
+                  )}
+                  onClick={() => props.setActivePersonalInfoSection('university')}
+                >
                   <IconMarkdownFilled className="mb-0.5" /> university
                 </p>
               </AccordionContent>

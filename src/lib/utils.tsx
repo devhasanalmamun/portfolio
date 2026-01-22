@@ -1,6 +1,8 @@
 import { twMerge } from 'tailwind-merge'
 import clsx, { ClassValue } from 'clsx'
 
+import { IconAward, IconGraduationCap, IconHeartHandshake, IconUser } from '@/components/icons'
+
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
@@ -31,4 +33,33 @@ export function normalizeName(name: string) {
 
 export function isUniqueViolation(error: any) {
   return error.code === '23505' // postgres unique violation error code
+}
+
+export function mapInfoSectionToTitle(activePersonalInfoSection: PersonalInfoSection) {
+  const titleMap = {
+    bio: 'bio',
+    interests: 'interests',
+    university: 'university',
+    diploma: 'diploma',
+  }
+
+  const colorMap = {
+    bio: 'bg-red-400',
+    interests: 'bg-teal-500',
+    university: 'bg-indigo-500',
+    diploma: 'bg-indigo-500',
+  }
+
+  const iconMap = {
+    bio: <IconUser />,
+    interests: <IconHeartHandshake />,
+    university: <IconGraduationCap />,
+    diploma: <IconAward />,
+  }
+
+  return {
+    title: titleMap[activePersonalInfoSection],
+    color: colorMap[activePersonalInfoSection],
+    icon: iconMap[activePersonalInfoSection],
+  }
 }
