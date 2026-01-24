@@ -3,6 +3,7 @@
 import AboutPageEducationUniversity from '@/sections/about-page/about-page-education-university'
 import AboutPageEducationDiploma from '@/sections/about-page/about-page-education-diploma'
 import AboutPageInterestsSection from '@/sections/about-page/about-page-interests-section'
+import AboutPageCodeSnippet from '@/sections/about-page/about-page-code-snippet'
 import AboutPageBioSection from '@/sections/about-page/about-page-bio-section'
 import { cn, mapInfoSectionToTitle } from '@/lib/utils'
 
@@ -30,7 +31,9 @@ export default function AboutPageMainSection(props: IProps) {
       </div>
 
       {/* Right panel intentionally empty */}
-      <div className="col-span-5 border-l border-theme-stroke" />
+      <div className="col-span-5 border-l border-theme-stroke">
+        <AboutPageCodeSnippet />
+      </div>
     </>
   )
 }
