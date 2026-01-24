@@ -53,8 +53,8 @@ export default function AboutPageSidebarSection(props: IProps) {
             </div>
           </div>
 
-          <Accordion type="single" collapsible>
-            <AccordionItem value="high-school">
+          <Accordion type="single" collapsible defaultValue="educations">
+            <AccordionItem value="educations">
               <AccordionTrigger className="flex items-center gap-4">
                 <div className="flex items-center gap-2">
                   <IconFolderFilled className="mb-0.5 text-indigo-500" />
