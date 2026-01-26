@@ -6,6 +6,7 @@ import AboutPageInterestsSection from '@/sections/about-page/about-page-interest
 import AboutPageCodeSnippet from '@/sections/about-page/about-page-code-snippet'
 import AboutPageBioSection from '@/sections/about-page/about-page-bio-section'
 import { cn, mapInfoSectionToTitle } from '@/lib/utils'
+import { PersonalInfoSection } from '@/types/global'
 
 interface IProps {
   activePersonalInfoSection: PersonalInfoSection
@@ -16,7 +17,7 @@ export default function AboutPageMainSection(props: IProps) {
   return (
     <>
       <div className="col-span-7 border-r border-theme-stroke">
-        <div className="flex items-center gap-3 border-b border-theme-stroke px-4 py-4">
+        <div className="flex items-center gap-3 border-b border-theme-stroke px-4 py-3">
           <span className="text-theme-heading-foreground">{icon}</span>
           <span className="font-semibold text-theme-heading-foreground">{title}</span>
           <div className={cn('h-0.5 w-12', color)}></div>

@@ -9,7 +9,7 @@ export default function AppLayout(props: IProps) {
   return (
     <>
       <AppNavbar />
-      <main className="relative flex-1 overflow-hidden">{props.children}</main>
+      <main className="relative flex-1">{props.children}</main>
       <AppFooter />
     </>
   )

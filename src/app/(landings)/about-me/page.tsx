@@ -4,6 +4,7 @@ import { useState } from 'react'
 
 import AboutPageSidebarSection from '@/sections/about-page/about-page-sidebar-section'
 import AboutPageMainSection from '@/sections/about-page/about-page-main-section'
+import { PersonalInfoSection } from '@/types/global'
 
 export default function Page() {
   const [activePersonalInfoSection, setActivePersonalInfoSection] = useState<PersonalInfoSection>('university')

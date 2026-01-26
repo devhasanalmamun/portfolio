@@ -12,7 +12,7 @@ export default function ContactPageSidebarSection() {
   return (
     <>
       <div>
-        <p className="flex items-center gap-3 px-6 py-4 text-theme-heading-foreground">
+        <p className="flex items-center gap-3 px-6 py-3 text-theme-heading-foreground">
           <IconArrowDownFilled className="mt-1" />
           contacts
         </p>

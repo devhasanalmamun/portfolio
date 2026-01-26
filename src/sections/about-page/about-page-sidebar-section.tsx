@@ -1,8 +1,10 @@
+import Link from 'next/link'
+
 import { IconCall, IconGmail, IconArrowDownFilled, IconArrowRight, IconMarkdownFilled } from '@/components/icons'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { IconFolderFilled } from '@/components/icons'
+import { PersonalInfoSection } from '@/types/global'
 import { cn } from '@/lib/utils'
-import Link from 'next/link'
 
 interface IProps {
   activePersonalInfoSection: PersonalInfoSection
@@ -14,7 +16,7 @@ export default function AboutPageSidebarSection(props: IProps) {
   return (
     <>
       <div>
-        <p className="flex items-center gap-3 px-6 py-4 text-theme-heading-foreground">
+        <p className="flex items-center gap-3 px-6 py-3 text-theme-heading-foreground">
           <IconArrowDownFilled className="mt-1" />
           personal-info
         </p>
