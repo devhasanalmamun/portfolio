@@ -1,8 +1,10 @@
-import { IconArrowDownFilled, IconCss, IconHtml, IconLaravel, IconNextjs, IconReact } from '@/components/icons'
+import { BotIcon, MonitorIcon, ServerIcon, SmartphoneIcon } from 'lucide-react'
+
+import { IconArrowDownFilled } from '@/components/icons'
 import { Checkbox } from '@/components/ui/checkbox'
+import { ProjectFilter } from '@/types/global'
 import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
-import { ProjectFilter } from '@/types/global'
 
 interface IProps {
   activeProjectFilter: ProjectFilter
@@ -18,98 +20,96 @@ export default function ProjectPageSidebarSection(props: IProps) {
       </p>
 
       <div className="space-y-2.5 px-6 py-4">
-        {/* Html Filter */}
+        {/* All Filter */}
         <div className="flex items-center gap-6">
           <Checkbox
-            id="html"
-            checked={props.activeProjectFilter === 'html'}
-            onCheckedChange={(checked) => props.setActiveProjectFilter(checked === true ? 'html' : 'all')}
+            id="all"
+            checked={props.activeProjectFilter === 'all'}
+            onCheckedChange={(checked) => props.setActiveProjectFilter(checked === true ? 'all' : 'all')}
           />
           <Label
-            htmlFor="html"
+            htmlFor="all"
             className={cn(
               'mb-0 flex cursor-pointer items-center gap-2 font-normal',
-              props.activeProjectFilter === 'html' && 'text-theme-heading-foreground',
+              props.activeProjectFilter === 'all' && 'text-theme-heading-foreground',
             )}
           >
-            <IconHtml />
-            HTML
+            All
+          </Label>
+        </div>
+        {/* Front-end Filter */}
+        <div className="flex items-center gap-6">
+          <Checkbox
+            id="front-end"
+            checked={props.activeProjectFilter === 'front-end'}
+            onCheckedChange={(checked) => props.setActiveProjectFilter(checked === true ? 'front-end' : 'all')}
+          />
+          <Label
+            htmlFor="front-end"
+            className={cn(
+              'mb-0 flex cursor-pointer items-center gap-2 font-normal',
+              props.activeProjectFilter === 'front-end' && 'text-theme-heading-foreground',
+            )}
+          >
+            <MonitorIcon className="size-4" />
+            Front End
           </Label>
         </div>
 
         {/* Css Filter */}
         <div className="flex items-center gap-6">
           <Checkbox
-            id="css"
-            checked={props.activeProjectFilter === 'css'}
-            onCheckedChange={(checked) => props.setActiveProjectFilter(checked === true ? 'css' : 'all')}
+            id="full-stack"
+            checked={props.activeProjectFilter === 'full-stack'}
+            onCheckedChange={(checked) => props.setActiveProjectFilter(checked === true ? 'full-stack' : 'all')}
           />
           <Label
-            htmlFor="css"
+            htmlFor="full-stack"
             className={cn(
               'mb-0 flex cursor-pointer items-center gap-2 font-normal',
-              props.activeProjectFilter === 'css' && 'text-theme-heading-foreground',
+              props.activeProjectFilter === 'full-stack' && 'text-theme-heading-foreground',
             )}
           >
-            <IconCss />
-            CSS
+            <ServerIcon className="size-4" />
+            Full Stack
           </Label>
         </div>
 
         {/* React Filter */}
         <div className="flex items-center gap-6">
           <Checkbox
-            id="react"
-            checked={props.activeProjectFilter === 'react'}
-            onCheckedChange={(checked) => props.setActiveProjectFilter(checked === true ? 'react' : 'all')}
+            id="mobile-app"
+            checked={props.activeProjectFilter === 'mobile-app'}
+            onCheckedChange={(checked) => props.setActiveProjectFilter(checked === true ? 'mobile-app' : 'all')}
           />
           <Label
-            htmlFor="react"
+            htmlFor="mobile-app"
             className={cn(
               'mb-0 flex cursor-pointer items-center gap-2 font-normal',
-              props.activeProjectFilter === 'react' && 'text-theme-heading-foreground',
+              props.activeProjectFilter === 'mobile-app' && 'text-theme-heading-foreground',
             )}
           >
-            <IconReact />
-            React
+            <SmartphoneIcon className="size-4" />
+            Mobile App
           </Label>
         </div>
 
         {/* Nextjs Filter */}
         <div className="flex items-center gap-6">
           <Checkbox
-            id="nextjs"
-            checked={props.activeProjectFilter === 'nextjs'}
-            onCheckedChange={(checked) => props.setActiveProjectFilter(checked === true ? 'nextjs' : 'all')}
+            id="vibe-code"
+            checked={props.activeProjectFilter === 'vibe-code'}
+            onCheckedChange={(checked) => props.setActiveProjectFilter(checked === true ? 'vibe-code' : 'all')}
           />
           <Label
-            htmlFor="nextjs"
+            htmlFor="vibe-code"
             className={cn(
               'mb-0 flex cursor-pointer items-center gap-2 font-normal',
-              props.activeProjectFilter === 'nextjs' && 'text-theme-heading-foreground',
+              props.activeProjectFilter === 'vibe-code' && 'text-theme-heading-foreground',
             )}
           >
-            <IconNextjs />
-            Nextjs
-          </Label>
-        </div>
-
-        {/* Laravel Filter */}
-        <div className="flex items-center gap-6">
-          <Checkbox
-            id="laravel"
-            checked={props.activeProjectFilter === 'laravel'}
-            onCheckedChange={(checked) => props.setActiveProjectFilter(checked === true ? 'laravel' : 'all')}
-          />
-          <Label
-            htmlFor="laravel"
-            className={cn(
-              'mb-0 flex cursor-pointer items-center gap-2 font-normal',
-              props.activeProjectFilter === 'laravel' && 'text-theme-heading-foreground',
-            )}
-          >
-            <IconLaravel />
-            Laravel
+            <BotIcon className="size-4" />
+            Vibe Code
           </Label>
         </div>
       </div>

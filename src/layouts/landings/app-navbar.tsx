@@ -23,15 +23,17 @@ export default function AppNavbar() {
 
         <ul className="flex items-center">
           {pages.map((page, index) => (
-            <li
-              key={index}
-              className={cn(
-                'cursor-pointer border-l border-theme-stroke p-4 transition-colors duration-300 hover:border-l-primary hover:text-theme-heading-foreground',
-                pages.length - 1 === index && 'border-r',
-                isRouteActive(pathname, page.href, page.exact) && 'border-l-primary text-theme-heading-foreground',
-              )}
-            >
-              <Link href={page.href}>{page.name}</Link>
+            <li key={index}>
+              <Link
+                className={cn(
+                  'inline-block cursor-pointer border-l border-theme-stroke p-4 transition-colors duration-300 hover:border-l-primary hover:text-theme-heading-foreground',
+                  pages.length - 1 === index && 'border-r',
+                  isRouteActive(pathname, page.href, page.exact) && 'border-l-primary text-theme-heading-foreground',
+                )}
+                href={page.href}
+              >
+                {page.name}
+              </Link>
             </li>
           ))}
         </ul>
