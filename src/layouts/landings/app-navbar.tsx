@@ -1,9 +1,11 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
+import { MenuIcon } from 'lucide-react'
 import Link from 'next/link'
 
 import { cn, isRouteActive } from '@/lib/utils'
+import { Button } from '@/components/ui/button'
 
 const pages = [
   { href: '/', name: '_hello', exact: true },
@@ -17,11 +19,12 @@ export default function AppNavbar() {
   return (
     <nav className="flex items-center justify-between border-b border-theme-stroke">
       <div className="flex items-center">
-        <Link href="/" className="w-72 px-6">
+        <Link href="/" className="w-fit border-r border-theme-stroke px-6 py-3.5 lg:w-72 lg:border-r-0 lg:py-0">
           Hasan Al Mamun
         </Link>
 
-        <ul className="flex items-center">
+        {/* Desktop Navbar */}
+        <ul className="hidden items-center lg:flex">
           {pages.map((page, index) => (
             <li key={index}>
               <Link
@@ -42,12 +45,19 @@ export default function AppNavbar() {
       <Link
         href="/contact-me"
         className={cn(
-          'flex items-center gap-2.5 border-l border-theme-stroke p-4 transition-colors duration-300 hover:border-l-primary hover:text-theme-heading-foreground',
+          'hidden items-center gap-2.5 border-l border-theme-stroke p-4 transition-colors duration-300 hover:border-l-primary hover:text-theme-heading-foreground lg:flex',
           isRouteActive(pathname, '/contact-me', true) && 'border-l-primary text-theme-heading-foreground',
         )}
       >
         _contact-me
       </Link>
+
+      {/* Mobile Navbar */}
+      <div className="flex items-center border-l border-theme-stroke lg:hidden">
+        <Button type="button" variant="ghost" className="cursor-pointer rounded-none border-0 p-4.5 outline-0">
+          <MenuIcon className="size-4" />
+        </Button>
+      </div>
     </nav>
   )
 }

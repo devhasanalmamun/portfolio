@@ -15,8 +15,8 @@ export function isValidPhone(value: string): boolean {
 export function generateRandomKeyframes(count: number = 5): number[] {
   const keyframes = []
   for (let i = 0; i < count; i++) {
-    // Random between -100px and 100px
-    keyframes.push(Math.random() * 200 - 100)
+    // Random between -50px and 50px
+    keyframes.push(Math.random() * 100 - 50)
   }
   // Ensure it loops back to start for smooth infinite animation
   keyframes.push(keyframes[0])
