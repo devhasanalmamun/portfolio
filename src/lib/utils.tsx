@@ -2,6 +2,7 @@ import { twMerge } from 'tailwind-merge'
 import clsx, { ClassValue } from 'clsx'
 
 import { IconAward, IconGraduationCap, IconHeartHandshake, IconUser } from '@/components/icons'
+import { PersonalInfoSection } from '@/types/global'
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
