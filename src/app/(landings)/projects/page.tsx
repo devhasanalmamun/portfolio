@@ -19,10 +19,7 @@ export default function Page() {
       </div>
 
       <div className="flex-1">
-        <ProjectPageMainSection
-          activeProjectFilter={activeProjectFilter}
-          setActiveProjectFilter={setActiveProjectFilter}
-        />
+        <ProjectPageMainSection activeProjectFilter={activeProjectFilter} />
       </div>
     </div>
   )

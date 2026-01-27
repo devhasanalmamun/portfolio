@@ -38,7 +38,7 @@ export default function ProjectCard(props: IProps) {
         />
       </div>
 
-      <div className="space-y-4 px-4 pb-4">
+      <div className="flex flex-col space-y-4 px-4 pb-4">
         {/* Description */}
         <p className="text-xs leading-relaxed text-theme-foreground">{props.project.description}</p>
 
