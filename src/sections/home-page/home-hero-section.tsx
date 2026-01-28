@@ -1,5 +1,6 @@
 import { atomOneDark } from 'react-syntax-highlighter/dist/esm/styles/hljs'
 import SyntaxHighlighter from 'react-syntax-highlighter'
+import { useIsMobile } from '@/hooks/use-is-mobile'
 import { DownloadIcon } from 'lucide-react'
 import Link from 'next/link'
 
@@ -13,24 +14,24 @@ const sequences = [
   'Web Designer',
   'React Developer',
   'Next.js Developer',
+  'JS/TS Developer',
   'Laravel Developer',
-  'Tailwind CSS Developer',
-  'TypeScript Developer',
-  'JavaScript Developer',
   'HTML Developer',
   'CSS Developer',
 ]
 
 export default function HomeHeroSection() {
+  const isMobile = useIsMobile()
+
   return (
     <div className="grid h-full grid-cols-1 items-center xl:grid-cols-2">
       <div>
-        <div className="mb-16">
-          <p className="mb-1 text-lg">Hello all, I'm</p>
-          <Heading variant="h1" className="mb-2">
+        <div className="mb-8 md:mb-16">
+          <p className="mb-1 text-base md:text-lg">Hello all, I'm</p>
+          <Heading variant={isMobile ? 'h3' : 'h1'} className="mb-2">
             Hasan Al Mamun
           </Heading>
-          <Heading variant="h4" className="text-indigo-500">
+          <Heading variant={isMobile ? 'h6' : 'h4'} className="text-indigo-500">
             &gt; <Typewriter sequences={sequences} baseText="I'm a " />
           </Heading>
 
@@ -60,7 +61,7 @@ export default function HomeHeroSection() {
                 },
               }}
             >
-              {`const github = "https://github.com/devhasanalmamun"`}
+              {!isMobile ? `const github = "https://github.com/devhasanalmamun"` : `const github = "@devhasanalmamun"`}
             </SyntaxHighlighter>
           </Link>
         </div>

@@ -55,7 +55,7 @@ export default function Typewriter({ sequences, baseText = "I'm a ", className =
       <motion.span
         animate={{ opacity: [1, 0] }}
         transition={{ duration: 0.8, repeat: Infinity, repeatType: 'reverse' }}
-        className="inline-block"
+        className="inline-block -tracking-tighter"
       >
         |
       </motion.span>
