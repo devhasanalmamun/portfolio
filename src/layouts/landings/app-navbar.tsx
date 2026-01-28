@@ -1,9 +1,12 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import { MenuIcon } from 'lucide-react'
+import { MenuIcon, X } from 'lucide-react'
+import * as React from 'react'
 import Link from 'next/link'
 
+import { Drawer, DrawerClose, DrawerContent, DrawerTrigger } from '@/components/ui/drawer'
+import { DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { cn, isRouteActive } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 
@@ -15,6 +18,7 @@ const pages = [
 
 export default function AppNavbar() {
   const pathname = usePathname()
+  const [mobileOpen, setMobileOpen] = React.useState(false)
 
   return (
     <nav className="flex items-center justify-between border-b border-theme-stroke">
@@ -54,9 +58,66 @@ export default function AppNavbar() {
 
       {/* Mobile Navbar */}
       <div className="flex items-center border-l border-theme-stroke lg:hidden">
-        <Button type="button" variant="ghost" className="cursor-pointer rounded-none border-0 p-4.5 outline-0">
-          <MenuIcon className="size-4" />
-        </Button>
+        <Drawer
+          open={mobileOpen}
+          onOpenChange={(open) => {
+            setMobileOpen(open)
+            if (open && document.activeElement instanceof HTMLElement) document.activeElement.blur()
+          }}
+          direction="right"
+        >
+          <DrawerTrigger asChild>
+            <Button type="button" variant="ghost" className="cursor-pointer rounded-none border-0 p-4.5 outline-0">
+              <MenuIcon className="size-4" />
+            </Button>
+          </DrawerTrigger>
+
+          <DrawerContent>
+            <div className="flex items-center justify-between border-b border-theme-stroke px-6 py-3.5">
+              <DialogTitle className="font-medium text-theme-heading-foreground/90">
+                <Link href="/">Hasan Al Mamun</Link>
+              </DialogTitle>
+
+              <DrawerClose asChild>
+                <Button type="button" variant="ghost" className="rounded-none border-0 p-3">
+                  <X className="size-4" />
+                </Button>
+              </DrawerClose>
+            </div>
+
+            <div className="p-6">
+              <DialogDescription># navigate:</DialogDescription>
+              <ul className="mt-6 divide-y divide-theme-stroke">
+                {pages.map((page) => (
+                  <li key={page.href}>
+                    <Link
+                      href={page.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={cn(
+                        'block w-full px-2 py-4 text-left transition-colors hover:text-theme-heading-foreground/70',
+                        isRouteActive(pathname, page.href, page.exact) && 'text-theme-heading-foreground/90',
+                      )}
+                    >
+                      {page.name}
+                    </Link>
+                  </li>
+                ))}
+                <li className="pt-2">
+                  <Link
+                    href="/contact-me"
+                    onClick={() => setMobileOpen(false)}
+                    className={cn(
+                      'block w-full px-2 py-4 text-left transition-colors hover:text-theme-heading-foreground/70',
+                      isRouteActive(pathname, '/contact-me', true) && 'text-theme-heading-foreground/90',
+                    )}
+                  >
+                    _contact-me
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </DrawerContent>
+        </Drawer>
       </div>
     </nav>
   )
