@@ -3,8 +3,8 @@ import ContactPageMainSection from '@/sections/contact-page/contact-page-main-se
 
 export default function Contact() {
   return (
-    <div className="flex h-full">
-      <div className="h-full w-[289px] border-r border-theme-stroke">
+    <div className="h-full md:flex">
+      <div className="border-theme-stroke md:h-full md:w-[289px] md:border-r">
         <ContactPageSidebarSection />
       </div>
 

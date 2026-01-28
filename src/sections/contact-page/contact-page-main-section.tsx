@@ -23,7 +23,7 @@ export default function ContactPageMainSection() {
 
   return (
     <>
-      <div className="col-span-7 flex items-center justify-center border-r border-theme-stroke">
+      <div className="col-span-12 flex items-center justify-center border-theme-stroke lg:col-span-7 lg:border-r">
         <ContactPageFormSection
           register={register}
           handleSubmit={handleSubmit}
@@ -32,7 +32,7 @@ export default function ContactPageMainSection() {
         />
       </div>
 
-      <div className="col-span-5 px-4 py-14">
+      <div className="hidden px-4 py-14 lg:col-span-5 lg:block">
         <ContactPageCodeBlockSection name={name} email={email} message={message} />
       </div>
     </>

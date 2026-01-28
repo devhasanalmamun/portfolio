@@ -59,7 +59,7 @@ function AccordionContent({ className, children, ...props }: React.ComponentProp
       className="overflow-hidden text-[15px] text-theme-foreground transition-all duration-300 data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
       {...props}
     >
-      <div className={cn('pb-5 md:pb-6', className)}>{children}</div>
+      <div className={cn(className)}>{children}</div>
     </AccordionPrimitive.Content>
   )
 }

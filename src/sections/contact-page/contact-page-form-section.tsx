@@ -33,7 +33,7 @@ const validationRules = {
 
 export default function ContactPageFormSection(props: IProps) {
   return (
-    <form className="min-w-sm space-y-6 px-4 py-14" onSubmit={props.handleSubmit(props.onSubmitHandler)}>
+    <form className="min-w-full space-y-6 px-4 py-14 sm:min-w-sm" onSubmit={props.handleSubmit(props.onSubmitHandler)}>
       <div>
         <Label htmlFor="name">_name:</Label>
         <Input
