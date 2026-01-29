@@ -1,38 +1,31 @@
-'use client'
-
-import { motion } from 'framer-motion'
-
 import HomeHeroSection from '@/sections/home-page/home-hero-section'
-import { generateRandomKeyframes } from '@/lib/utils'
+import { getLeaderboard } from '@/services/service-leaderboard'
+import BgMotion from '@/sections/home-page/bg-motion'
 
-export default function Home() {
-  const firstBgX = generateRandomKeyframes()
-  const firstBgY = generateRandomKeyframes()
-  const secondBgX = generateRandomKeyframes()
-  const secondBgY = generateRandomKeyframes()
+const PAGE_SIZE = 10
+const PAGE_SIZE_PLUS_ONE = PAGE_SIZE + 1
+
+export default async function Home() {
+  const snakeGameKey = 'snake_game'
+
+  const [top5, firstPagePlusOne] = await Promise.all([
+    getLeaderboard(snakeGameKey, { limit: 5 }),
+    getLeaderboard(snakeGameKey, { limit: PAGE_SIZE_PLUS_ONE }),
+  ])
 
   return (
     <div className="h-full overflow-hidden">
       <section className="mx-auto h-full max-w-7xl px-4">
-        <HomeHeroSection />
+        <HomeHeroSection
+          gameKey={snakeGameKey}
+          initalTop5={top5}
+          initialLeaderboard={firstPagePlusOne.slice(0, PAGE_SIZE)}
+          initialHasMore={firstPagePlusOne.length > PAGE_SIZE}
+        />
       </section>
 
       <div>
-        <motion.div
-          className="absolute top-[42%] left-[30%] -z-10 h-60 w-36 -translate-x-1/2 -translate-y-1/2 -rotate-40 blur-[60px] xl:left-[64%] xl:h-80 xl:w-64 2xl:h-113 2xl:w-80.5"
-          animate={{ x: firstBgX, y: firstBgY }}
-          transition={{ duration: 20, repeat: Infinity, repeatType: 'loop', ease: 'easeInOut' }}
-        >
-          <div className="h-full w-full rounded-2xl bg-[#00D5BE]/20 xl:bg-[#00D5BE]/40" />
-        </motion.div>
-
-        <motion.div
-          className="absolute top-[55%] left-[20%] -z-10 h-40 w-32 -translate-x-1/2 -translate-y-1/2 rotate-22 blur-[60px] xl:left-[82%] xl:h-80 xl:w-64 2xl:h-113 2xl:w-80.5"
-          animate={{ x: secondBgX, y: secondBgY }}
-          transition={{ duration: 25, repeat: Infinity, repeatType: 'loop', ease: 'easeInOut' }}
-        >
-          <div className="h-full w-full rounded-2xl bg-indigo-500/30 xl:bg-indigo-500/40" />
-        </motion.div>
+        <BgMotion />
       </div>
     </div>
   )

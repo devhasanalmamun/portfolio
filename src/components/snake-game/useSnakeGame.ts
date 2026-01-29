@@ -3,10 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { COLS, ROWS, SNAKE_GAME_KEY, SNAKE_SPEED } from '@/components/snake-game/game-config'
-import { getLeaderboard, updateOrSaveScore } from '@/services/service-leaderboard'
+import { updateOrSaveScore } from '@/services/service-leaderboard'
 import { Direction, Point } from '@/components/snake-game/types'
 import sfx from '@/lib/sfx'
-import { IGameLeaderboard } from '@/types/games'
 
 function getRandomPoint(): Point {
   return {
@@ -24,7 +23,6 @@ const INITIAL_SNAKE: Point[] = [{ x: Math.floor(COLS / 2), y: Math.floor(ROWS / 
 
 export default function useSnakeGame(savedUsername: string) {
   // React state = UI // Rendering
-  const [updatedPlayer, setUpdatedPlayer] = useState<IGameLeaderboard | null>(null)
   const [snake, setSnake] = useState<Point[]>(INITIAL_SNAKE)
   const [food, setFood] = useState<Point>(() => getRandomPoint())
   const [isRunning, setIsRunning] = useState(false)
@@ -120,8 +118,7 @@ export default function useSnakeGame(savedUsername: string) {
 
     // save the score to the leaderboard
     async function saveScoreToLeaderboard() {
-      const updatedPlayer = await updateOrSaveScore(SNAKE_GAME_KEY, savedUsernameRef.current, scoreRef.current)
-      if (updatedPlayer) setUpdatedPlayer(updatedPlayer)
+      await updateOrSaveScore(SNAKE_GAME_KEY, savedUsernameRef.current, scoreRef.current)
     }
 
     saveScoreToLeaderboard()
@@ -171,6 +168,5 @@ export default function useSnakeGame(savedUsername: string) {
     startGame,
     previousSnake: previousSnakeRef.current,
     lastTick: lastTickRef.current,
-    updatedPlayer,
   }
 }

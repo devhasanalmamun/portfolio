@@ -1,3 +1,5 @@
+'use client'
+
 import { atomOneDark } from 'react-syntax-highlighter/dist/esm/styles/hljs'
 import SyntaxHighlighter from 'react-syntax-highlighter'
 import { useIsMobile } from '@/hooks/use-is-mobile'
@@ -5,6 +7,7 @@ import { DownloadIcon } from 'lucide-react'
 import Link from 'next/link'
 
 import SnakeGame from '@/components/snake-game/snake-game'
+import { GameKey, IGameLeaderboard } from '@/types/games'
 import Typewriter from '@/components/ui/typewriter'
 import { Button } from '@/components/ui/button'
 import Heading from '@/components/ui/heading'
@@ -20,7 +23,14 @@ const sequences = [
   'CSS Developer',
 ]
 
-export default function HomeHeroSection() {
+interface IProps {
+  gameKey: GameKey
+  initalTop5: IGameLeaderboard[]
+  initialLeaderboard: IGameLeaderboard[]
+  initialHasMore: boolean
+}
+
+export default function HomeHeroSection(props: IProps) {
   const isMobile = useIsMobile()
 
   return (
@@ -31,6 +41,7 @@ export default function HomeHeroSection() {
           <Heading variant={isMobile ? 'h3' : 'h1'} className="mb-2">
             Hasan Al Mamun
           </Heading>
+
           <Heading variant={isMobile ? 'h6' : 'h4'} className="text-indigo-500">
             &gt; <Typewriter sequences={sequences} baseText="I'm a " />
           </Heading>
@@ -68,7 +79,12 @@ export default function HomeHeroSection() {
       </div>
 
       <div className="hidden justify-self-end xl:block">
-        <SnakeGame />
+        <SnakeGame
+          gameKey={props.gameKey}
+          initialTop5={props.initalTop5}
+          initialLeaderboard={props.initialLeaderboard}
+          initialHasMore={props.initialHasMore}
+        />
       </div>
     </div>
   )

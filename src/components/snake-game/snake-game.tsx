@@ -8,14 +8,21 @@ import ControlsHint from '@/components/snake-game/ui/controls-hint'
 import Leaderboard from '@/components/snake-game/ui/leaderboard'
 import GameCanvas from '@/components/snake-game/ui/game-canvas'
 import useSnakeGame from '@/components/snake-game/useSnakeGame'
+import { GameKey, IGameLeaderboard } from '@/types/games'
 import Screws from '@/components/snake-game/ui/screws'
 
-export default function SnakeGame() {
+interface IProps {
+  gameKey: GameKey
+  initialTop5: IGameLeaderboard[]
+  initialLeaderboard: IGameLeaderboard[]
+  initialHasMore: boolean
+}
+
+export default function SnakeGame(props: IProps) {
   const [savedUsername, setSavedUsername] = useState<string>('') // saved username from localStorage
   const [usernameInput, setUsernameInput] = useState<string>('') // username input from user
 
-  const { snake, food, startGame, isRunning, previousSnake, lastTick, score, updatedPlayer } =
-    useSnakeGame(savedUsername)
+  const { snake, food, startGame, isRunning, previousSnake, lastTick, score } = useSnakeGame(savedUsername)
 
   function handleSaveUsername() {
     const trimmedUsername = usernameInput.trim()
@@ -50,7 +57,12 @@ export default function SnakeGame() {
       <div className="flex w-[220px] flex-col justify-between">
         <div className="space-y-6">
           <ControlsHint />
-          <Leaderboard gameKey="snake_game" updatedPlayer={updatedPlayer} />
+          <Leaderboard
+            gameKey={props.gameKey}
+            initialTop5={props.initialTop5}
+            initialLeaderboard={props.initialLeaderboard}
+            initialHasMore={props.initialHasMore}
+          />
 
           <p className="text-sm text-theme-foreground">
             {savedUsername ? `${savedUsername}'s score:` : 'score:'} <span className="text-primary">{score}</span>

@@ -1,6 +1,8 @@
+import { supabaseClient } from '@/lib/supabase/client-supabase'
 import { isUniqueViolation, normalizeName } from '@/lib/utils'
 import { GameKey, IGameLeaderboard } from '@/types/games'
-import { supabase } from '@/lib/supabase/supabase'
+
+const DEFAULT_PAGE_SIZE = 10
 
 async function getLeaderboard(
   gameKey: GameKey,
@@ -10,14 +12,14 @@ async function getLeaderboard(
   const offset = opts?.offset
 
   try {
-    let query = supabase
+    let query = supabaseClient
       .from('leaderboards')
       .select('player_name, score, id')
       .eq('game_key', gameKey)
       .order('score', { ascending: false })
 
     if (offset !== undefined) {
-      const pageSize = limit ?? 10
+      const pageSize = limit ?? DEFAULT_PAGE_SIZE
       query = query.range(offset, offset + pageSize - 1)
     }
 
@@ -44,7 +46,7 @@ async function updateOrSaveScore(gameKey: GameKey, playerName: string, score: nu
 
   try {
     // First, check if the user already exists for this game
-    const { data: insertedUser, error: insertError } = await supabase
+    const { data: insertedUser, error: insertError } = await supabaseClient
       .from('leaderboards')
       .insert({ game_key: gameKey, player_name: normalizedPlayerName, score })
       .select('id, game_key, player_name, score')
@@ -56,7 +58,7 @@ async function updateOrSaveScore(gameKey: GameKey, playerName: string, score: nu
     if (insertError && !isUniqueViolation(insertError)) throw new Error(insertError.message)
 
     // Only update if the new score is higher
-    const { data: updatedUser, error: updateError } = await supabase
+    const { data: updatedUser, error: updateError } = await supabaseClient
       .from('leaderboards')
       .update({ score, updated_at: new Date().toISOString() })
       .eq('game_key', gameKey)
@@ -67,8 +69,6 @@ async function updateOrSaveScore(gameKey: GameKey, playerName: string, score: nu
 
     if (updateError) throw new Error(updateError.message)
     if (!updatedUser) return updatedUser
-
-    console.log(updatedUser)
 
     return updatedUser
   } catch (error: any) {
