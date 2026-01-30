@@ -47,9 +47,9 @@ export default function HomeHeroSection(props: IProps) {
           </Heading>
 
           <Button className="mt-8" variant="primary" asChild>
-            <Link href="/assets/files/cv-hasan-al-mamun.pdf" target="_blank">
+            <a href="/assets/files/cv-hasan-al-mamun.pdf" target="_blank" rel="noopener noreferrer" download>
               <DownloadIcon /> Download My CV
-            </Link>
+            </a>
           </Button>
         </div>
 
