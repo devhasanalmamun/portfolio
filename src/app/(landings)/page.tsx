@@ -2,6 +2,10 @@ import HomeHeroSection from '@/sections/home-page/home-hero-section'
 import { getLeaderboard } from '@/services/service-leaderboard'
 import BgMotion from '@/sections/home-page/bg-motion'
 
+// Force dynamic rendering and disable caching for realtime data
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
+
 const PAGE_SIZE = 10
 const PAGE_SIZE_PLUS_ONE = PAGE_SIZE + 1
 
