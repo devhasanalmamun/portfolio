@@ -10,8 +10,8 @@ export default function Page() {
   const [activeProjectFilter, setActiveProjectFilter] = useState<ProjectFilter>('all')
 
   return (
-    <div className="flex h-full">
-      <div className="h-full w-[289px] border-r border-theme-stroke">
+    <div className="lg:flex lg:h-full">
+      <div className="h-full border-theme-stroke lg:w-[289px] lg:border-r">
         <ProjectPageSidebarSection
           activeProjectFilter={activeProjectFilter}
           setActiveProjectFilter={setActiveProjectFilter}

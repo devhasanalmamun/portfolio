@@ -25,7 +25,7 @@ export default function ProjectPageMainSection(props: IProps) {
   return (
     <div>
       {/* Project Current Filter */}
-      <div className="border-b border-theme-stroke px-6">
+      <div className="hidden border-b border-theme-stroke px-6 lg:block">
         <p className="flex w-60 items-center justify-between gap-2 border-r border-theme-stroke py-3">
           <span className="text-theme-heading-foreground">{getFilterLabel(props.activeProjectFilter)}</span>
           <X className="mr-6 size-4" />
@@ -33,7 +33,7 @@ export default function ProjectPageMainSection(props: IProps) {
       </div>
 
       {/* Project Cards */}
-      <div className="custom-scrollbar grid h-158 grid-cols-1 gap-8 overflow-y-auto p-8 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+      <div className="custom-scrollbar m-8 mx-auto grid max-w-6xl grid-cols-1 gap-8 overflow-y-auto p-4 sm:grid-cols-2 lg:h-[calc(100vh-59px-50px-59px-64px)] xl:grid-cols-2 2xl:grid-cols-3">
         {visibleProjects.map((project) => (
           <ProjectCard key={project.href} project={project} />
         ))}

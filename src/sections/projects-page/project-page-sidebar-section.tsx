@@ -45,8 +45,8 @@ const filterOptions: {
 
 export default function ProjectPageSidebarSection(props: IProps) {
   return (
-    <div>
-      <p className="flex items-center gap-3 border-b border-theme-stroke px-6 py-3 text-theme-heading-foreground">
+    <div className="mx-auto w-full">
+      <p className="flex items-center gap-3 bg-theme-backdrop px-6 py-3 text-theme-heading-foreground lg:border-b lg:border-theme-stroke">
         <IconArrowDownFilled className="mt-1" />
         projects
       </p>
