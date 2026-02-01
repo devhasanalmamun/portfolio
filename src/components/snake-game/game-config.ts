@@ -1,4 +1,4 @@
-export const HEIGHT = 400
+export const HEIGHT = 390
 export const WIDTH = 240
 export const CELL_SIZE = 15
 export const SNAKE_SPEED = 120
