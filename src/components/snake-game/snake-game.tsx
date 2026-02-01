@@ -5,11 +5,13 @@ import { useEffect, useState } from 'react'
 import UsernameDialog from '@/components/snake-game/username-dialog'
 import StartOverlay from '@/components/snake-game/ui/start-overlay'
 import ControlsHint from '@/components/snake-game/ui/controls-hint'
+import { validateUsername } from '@/services/service-leaderboard'
 import Leaderboard from '@/components/snake-game/ui/leaderboard'
 import GameCanvas from '@/components/snake-game/ui/game-canvas'
 import useSnakeGame from '@/components/snake-game/useSnakeGame'
 import { GameKey, IGameLeaderboard } from '@/types/games'
 import Screws from '@/components/snake-game/ui/screws'
+import { normalizeName } from '@/lib/utils'
 
 interface IProps {
   gameKey: GameKey
@@ -21,15 +23,26 @@ interface IProps {
 export default function SnakeGame(props: IProps) {
   const [savedUsername, setSavedUsername] = useState<string>('') // saved username from localStorage
   const [usernameInput, setUsernameInput] = useState<string>('') // username input from user
+  const [errorMessage, setErrorMessage] = useState<string>('') // error message to show to user
 
   const { snake, food, startGame, isRunning, previousSnake, lastTick, score } = useSnakeGame(savedUsername)
 
-  function handleSaveUsername() {
-    const trimmedUsername = usernameInput.trim()
+  async function handleSaveUsername() {
+    const trimmedUsername = normalizeName(usernameInput)
     if (!trimmedUsername) return
 
-    localStorage.setItem('snake_game_username', trimmedUsername)
-    setSavedUsername(trimmedUsername)
+    // validate username against DB and show error if user already exists
+    try {
+      const { errorData: usernameError } = await validateUsername(props.gameKey, trimmedUsername)
+
+      if (usernameError) throw new Error(usernameError.message)
+
+      localStorage.setItem('snake_game_username', trimmedUsername)
+      setSavedUsername(trimmedUsername)
+    } catch (error: any) {
+      console.error(error)
+      setErrorMessage(error.message)
+    }
   }
 
   useEffect(() => {
@@ -49,6 +62,7 @@ export default function SnakeGame(props: IProps) {
             usernameInput={usernameInput}
             onSave={handleSaveUsername}
             onUsernameInputChange={setUsernameInput}
+            errorMessage={errorMessage}
           />
         )}
       </div>

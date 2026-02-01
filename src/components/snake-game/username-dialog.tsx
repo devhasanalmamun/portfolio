@@ -6,11 +6,13 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog'
+import FormError from '@/components/ui/form-error'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 
 interface IProps {
   usernameInput: string
+  errorMessage: string
   onUsernameInputChange: (username: string) => void
   onSave: () => void
 }
@@ -37,6 +39,7 @@ export default function UsernameDialog(props: IProps) {
           value={props.usernameInput}
           onChange={(e) => props.onUsernameInputChange(e.target.value)}
         />
+        {props.errorMessage && <FormError message={props.errorMessage} />}
         <Button variant="primary" className="h-8 w-full" onClick={props.onSave}>
           Save
         </Button>

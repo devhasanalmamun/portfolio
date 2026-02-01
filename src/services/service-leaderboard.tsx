@@ -77,4 +77,26 @@ async function updateOrSaveScore(gameKey: GameKey, playerName: string, score: nu
   }
 }
 
-export { getLeaderboard, updateOrSaveScore }
+async function validateUsername(gameKey: GameKey, playerName: string) {
+  const normalizedPlayerName = normalizeName(playerName)
+  if (!normalizedPlayerName) throw new Error('Player name is required')
+
+  const { data, error } = await supabaseClient
+    .from('leaderboards')
+    .select('id')
+    .eq('game_key', gameKey)
+    .eq('player_name', normalizedPlayerName)
+    .single()
+
+  if (data) {
+    return { errorData: new Error('Username already exists') }
+  }
+
+  if (error) {
+    return { error: new Error(error.message) }
+  }
+
+  return { errorData: null }
+}
+
+export { getLeaderboard, updateOrSaveScore, validateUsername }
