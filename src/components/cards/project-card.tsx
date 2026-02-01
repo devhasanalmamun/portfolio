@@ -31,10 +31,11 @@ export default function ProjectCard(props: IProps) {
       <div className="relative h-40 w-full overflow-hidden">
         <Image
           src={props.project.imageSrc}
-          alt={props.project.imageAlt}
+          className="h-full w-full object-cover"
           width={580}
           height={460}
-          className="h-full w-full object-cover"
+          loading="eager"
+          alt={props.project.imageAlt}
         />
       </div>
 
