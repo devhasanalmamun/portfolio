@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useState } from 'react'
 
 import { HEIGHT, WIDTH, CELL_SIZE, SNAKE_SPEED } from '@/components/snake-game/game-config'
 import { Point } from '@/components/snake-game/types'
@@ -13,7 +13,31 @@ interface IProps {
 }
 
 export default function GameCanvas(props: IProps) {
+  const [eyesOpen, setEyesOpen] = useState(true)
   const ref = useRef<HTMLCanvasElement>(null)
+
+  // Eyes blinking animation: open for 4-5s, closed for 200-400ms
+  useEffect(() => {
+    const scheduleNextBlink = () => {
+      const openDuration = 4000 + Math.random() * 1000
+      const closeDuration = 200 + Math.random() * 200
+
+      const openTimer = setTimeout(() => {
+        setEyesOpen(false)
+
+        const closeTimer = setTimeout(() => {
+          setEyesOpen(true)
+          scheduleNextBlink()
+        }, closeDuration)
+
+        return () => clearTimeout(closeTimer)
+      }, openDuration)
+
+      return () => clearTimeout(openTimer)
+    }
+
+    scheduleNextBlink()
+  }, [])
 
   useEffect(() => {
     const canvas = ref.current
@@ -40,6 +64,11 @@ export default function GameCanvas(props: IProps) {
 
         ctx.fillStyle = i === 0 ? 'green' : 'lightgreen'
         ctx.fillRect(x * CELL_SIZE, y * CELL_SIZE, CELL_SIZE, CELL_SIZE)
+
+        // Draw eyes on the head
+        if (i === 0) {
+          drawEyes(ctx, x * CELL_SIZE, y * CELL_SIZE, eyesOpen)
+        }
       })
 
       // Draw food with pulsating effect
@@ -78,4 +107,49 @@ function p(n: number) {
 // Linear interpolation: a (start) -> b (end) -> t (interpolation factor)
 function lerp(a: number, b: number, t: number) {
   return a + (b - a) * t
+}
+
+// Draw eyes on the snake's head
+function drawEyes(ctx: CanvasRenderingContext2D, x: number, y: number, isOpen: boolean) {
+  const eyeSize = CELL_SIZE / 4
+
+  // eyes x and y
+  const leftEyeX = x + eyeSize
+  const rightEyeX = x + CELL_SIZE - eyeSize
+  const eyeY = y + CELL_SIZE / 3
+
+  if (isOpen) {
+    ctx.fillStyle = 'white'
+    ctx.beginPath()
+    ctx.arc(leftEyeX, eyeY, eyeSize, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.beginPath()
+    ctx.arc(rightEyeX, eyeY, eyeSize, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Draw pupils
+    ctx.fillStyle = 'black'
+    ctx.beginPath()
+    ctx.arc(leftEyeX, eyeY, eyeSize / 2, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.beginPath()
+    ctx.arc(rightEyeX, eyeY, eyeSize / 2, 0, Math.PI * 2)
+    ctx.fill()
+  }
+
+  if (!isOpen) {
+    ctx.strokeStyle = 'black'
+    ctx.lineWidth = 2
+    ctx.lineCap = 'round'
+
+    ctx.beginPath()
+    ctx.moveTo(leftEyeX - eyeSize, eyeY)
+    ctx.lineTo(leftEyeX + eyeSize, eyeY)
+    ctx.stroke()
+
+    ctx.beginPath()
+    ctx.moveTo(rightEyeX - eyeSize, eyeY)
+    ctx.lineTo(rightEyeX + eyeSize, eyeY)
+    ctx.stroke()
+  }
 }
