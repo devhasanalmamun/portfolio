@@ -26,7 +26,7 @@ const codeSnippet = `const draw = (timestamp?: number) => {
 
 export default function AboutPageCodeSnippet() {
   return (
-    <div className="flex h-full flex-col justify-center px-6 py-4">
+    <div className="mx-auto flex h-full max-w-xs flex-col justify-center py-4 sm:max-w-xl md:max-w-full md:px-6">
       {/* Header */}
       <div className="mb-4 flex items-center gap-3">
         <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-gray-600 to-gray-800">
@@ -50,7 +50,7 @@ export default function AboutPageCodeSnippet() {
           borderRadius: '0.5rem',
         }}
         showLineNumbers={false}
-        wrapLines={false}
+        wrapLines={true}
         codeTagProps={{
           style: {
             fontFamily: 'var(--font-fira-code)',

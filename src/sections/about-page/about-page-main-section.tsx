@@ -16,8 +16,8 @@ export default function AboutPageMainSection(props: IProps) {
   const { title, color, icon } = mapInfoSectionToTitle(props.activePersonalInfoSection)
   return (
     <>
-      <div className="col-span-7 border-r border-theme-stroke">
-        <div className="flex items-center gap-3 border-b border-theme-stroke px-4 py-3">
+      <div className="mt-10 border-theme-stroke lg:col-span-7 lg:mt-0 lg:border-r">
+        <div className="flex items-center gap-3 border-theme-stroke px-4 py-3 lg:border-b">
           <span className="text-theme-heading-foreground">{icon}</span>
           <span className="font-semibold text-theme-heading-foreground">{title}</span>
           <div className={cn('h-0.5 w-12', color)}></div>
@@ -32,7 +32,7 @@ export default function AboutPageMainSection(props: IProps) {
       </div>
 
       {/* Right panel intentionally empty */}
-      <div className="col-span-5 border-l border-theme-stroke">
+      <div className="border-theme-stroke lg:col-span-5 lg:border-l">
         <AboutPageCodeSnippet />
       </div>
     </>

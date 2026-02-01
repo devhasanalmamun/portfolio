@@ -10,15 +10,15 @@ export default function Page() {
   const [activePersonalInfoSection, setActivePersonalInfoSection] = useState<PersonalInfoSection>('university')
 
   return (
-    <div className="flex h-full">
-      <div className="h-full w-[289px] border-r border-theme-stroke">
+    <div className="lg:flex lg:h-full">
+      <div className="h-full border-theme-stroke lg:w-[289px] lg:border-r">
         <AboutPageSidebarSection
           activePersonalInfoSection={activePersonalInfoSection}
           setActivePersonalInfoSection={setActivePersonalInfoSection}
         />
       </div>
 
-      <div className="grid flex-1 grid-cols-12 gap-4">
+      <div className="grid flex-1 gap-4 lg:grid-cols-12">
         <AboutPageMainSection activePersonalInfoSection={activePersonalInfoSection} />
       </div>
     </div>
