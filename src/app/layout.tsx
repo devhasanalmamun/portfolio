@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     siteName: 'Hasan Al Mamun',
     images: [
       {
-        url: '/og-image.jpg',
+        url: '/assets/images/og-image.jpg',
         width: 1200,
         height: 630,
         alt: 'Hasan Al Mamun – Full Stack Developer',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Hasan Al Mamun',
     description: 'Portfolio of Hasan Al Mamun. A Full Stack Next Generation Developer Specialized in Front-end',
-    images: ['/og-image.jpg'],
+    images: ['/assets/images/og-image.jpg'],
   },
 }
 
