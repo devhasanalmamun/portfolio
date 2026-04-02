@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     siteName: 'Hasan Al Mamun',
     images: [
       {
-        url: '/assets/images/og-image.jpg',
+        url: '/assets/images/og-images/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Hasan Al Mamun – Full Stack Developer',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Full Stack Laravel, Next.js, React and TypeScript Ninja',
     description: `I am a Frontend Engineer and Full Stack Developer specializing in React, Laravel, Next.js, and modern web technologies. I build scalable,  high-performance websites with a strong focus on clean UI`,
-    images: ['/assets/images/og-image.jpg'],
+    images: ['/assets/images/og-images/og-image.png'],
   },
 }
 
