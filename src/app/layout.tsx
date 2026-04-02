@@ -3,13 +3,13 @@ import type { Metadata } from 'next'
 import '@/app/globals.css'
 
 export const metadata: Metadata = {
-  title: 'Hasan Al Mamun',
-  description: 'Portfolio of Hasan Al Mamun. A Full Stack Next Generation Developer Specialized in Front-end',
+  title: 'Full Stack Laravel, Next.js, React and TypeScript Ninja',
+  description: `I am a Frontend Engineer and Full Stack Developer specializing in React, Laravel, Next.js, and modern web technologies. I build scalable,  high-performance websites with a strong focus on clean UI`,
   metadataBase: new URL('https://hasan-codes.vercel.app/'),
 
   openGraph: {
-    title: 'Hasan Al Mamun',
-    description: 'Portfolio of Hasan Al Mamun. A Full Stack Next Generation Developer Specialized in Front-end',
+    title: 'Full Stack Laravel, Next.js, React and TypeScript Ninja',
+    description: `I am a Frontend Engineer and Full Stack Developer specializing in React, Laravel, Next.js, and modern web technologies. I build scalable,  high-performance websites with a strong focus on clean UI`,
     url: 'https://hasan-codes.vercel.app/',
     siteName: 'Hasan Al Mamun',
     images: [
@@ -24,8 +24,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Hasan Al Mamun',
-    description: 'Portfolio of Hasan Al Mamun. A Full Stack Next Generation Developer Specialized in Front-end',
+    title: 'Full Stack Laravel, Next.js, React and TypeScript Ninja',
+    description: `I am a Frontend Engineer and Full Stack Developer specializing in React, Laravel, Next.js, and modern web technologies. I build scalable,  high-performance websites with a strong focus on clean UI`,
     images: ['/assets/images/og-image.jpg'],
   },
 }
