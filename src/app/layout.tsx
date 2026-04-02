@@ -1,10 +1,33 @@
 import type { Metadata } from 'next'
 
-import './globals.css'
+import '@/app/globals.css'
 
 export const metadata: Metadata = {
   title: 'Hasan Al Mamun',
-  description: 'Portfolio of Hasan Al Mamun. A Full Stack Next Generation Developer',
+  description: 'Portfolio of Hasan Al Mamun. A Full Stack Next Generation Developer Specialized in Front-end',
+  metadataBase: new URL('https://hasan-codes.vercel.app/'),
+
+  openGraph: {
+    title: 'Hasan Al Mamun',
+    description: 'Portfolio of Hasan Al Mamun. A Full Stack Next Generation Developer Specialized in Front-end',
+    url: 'https://hasan-codes.vercel.app/',
+    siteName: 'Hasan Al Mamun',
+    images: [
+      {
+        url: '/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Hasan Al Mamun – Full Stack Developer',
+      },
+    ],
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Hasan Al Mamun',
+    description: 'Portfolio of Hasan Al Mamun. A Full Stack Next Generation Developer Specialized in Front-end',
+    images: ['/og-image.jpg'],
+  },
 }
 
 interface IProps {
