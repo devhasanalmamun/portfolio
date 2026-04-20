@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import '@/app/globals.css'
+import CursorSnake from '@/components/cursor-snake'
 
 export const metadata: Metadata = {
   title: 'Full Stack Laravel, Next.js, React and TypeScript Ninja',
@@ -37,7 +38,10 @@ interface IProps {
 export default function RootLayout(props: IProps) {
   return (
     <html lang="en">
-      <body className="font-quicksand flex h-[100vh] flex-col bg-gray-50">{props.children}</body>
+      <body className="font-quicksand flex h-[100vh] flex-col bg-gray-50">
+        <CursorSnake />
+        {props.children}
+      </body>
     </html>
   )
 }
