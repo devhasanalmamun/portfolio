@@ -38,7 +38,7 @@ interface IProps {
 export default function RootLayout(props: IProps) {
   return (
     <html lang="en">
-      <body className="font-quicksand flex h-[100vh] flex-col bg-gray-50">
+      <body className="font-fira-code flex h-[100vh] flex-col bg-theme-background text-theme-foreground antialiased">
         <CursorSnake />
         {props.children}
       </body>

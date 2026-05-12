@@ -81,11 +81,12 @@ export default function Leaderboard(props: LeaderboardProps) {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <p className="text-sm text-slate-50">
-          // leaderboard <span className="text-xs text-teal-500">top (5)</span>
+        <p className="text-xs tracking-wide text-theme-heading-foreground/90">
+          <span className="text-primary/70">//</span> leaderboard{' '}
+          <span className="text-[10px] tracking-widest text-theme-foreground-muted uppercase">top 5</span>
         </p>
         <Dialog>
-          <DialogTrigger>
+          <DialogTrigger className="text-theme-foreground-muted transition-colors hover:text-primary">
             <IconLeaderboard />
           </DialogTrigger>
 
@@ -98,13 +99,13 @@ export default function Leaderboard(props: LeaderboardProps) {
             </DialogHeader>
             <div className="custom-scrollbar max-h-59 space-y-1 overflow-y-auto pr-4">
               {leaderboard?.map((item, index) => (
-                <div key={index} className="flex items-center justify-between gap-3 text-sm">
-                  <div className="flex items-center gap-2">
-                    <p>{index + 1}.</p>
-                    <p className={cn(index === 0 && 'lightning-effect')}>{item.player_name}</p>
-                  </div>
-                  <p>{item.score}</p>
-                </div>
+                <LeaderboardRow
+                  key={index}
+                  rank={index + 1}
+                  name={item.player_name}
+                  score={item.score}
+                  highlight={index === 0}
+                />
               ))}
             </div>
 
@@ -119,17 +120,40 @@ export default function Leaderboard(props: LeaderboardProps) {
         </Dialog>
       </div>
 
-      <div className="ml-3 space-y-1">
+      <div className="space-y-1.5">
         {props.initialTop5.map((item, index) => (
-          <div key={item.player_name} className="flex items-center justify-between gap-3 text-sm">
-            <div className="flex items-center gap-2">
-              <p>{index + 1}.</p>
-              <p className={cn(index === 0 && 'lightning-effect')}>{item.player_name}</p>
-            </div>
-            <p>{item.score}</p>
-          </div>
+          <LeaderboardRow
+            key={item.player_name}
+            rank={index + 1}
+            name={item.player_name}
+            score={item.score}
+            highlight={index === 0}
+          />
         ))}
       </div>
+    </div>
+  )
+}
+
+function LeaderboardRow({
+  rank,
+  name,
+  score,
+  highlight,
+}: {
+  rank: number
+  name: string
+  score: number
+  highlight?: boolean
+}) {
+  return (
+    <div className="flex items-baseline gap-2 text-xs">
+      <span className="w-4 text-right text-theme-foreground-muted tabular-nums">{rank}</span>
+      <span className={cn('truncate', highlight ? 'lightning-effect font-medium' : 'text-theme-heading-foreground/85')}>
+        {name}
+      </span>
+      <span className="flex-1 translate-y-[-2px] border-b border-dashed border-theme-stroke" aria-hidden />
+      <span className="text-theme-heading-foreground tabular-nums">{score}</span>
     </div>
   )
 }

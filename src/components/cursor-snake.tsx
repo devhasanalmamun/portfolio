@@ -2,9 +2,9 @@
 
 import { useEffect, useRef } from 'react'
 
-const R = 255,
-  G = 184,
-  B = 106
+const R = 0,
+  G = 229,
+  B = 255
 
 export default function CursorBug() {
   const canvasRef = useRef<HTMLCanvasElement>(null)

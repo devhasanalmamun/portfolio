@@ -62,7 +62,7 @@ export default function GameCanvas(props: IProps) {
         const x = lerp(prev.x, segment.x, alpha)
         const y = lerp(prev.y, segment.y, alpha)
 
-        ctx.fillStyle = i === 0 ? 'green' : 'lightgreen'
+        ctx.fillStyle = i === 0 ? '#00e5ff' : 'rgba(0, 229, 255, 0.55)'
         ctx.fillRect(x * CELL_SIZE, y * CELL_SIZE, CELL_SIZE, CELL_SIZE)
 
         // Draw eyes on the head
@@ -76,7 +76,7 @@ export default function GameCanvas(props: IProps) {
       const pulse = Math.sin(time * 3) * 0.1 + 1 // Oscillates between 0.9 and 1.1
       const foodRadius = (CELL_SIZE / 3.2) * pulse
 
-      ctx.fillStyle = '#46ecd5'
+      ctx.fillStyle = '#fb7185'
       ctx.beginPath()
       ctx.arc(p(props.food.x), p(props.food.y), foodRadius, 0, Math.PI * 2)
       ctx.fill()
@@ -94,7 +94,7 @@ export default function GameCanvas(props: IProps) {
       ref={ref}
       width={WIDTH}
       height={HEIGHT}
-      className="rounded-lg bg-slate-800 shadow-[inset_0_2px_8px_rgba(0,0,0,0.3),inset_0_4px_12px_rgba(0,0,0,0.2)]"
+      className="rounded-md border border-theme-stroke bg-theme-backdrop/60 shadow-[inset_0_2px_12px_rgba(0,0,0,0.45),inset_0_-1px_0_rgba(255,255,255,0.03)]"
     />
   )
 }

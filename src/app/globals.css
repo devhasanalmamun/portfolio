@@ -1,22 +1,39 @@
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Fira+Code:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
 :root {
-  --fira-code: 'Fira Code', monospace, sans-serif;
+  --fira-code: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --instrument-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --bricolage: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
 
-  --primary: #ffb86a;
-  --primary-hover: #ffd6a7;
-  --primary-inverted: #020618;
+  /* Accent system — electric cyan primary, violet support, sage/coral status */
+  --primary: #00e5ff;
+  --primary-hover: #5df0ff;
+  --primary-soft: rgba(0, 229, 255, 0.12);
+  --primary-inverted: #04070d;
 
-  --theme-stroke: #314158;
-  --theme-backdrop: #020618;
-  --theme-background: #0f172b;
-  --theme-foreground: #90a1b9;
-  --theme-heading-foreground: #f8fafc;
-  --theme-link-foreground: #ffa1ad;
-  --theme-error: #fb2c36;
+  --accent-cobalt: #c4b5fd;
+  --accent-cobalt-soft: rgba(196, 181, 253, 0.14);
+  --accent-sage: #86efac;
+  --accent-coral: #fb7185;
 
+  /* Surfaces & strokes — deeper cool-blue ladder */
+  --theme-backdrop: #05080f;
+  --theme-background: #0b1220;
+  --theme-surface: #111a2c;
+  --theme-surface-elevated: #18243c;
+  --theme-stroke: #1f2a40;
+  --theme-stroke-strong: #2d3b57;
+
+  /* Text */
+  --theme-foreground: #8a99b8;
+  --theme-foreground-muted: #586478;
+  --theme-heading-foreground: #e8eefa;
+  --theme-link-foreground: var(--primary);
+  --theme-error: var(--accent-coral);
+
+  /* Retained Tailwind palette tokens (kept compatible for non-home pages) */
   --color-teal-300: oklch(85.5% 0.138 181.071);
   --color-teal-400: oklch(77.7% 0.152 181.912);
   --color-teal-500: oklch(70.4% 0.14 182.503);
@@ -33,22 +50,34 @@
   --scrollbar-size: 3px;
   --scrollbar-radius: 4px;
   --scrollbar-thumb: var(--primary);
-  --scrollbar-thumb-accent: rgba(255, 184, 106, 0.9);
+  --scrollbar-thumb-accent: rgba(0, 229, 255, 0.9);
   --scrollbar-bg: transparent;
-  --scrollbar-border: var(--color-theme-background);
+  --scrollbar-border: var(--theme-background);
 }
 
 @theme {
   --font-fira-code: var(--fira-code);
+  --font-instrument-serif: var(--instrument-serif);
+  --font-bricolage: var(--bricolage);
 
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
   --color-primary-inverted: var(--primary-inverted);
 
+  --color-accent-cobalt: var(--accent-cobalt);
+  --color-accent-cobalt-soft: var(--accent-cobalt-soft);
+  --color-accent-sage: var(--accent-sage);
+  --color-accent-coral: var(--accent-coral);
+
   --color-theme-stroke: var(--theme-stroke);
+  --color-theme-stroke-strong: var(--theme-stroke-strong);
   --color-theme-foreground: var(--theme-foreground);
+  --color-theme-foreground-muted: var(--theme-foreground-muted);
   --color-theme-backdrop: var(--theme-backdrop);
   --color-theme-background: var(--theme-background);
+  --color-theme-surface: var(--theme-surface);
+  --color-theme-surface-elevated: var(--theme-surface-elevated);
   --color-theme-heading-foreground: var(--theme-heading-foreground);
   --color-theme-link-foreground: var(--theme-link-foreground);
   --color-theme-error: var(--theme-error);
@@ -68,12 +97,49 @@
 }
 
 body {
-  background-color: var(--color-theme-background);
-  color: var(--color-theme-foreground);
-  font-family: var(--font-fira-code);
+  background-color: var(--theme-background);
+  color: var(--theme-foreground);
+  font-family: var(--fira-code);
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-/* Scrollbar - reusable class */
+/* Subtle ambient grid — sits behind everything, adds atmosphere without noise */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(44, 54, 69, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(44, 54, 69, 0.18) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: -1px -1px;
+}
+
+.bg-dotgrid {
+  background-image: radial-gradient(circle, rgba(140, 151, 171, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Soft noise overlay — adds analog texture, mostly invisible but lifts gradients off the screen */
+.bg-noise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.9 0 0 0 0 0.9 0 0 0 0 0.9 0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Display serif helper — italic by default to lean into editorial feel */
+.font-display {
+  font-family: var(--instrument-serif);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+/* Scrollbar */
 .custom-scrollbar,
 main {
   scrollbar-gutter: stable;
@@ -102,29 +168,26 @@ main::-webkit-scrollbar-thumb {
   border-radius: var(--scrollbar-radius);
   border: 1px solid var(--scrollbar-border);
   min-height: 40px;
-  box-shadow: 0 2px 6px rgba(255, 184, 106, 0.25);
+  box-shadow: 0 2px 6px rgba(0, 229, 255, 0.2);
 }
 
-/* Scrollbar Thumb Hover */
 .custom-scrollbar::-webkit-scrollbar-thumb:hover,
 main::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(
     180deg,
     var(--scrollbar-thumb) 0%,
-    rgba(255, 184, 106, 1) 50%,
+    rgba(93, 240, 255, 1) 50%,
     var(--scrollbar-thumb) 100%
   );
-  box-shadow: 0 4px 10px rgba(255, 184, 106, 0.45);
+  box-shadow: 0 4px 10px rgba(0, 229, 255, 0.4);
 }
 
-/* Scrollbar Thumb Active */
 .custom-scrollbar::-webkit-scrollbar-thumb:active,
 main::-webkit-scrollbar-thumb:active {
   background: var(--scrollbar-thumb);
-  box-shadow: 0 2px 4px rgba(255, 184, 106, 0.35);
+  box-shadow: 0 2px 4px rgba(0, 229, 255, 0.3);
 }
 
-/* Scrollbar Accessibility */
 @media (prefers-reduced-motion: reduce) {
   .custom-scrollbar::-webkit-scrollbar-thumb,
   main::-webkit-scrollbar-thumb {
@@ -137,33 +200,33 @@ main::-webkit-scrollbar-thumb:active {
   0%,
   100% {
     text-shadow:
-      0 0 5px rgba(255, 184, 106, 0.5),
-      0 0 10px rgba(255, 184, 106, 0.3),
-      0 0 15px rgba(255, 184, 106, 0.2);
+      0 0 5px rgba(0, 229, 255, 0.5),
+      0 0 10px rgba(0, 229, 255, 0.3),
+      0 0 15px rgba(0, 229, 255, 0.2);
     filter: brightness(1);
   }
   25% {
     text-shadow:
-      0 0 8px rgba(255, 184, 106, 0.8),
-      0 0 15px rgba(255, 184, 106, 0.6),
-      0 0 25px rgba(255, 184, 106, 0.4),
-      0 0 35px rgba(255, 184, 106, 0.2);
+      0 0 8px rgba(0, 229, 255, 0.8),
+      0 0 15px rgba(0, 229, 255, 0.6),
+      0 0 25px rgba(0, 229, 255, 0.4),
+      0 0 35px rgba(0, 229, 255, 0.2);
     filter: brightness(1.3);
   }
   50% {
     text-shadow:
-      0 0 12px rgba(255, 184, 106, 1),
-      0 0 20px rgba(255, 184, 106, 0.8),
-      0 0 30px rgba(255, 184, 106, 0.6),
-      0 0 40px rgba(255, 184, 106, 0.3);
+      0 0 12px rgba(0, 229, 255, 1),
+      0 0 20px rgba(0, 229, 255, 0.8),
+      0 0 30px rgba(0, 229, 255, 0.6),
+      0 0 40px rgba(0, 229, 255, 0.3);
     filter: brightness(1.5);
   }
   75% {
     text-shadow:
-      0 0 8px rgba(255, 184, 106, 0.8),
-      0 0 15px rgba(255, 184, 106, 0.6),
-      0 0 25px rgba(255, 184, 106, 0.4),
-      0 0 35px rgba(255, 184, 106, 0.2);
+      0 0 8px rgba(0, 229, 255, 0.8),
+      0 0 15px rgba(0, 229, 255, 0.6),
+      0 0 25px rgba(0, 229, 255, 0.4),
+      0 0 35px rgba(0, 229, 255, 0.2);
     filter: brightness(1.3);
   }
 }
@@ -171,4 +234,64 @@ main::-webkit-scrollbar-thumb:active {
 .lightning-effect {
   animation: lightning 2s ease-in-out infinite;
   color: var(--primary);
+}
+
+/* Arcade-style blink for retro start button */
+@keyframes arcadeBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.15;
+  }
+}
+
+/* Status dot pulse */
+@keyframes pulseDot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(126, 200, 163, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(126, 200, 163, 0);
+  }
+}
+
+.status-dot {
+  animation: pulseDot 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Soft float for ambient orbs */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(20px, -16px, 0);
+  }
+}
+
+/* Marquee for typewriter caret blink */
+@keyframes caretBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.caret {
+  display: inline-block;
+  width: 0.5ch;
+  margin-left: 2px;
+  background: currentColor;
+  height: 1em;
+  vertical-align: -0.12em;
+  animation: caretBlink 1s steps(1) infinite;
 }
