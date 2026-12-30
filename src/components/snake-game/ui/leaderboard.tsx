@@ -13,7 +13,7 @@ import {
 import IconLeaderboard from '@/components/icons/icon-leaderboard'
 import { VisuallyHidden } from '@/components/ui/visually-hidden'
 import { getLeaderboard } from '@/services/service-leaderboard'
-import { supabaseClient } from '@/lib/supabase/client-supabase'
+import { getSupabaseClient } from '@/lib/supabase/client-supabase'
 import { GameKey, IGameLeaderboard } from '@/types/games'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -60,8 +60,15 @@ export default function Leaderboard(props: LeaderboardProps) {
 
   // Realtime subscription to the leaderboard
   useEffect(() => {
+    let supabase: ReturnType<typeof getSupabaseClient>
+    try {
+      supabase = getSupabaseClient()
+    } catch {
+      return // No backend configured: the board just doesn't update live.
+    }
+
     // subscribe to only the rows for this game
-    const subscription = supabaseClient
+    const subscription = supabase
       .channel(`leaderboard:${props.gameKey}`)
       .on(
         'postgres_changes',
@@ -75,7 +82,7 @@ export default function Leaderboard(props: LeaderboardProps) {
       )
       .subscribe()
 
-    return () => void supabaseClient.removeChannel(subscription)
+    return () => void supabase.removeChannel(subscription)
   }, [])
 
   return (

@@ -1,4 +1,4 @@
-import { supabaseClient } from '@/lib/supabase/client-supabase'
+import { getSupabaseClient } from '@/lib/supabase/client-supabase'
 import { isUniqueViolation, normalizeName } from '@/lib/utils'
 import { GameKey, IGameLeaderboard } from '@/types/games'
 
@@ -12,7 +12,7 @@ async function getLeaderboard(
   const offset = opts?.offset
 
   try {
-    let query = supabaseClient
+    let query = getSupabaseClient()
       .from('leaderboards')
       .select('player_name, score, id')
       .eq('game_key', gameKey)
@@ -46,7 +46,7 @@ async function updateOrSaveScore(gameKey: GameKey, playerName: string, score: nu
 
   try {
     // First, check if the user already exists for this game
-    const { data: insertedUser, error: insertError } = await supabaseClient
+    const { data: insertedUser, error: insertError } = await getSupabaseClient()
       .from('leaderboards')
       .insert({ game_key: gameKey, player_name: normalizedPlayerName, score })
       .select('id, game_key, player_name, score')
@@ -58,7 +58,7 @@ async function updateOrSaveScore(gameKey: GameKey, playerName: string, score: nu
     if (insertError && !isUniqueViolation(insertError)) throw new Error(insertError.message)
 
     // Only update if the new score is higher
-    const { data: updatedUser, error: updateError } = await supabaseClient
+    const { data: updatedUser, error: updateError } = await getSupabaseClient()
       .from('leaderboards')
       .update({ score, updated_at: new Date().toISOString() })
       .eq('game_key', gameKey)
@@ -81,7 +81,15 @@ async function validateUsername(gameKey: GameKey, playerName: string) {
   const normalizedPlayerName = normalizeName(playerName)
   if (!normalizedPlayerName) throw new Error('Player name is required')
 
-  const { data, error } = await supabaseClient
+  // Without a backend the name can't be checked for duplicates; let the player in rather than block the game.
+  let supabase: ReturnType<typeof getSupabaseClient>
+  try {
+    supabase = getSupabaseClient()
+  } catch (error: any) {
+    return { error: new Error(error.message) }
+  }
+
+  const { data, error } = await supabase
     .from('leaderboards')
     .select('id')
     .eq('game_key', gameKey)

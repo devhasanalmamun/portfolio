@@ -121,7 +121,8 @@ export default function useSnakeGame(savedUsername: string) {
       await updateOrSaveScore(SNAKE_GAME_KEY, savedUsernameRef.current, scoreRef.current)
     }
 
-    saveScoreToLeaderboard()
+    // updateOrSaveScore logs its own errors; a failed save must not surface as an unhandled rejection.
+    saveScoreToLeaderboard().catch(() => {})
     scoreRef.current = 0
   }
 
