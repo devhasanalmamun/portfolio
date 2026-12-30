@@ -1,12 +1,40 @@
 'use client'
 
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import Image from 'next/image'
+import { getImageProps } from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { useOs } from '@/sections/hasan-os/os-context'
-import { sites } from '@/sections/hasan-os/os-data'
+import { IOsSite, sites } from '@/sections/hasan-os/os-data'
 import { cn } from '@/lib/utils'
+
+const DEFAULT_SIZES = '(min-width: 1024px) 420px, 100vw'
+
+// The preview's exact srcset as next/image renders it, so a preload hits the same cached file.
+function previewImageProps(site: IOsSite, sizes: string) {
+  return getImageProps({ src: site.imageSrc, alt: site.imageAlt, fill: true, sizes }).props
+}
+
+const preloadedPreviews = new Map<string, { image: HTMLImageElement; ready: Promise<void> }>()
+
+function preloadPreview(site: IOsSite, sizes: string) {
+  const key = `${site.id}|${sizes}`
+  let entry = preloadedPreviews.get(key)
+  if (!entry) {
+    const { src, srcSet } = previewImageProps(site, sizes)
+    const image = new window.Image()
+    image.sizes = sizes
+    image.srcset = srcSet ?? ''
+    image.src = src
+    const ready = image.decode().catch(() => {
+      // Failed: forget it so the next attempt retries.
+      preloadedPreviews.delete(key)
+    })
+    entry = { image, ready }
+    preloadedPreviews.set(key, entry)
+  }
+  return entry.ready
+}
 
 export default function BrowserContent() {
   const { activeSiteId, showSite } = useOs()
@@ -30,6 +58,45 @@ export default function BrowserContent() {
 
     return () => observer.disconnect()
   }, [])
+
+  const sizes = previewWidth ? `${previewWidth}px` : DEFAULT_SIZES
+  // The preview (and its caption) keeps showing the current project until the next screenshot is decoded, then the
+  // new one fades in on top of the old one. Swapping straight away left a blank frame while the image downloaded.
+  const [shown, setShown] = useState({ current: site.id, previous: site.id })
+
+  useEffect(() => {
+    if (site.id === shown.current) return
+
+    let isCancelled = false
+    // A very slow network shouldn't strand the old preview forever.
+    const timeout = new Promise((resolve) => setTimeout(resolve, 1500))
+    Promise.race([preloadPreview(site, sizes), timeout]).then(() => {
+      if (!isCancelled) setShown((value) => ({ current: site.id, previous: value.current }))
+    })
+
+    return () => {
+      isCancelled = true
+    }
+  }, [site, sizes, shown.current])
+
+  // All nine previews are ~120 KB at the default window size; fetch them once the page is idle so switching is instant.
+  useEffect(() => {
+    if (!previewWidth) return
+    const preloadAll = () => sites.forEach((item) => preloadPreview(item, `${previewWidth}px`))
+
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(preloadAll, { timeout: 4000 })
+      return () => window.cancelIdleCallback(id)
+    }
+
+    const id = setTimeout(preloadAll, 2000)
+    return () => clearTimeout(id)
+    // Only the first measured width: a maximized window would mean preloading every full-size screenshot.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [previewWidth === null])
+
+  const shownSite = sites.find((item) => item.id === shown.current) ?? site
+  const previousSite = sites.find((item) => item.id === shown.previous) ?? shownSite
 
   const measure = useCallback(() => {
     const strip = stripRef.current
@@ -135,19 +202,25 @@ export default function BrowserContent() {
         )}
       </div>
 
-      <div ref={previewRef} className="relative min-h-0 flex-1 overflow-hidden bg-white">
-        <Image
-          key={site.id}
-          src={site.imageSrc}
-          alt={site.imageAlt}
-          fill
-          sizes={previewWidth ? `${previewWidth}px` : '(min-width: 1024px) 420px, 100vw'}
-          className="animate-in object-cover object-top fade-in"
-        />
+      <div ref={previewRef} className="relative min-h-0 flex-1 overflow-hidden bg-os-bar">
+        {/* eslint-disable @next/next/no-img-element -- same props next/image renders, see previewImageProps */}
+        {/* Keyed by project, so the outgoing screenshot stays the same element underneath and never re-mounts. */}
+        {(previousSite.id === shownSite.id ? [shownSite] : [previousSite, shownSite]).map((item) => (
+          <img
+            key={item.id}
+            {...previewImageProps(item, sizes)}
+            alt={item.id === shownSite.id ? item.imageAlt : ''}
+            className={cn(
+              'object-cover object-top',
+              item.id === shownSite.id && previousSite.id !== shownSite.id && 'animate-in duration-300 fade-in',
+            )}
+          />
+        ))}
+        {/* eslint-enable @next/next/no-img-element */}
         <div className="absolute right-2.5 bottom-2.5 left-2.5 rounded-[10px] border border-os-line bg-os-wall/90 px-3 py-2.5 backdrop-blur-md">
-          <h4 className="font-os-display text-[17px] font-semibold tracking-tight text-os-fg">{site.title}</h4>
-          <p className="mt-1 line-clamp-2 text-[10.5px] leading-normal text-[#b7c3d0]">{site.description}</p>
-          <p className="mt-1.5 truncate text-[10px] text-os-mint">{site.techs.join(' · ')}</p>
+          <h4 className="font-os-display text-[17px] font-semibold tracking-tight text-os-fg">{shownSite.title}</h4>
+          <p className="mt-1 line-clamp-2 text-[10.5px] leading-normal text-[#b7c3d0]">{shownSite.description}</p>
+          <p className="mt-1.5 truncate text-[10px] text-os-mint">{shownSite.techs.join(' · ')}</p>
         </div>
       </div>
     </div>
