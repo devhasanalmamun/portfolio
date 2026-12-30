@@ -11,6 +11,14 @@ export const WALLPAPERS: IWallpaper[] = [
   { id: 'dunes', name: 'Dunes', src: '/wallpapers/dunes.webp' },
   { id: 'dusk', name: 'Dusk', src: '/wallpapers/dusk.webp' },
   { id: 'waves', name: 'Waves', src: '/wallpapers/waves.webp' },
+  { id: 'synth', name: 'Synthwave', src: '/wallpapers/synth.webp' },
+  { id: 'ridges', name: 'Paper Ridges', src: '/wallpapers/ridges.webp' },
+  { id: 'tide', name: 'Woodblock Tide', src: '/wallpapers/tide.webp' },
+  { id: 'ember', name: 'Watercolour', src: '/wallpapers/ember.webp' },
+  { id: 'nebula', name: 'Pixel Galaxy', src: '/wallpapers/nebula.webp' },
+  { id: 'moon', name: 'Riso Moon', src: '/wallpapers/moon.webp' },
+  { id: 'lowpoly', name: 'Low Poly', src: '/wallpapers/lowpoly.webp' },
+  { id: 'contours', name: 'Bauhaus', src: '/wallpapers/contours.webp' },
   { id: 'dots', name: 'Grid dots', src: null },
 ]
 
