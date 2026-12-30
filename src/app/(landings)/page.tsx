@@ -1,4 +1,4 @@
-import { Bricolage_Grotesque, Caveat } from 'next/font/google'
+import localFont from 'next/font/local'
 
 import HasanOsDesktop from '@/sections/hasan-os/hasan-os-desktop'
 import HasanOsMobile from '@/sections/hasan-os/hasan-os-mobile'
@@ -7,12 +7,13 @@ import { CONTACT } from '@/sections/hasan-os/os-data'
 import { SITE } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
-const bricolage = Bricolage_Grotesque({
-  subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
+// Self-hosted so builds don't depend on reaching Google Fonts (a failed fetch there breaks the whole build).
+const bricolage = localFont({
+  src: '../../fonts/bricolage-grotesque-latin.woff2',
+  weight: '500 800',
   variable: '--font-bricolage',
 })
-const caveat = Caveat({ subsets: ['latin'], weight: ['600'], variable: '--font-caveat' })
+const caveat = localFont({ src: '../../fonts/caveat-latin.woff2', weight: '600', variable: '--font-caveat' })
 
 const personJsonLd = {
   '@context': 'https://schema.org',
