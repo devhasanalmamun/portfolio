@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, Reorder } from 'framer-motion'
 import { Github } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
@@ -49,46 +49,86 @@ const desktopIcons: Launcher[] = [
   { label: 'snake.exe', icon: 'snake', window: 'snake' },
 ]
 
-function DesktopIcons() {
-  const { openWindow } = useOs()
+// A drag ends with a pointerup on the same element, which the browser also reports as a click. Remember that a drag
+// happened and swallow that one click, so moving an icon doesn't also open it.
+function useDragClickGuard() {
+  const wasDragged = useRef(false)
 
+  return {
+    onPointerDown: () => {
+      wasDragged.current = false
+    },
+    onDragStart: () => {
+      wasDragged.current = true
+    },
+    onClickCapture: (event: React.MouseEvent) => {
+      if (!wasDragged.current) return
+      event.preventDefault()
+      event.stopPropagation()
+      wasDragged.current = false
+    },
+  }
+}
+
+const launcherClassName =
+  'block w-[84px] rounded-lg border border-transparent px-0.5 py-1.5 text-center hover:border-os-dim/25 hover:bg-os-dim/10'
+
+function DesktopIcon(props: { icon: Launcher; constraintsRef: React.RefObject<HTMLDivElement | null> }) {
+  const { openWindow } = useOs()
+  const guard = useDragClickGuard()
+  const { icon } = props
+
+  const content = (
+    <>
+      <span className="mx-auto mb-1.5 block size-[46px] drop-shadow-[0_4px_8px_rgba(0,0,0,0.45)]">
+        <OsIcon name={icon.icon} />
+      </span>
+      <span className="text-[11px] text-os-fg [text-shadow:0_1px_2px_#000]">{icon.label}</span>
+    </>
+  )
+
+  // Free placement like a real desktop. Positions live only in this motion value, so a refresh puts icons back.
+  return (
+    <motion.div
+      drag
+      dragMomentum={false}
+      dragElastic={0}
+      dragConstraints={props.constraintsRef}
+      whileDrag={{ scale: 1.06, zIndex: 10 }}
+      {...guard}
+      className="relative w-fit"
+    >
+      {icon.href ? (
+        <a
+          data-launcher={icon.label}
+          href={icon.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          draggable={false}
+          className={launcherClassName}
+        >
+          {content}
+        </a>
+      ) : (
+        <button
+          data-launcher={icon.label}
+          type="button"
+          onClick={() => openWindow(icon.window!)}
+          className={launcherClassName}
+        >
+          {content}
+        </button>
+      )}
+    </motion.div>
+  )
+}
+
+function DesktopIcons(props: { constraintsRef: React.RefObject<HTMLDivElement | null> }) {
   return (
     <nav aria-label="Desktop" className="absolute top-[22px] left-[18px] z-[1] grid gap-3.5">
-      {desktopIcons.map((icon) => {
-        const content = (
-          <>
-            <span className="mx-auto mb-1.5 block size-[46px] drop-shadow-[0_4px_8px_rgba(0,0,0,0.45)]">
-              <OsIcon name={icon.icon} />
-            </span>
-            <span className="text-[11px] text-os-fg [text-shadow:0_1px_2px_#000]">{icon.label}</span>
-          </>
-        )
-        const className =
-          'block w-[84px] rounded-lg border border-transparent px-0.5 py-1.5 text-center hover:border-os-dim/25 hover:bg-os-dim/10'
-
-        return icon.href ? (
-          <a
-            key={icon.label}
-            data-launcher={icon.label}
-            href={icon.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={className}
-          >
-            {content}
-          </a>
-        ) : (
-          <button
-            key={icon.label}
-            data-launcher={icon.label}
-            type="button"
-            onClick={() => openWindow(icon.window!)}
-            className={className}
-          >
-            {content}
-          </button>
-        )
-      })}
+      {desktopIcons.map((icon) => (
+        <DesktopIcon key={icon.label} icon={icon} constraintsRef={props.constraintsRef} />
+      ))}
     </nav>
   )
 }
@@ -127,56 +167,64 @@ const dockItems: Launcher[] = [
   { label: 'WhatsApp Hasan', icon: 'whatsapp', href: CONTACT.whatsapp },
 ]
 
-function Dock() {
+function DockItem(props: { item: Launcher }) {
   const { openWindow, openWindows } = useOs()
+  const guard = useDragClickGuard()
+  const { item } = props
+  const isRunning = item.window && openWindows.includes(item.window)
+  const className =
+    'group relative grid size-[50px] place-items-center rounded-[13px] transition-transform duration-200 ease-[cubic-bezier(0.2,1.4,0.3,1)] hover:-translate-y-2 hover:scale-115'
+  const inner = (
+    <>
+      <span className="pointer-events-none absolute bottom-[62px] rounded-md border border-os-line bg-os-bar px-2 py-0.5 text-[11px] font-normal whitespace-nowrap text-os-fg opacity-0 transition-opacity group-hover:opacity-100 group-aria-expanded:hidden">
+        {item.label}
+      </span>
+      <OsIcon name={item.icon} />
+      <i
+        className={cn(
+          'absolute -bottom-1.5 size-1 rounded-full bg-os-fg opacity-0 transition-opacity',
+          isRunning && 'opacity-80',
+        )}
+      />
+    </>
+  )
+
+  return (
+    <Reorder.Item as="div" value={item} whileDrag={{ scale: 1.12, zIndex: 10 }} {...guard} className="relative">
+      {item.href ? (
+        <a
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={item.label}
+          draggable={false}
+          className={className}
+        >
+          {inner}
+        </a>
+      ) : (
+        <button type="button" aria-label={item.label} onClick={() => openWindow(item.window!)} className={className}>
+          {inner}
+        </button>
+      )}
+    </Reorder.Item>
+  )
+}
+
+function Dock() {
+  // Sortable by dragging along the dock. Kept in state only: a refresh restores the default order.
+  const [items, setItems] = useState(dockItems)
 
   return (
     <nav
       aria-label="Dock"
-      className="fixed bottom-3 left-1/2 z-[9998] flex -translate-x-1/2 gap-2 rounded-[20px] border border-os-line bg-os-bar/70 px-2.5 py-2 backdrop-blur-xl"
+      className="fixed bottom-3 left-1/2 z-[9998] -translate-x-1/2 rounded-[20px] border border-os-line bg-os-bar/70 px-2.5 py-2 backdrop-blur-xl"
     >
-      {dockItems.map((item) => {
-        const isRunning = item.window && openWindows.includes(item.window)
-        const className =
-          'group relative grid size-[50px] place-items-center rounded-[13px] transition-transform duration-200 ease-[cubic-bezier(0.2,1.4,0.3,1)] hover:-translate-y-2 hover:scale-115'
-        const inner = (
-          <>
-            <span className="pointer-events-none absolute bottom-[62px] rounded-md border border-os-line bg-os-bar px-2 py-0.5 text-[11px] font-normal whitespace-nowrap text-os-fg opacity-0 transition-opacity group-hover:opacity-100 group-aria-expanded:hidden">
-              {item.label}
-            </span>
-            <OsIcon name={item.icon} />
-            <i
-              className={cn(
-                'absolute -bottom-1.5 size-1 rounded-full bg-os-fg opacity-0 transition-opacity',
-                isRunning && 'opacity-80',
-              )}
-            />
-          </>
-        )
-
-        return item.href ? (
-          <a
-            key={item.label}
-            href={item.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={item.label}
-            className={className}
-          >
-            {inner}
-          </a>
-        ) : (
-          <button
-            key={item.label}
-            type="button"
-            aria-label={item.label}
-            onClick={() => openWindow(item.window!)}
-            className={className}
-          >
-            {inner}
-          </button>
-        )
-      })}
+      <Reorder.Group as="div" axis="x" values={items} onReorder={setItems} className="flex gap-2">
+        {items.map((item) => (
+          <DockItem key={item.label} item={item} />
+        ))}
+      </Reorder.Group>
     </nav>
   )
 }
@@ -285,7 +333,7 @@ export default function HasanOsDesktop() {
           </a>
         </header>
 
-        <DesktopIcons />
+        <DesktopIcons constraintsRef={deskRef} />
         <StickyNote constraintsRef={deskRef} />
 
         <OsWindow
