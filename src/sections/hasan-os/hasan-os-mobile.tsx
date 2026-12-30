@@ -1,5 +1,7 @@
 'use client'
 
+import { Github } from 'lucide-react'
+
 import { apps, CONTACT, sites } from '@/sections/hasan-os/os-data'
 import BrowserContent from '@/sections/hasan-os/browser-content'
 import PhoneScreen from '@/sections/hasan-os/phone-screen'
@@ -42,7 +44,7 @@ export default function HasanOsMobile() {
         <p className="mt-3 text-[13px] text-[#9fb2c6]">
           Full-stack engineer · <span className="text-os-mint">React · Laravel · RAG / AI · Kotlin</span>
         </p>
-        <div className="mt-5 flex gap-2.5 text-xs">
+        <div className="mt-5 flex flex-wrap gap-2.5 text-xs">
           <a href="#contact" className="rounded-lg bg-os-mint px-4 py-2.5 font-semibold text-[#04131f]">
             Email Hasan
           </a>
@@ -61,6 +63,15 @@ export default function HasanOsMobile() {
             className="rounded-lg border border-os-line bg-os-win px-4 py-2.5 text-os-fg"
           >
             Download CV
+          </a>
+          <a
+            href={CONTACT.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-os-line bg-os-win px-4 py-2.5 text-os-fg"
+          >
+            <Github className="size-3.5" aria-hidden />
+            GitHub
           </a>
         </div>
       </header>

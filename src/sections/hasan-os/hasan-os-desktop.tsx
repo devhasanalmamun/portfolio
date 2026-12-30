@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { Github } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { OsIcon, OsIconName } from '@/sections/hasan-os/os-icons'
@@ -272,6 +273,16 @@ export default function HasanOsDesktop() {
           <p className="mt-4 text-sm text-[#9fb2c6]">
             Full-stack engineer · <span className="text-os-mint">React · Laravel · RAG / AI · Kotlin</span>
           </p>
+          {/* The header ignores the pointer so it never blocks the desktop; the link opts back in. */}
+          <a
+            href={CONTACT.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pointer-events-auto mt-4 inline-flex items-center gap-2 text-sm text-os-dim transition-colors hover:text-os-fg"
+          >
+            <Github className="size-4" aria-hidden />
+            github.com/devhasanalmamun <span className="text-os-peach">↗</span>
+          </a>
         </header>
 
         <DesktopIcons />
