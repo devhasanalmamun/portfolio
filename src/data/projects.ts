@@ -76,11 +76,12 @@ const projectsData: IProjectCard[] = [
   },
   {
     title: 'One Ummah',
-    description: `Salah and deen tracker for daily worship. Log fard and sunnah prayers with waqt notifications, read the Quran offline with bookmarks, search six major hadith collections, and find the qibla with the compass.`,
-    imageSrc: '/assets/images/projects/one-ummah.png',
+    description: `Prayer times, Quran, Hadith, zikr and fasting in one calm app. Track daily salah with waqt reminders, read the Quran and hadith collections offline, count zikr, and find the qibla. No ads, no account.`,
+    imageSrc: '/assets/images/projects/one-ummah-earth.png',
     imageAlt: 'One Ummah',
+    href: 'https://play.google.com/store/apps/details?id=codes.noman.oneummah',
     category: 'mobile-app',
-    techs: ['Flutter', 'Dart', 'SQLite', 'Firebase', 'AdMob', 'In-App Purchase'],
+    techs: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Room', 'Koin', 'Glance'],
   },
   {
     title: 'Wishlist',
