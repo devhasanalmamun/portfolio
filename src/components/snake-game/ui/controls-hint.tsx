@@ -2,7 +2,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from 'lucide-react'
 
 export default function ControlsHint() {
   return (
-    <div className="space-y-3 rounded-lg border border-os-line bg-os-bar/60 p-3">
+    <div className="space-y-2.5 rounded-lg border border-os-line bg-os-bar/60 p-3">
       <div className="text-xs leading-relaxed text-os-dim">
         <p>{'// enter to start'}</p>
         <p>{'// arrows to play'}</p>
@@ -31,7 +31,7 @@ export default function ControlsHint() {
 // A keycap: the thicker bottom border gives it a little depth without leaving the flat theme.
 function Key({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex h-8 items-center justify-center rounded-md border border-b-2 border-os-line bg-os-win text-os-fg [&_svg]:size-3.5">
+    <div className="flex h-7 items-center justify-center rounded-md border border-b-2 border-os-line bg-os-win text-os-fg [&_svg]:size-3.5">
       {children}
     </div>
   )

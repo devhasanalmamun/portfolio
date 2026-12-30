@@ -53,7 +53,7 @@ export default function SnakeGame(props: IProps) {
   return (
     <div className="flex gap-5 p-5 text-os-fg">
       {/* Board */}
-      <div className="relative overflow-hidden rounded-lg border border-os-line">
+      <div className="relative self-start overflow-hidden rounded-lg border border-os-line">
         <GameCanvas snake={snake} food={food} previousSnake={previousSnake} lastTick={lastTick} />
         {!isRunning && savedUsername && <StartOverlay startGame={startGame} />}
         {!savedUsername && (
@@ -67,7 +67,7 @@ export default function SnakeGame(props: IProps) {
       </div>
 
       {/* Side panel */}
-      <div className="flex w-[220px] flex-col gap-4">
+      <div className="flex w-[220px] flex-col gap-3">
         <ControlsHint />
         <Leaderboard
           gameKey={props.gameKey}
