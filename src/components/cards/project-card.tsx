@@ -39,7 +39,7 @@ export default function ProjectCard(props: IProps) {
         />
       </div>
 
-      <div className="flex flex-col space-y-4 px-4 pb-4">
+      <div className="flex flex-1 flex-col gap-4 px-4 pb-4">
         {/* Description */}
         <p className="text-xs leading-relaxed text-theme-foreground">{props.project.description}</p>
 
@@ -58,7 +58,7 @@ export default function ProjectCard(props: IProps) {
             href={props.project.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-fit items-center gap-2 rounded-lg bg-slate-700/70 px-4 py-2.5 text-xs text-slate-50 transition-colors hover:bg-slate-800/80"
+            className="mt-auto inline-flex w-fit items-center gap-2 rounded-lg bg-slate-700/70 px-4 py-2.5 text-xs text-slate-50 transition-colors hover:bg-slate-800/80"
           >
             <GlobeIcon className="size-3 text-slate-200" />
             <span>view-project</span>
