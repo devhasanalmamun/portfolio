@@ -223,13 +223,20 @@ export default function HasanOsDesktop() {
           <AboutCode />
         </OsWindow>
 
-        <OsWindow id="snake" title="snake.exe" constraintsRef={deskRef} className="top-[60px] left-[calc(50%-300px)]">
+        <OsWindow
+          id="snake"
+          title="snake.exe"
+          isResizable={false}
+          constraintsRef={deskRef}
+          className="top-[60px] left-[calc(50%-300px)]"
+        >
           <SnakeContent />
         </OsWindow>
 
         <OsWindow
           id="phone"
           title={`android — ${apps.length} apps live`}
+          isResizable={false}
           constraintsRef={deskRef}
           className="top-10 right-10 w-[340px] 2xl:right-[60px]"
           bodyClassName="py-4"
