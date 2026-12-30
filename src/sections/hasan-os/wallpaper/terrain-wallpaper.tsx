@@ -84,9 +84,6 @@ const fragmentShader = /* glsl */ `
   }
 `
 
-// Slightly under 1000/60 so a 60Hz display, whose frames arrive a hair early or late, never skips one.
-const FRAME_INTERVAL = 1000 / 64
-
 export default function TerrainWallpaper() {
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -163,17 +160,12 @@ export default function TerrainWallpaper() {
     } else {
       window.addEventListener('pointermove', onPointerMove)
       // requestAnimationFrame already pauses in background tabs, so the GPU idles when nobody is looking.
-      let lastRender = -Infinity
-      const tick = (now: number) => {
-        frame = requestAnimationFrame(tick)
-        // Cap at 60fps: 120Hz displays would otherwise draw this slow drift twice as often for no visible gain.
-        if (now - lastRender < FRAME_INTERVAL) return
-        lastRender = now
-
+      const tick = () => {
         material.uniforms.uTime.value = clock.getElapsedTime()
         camera.position.x += (cameraBase.x + pointer.x * 1.2 - camera.position.x) * 0.03
         camera.position.y += (cameraBase.y - pointer.y * 0.4 - camera.position.y) * 0.03
         render()
+        frame = requestAnimationFrame(tick)
       }
       frame = requestAnimationFrame(tick)
     }

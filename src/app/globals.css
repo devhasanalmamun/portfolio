@@ -218,16 +218,36 @@ main::-webkit-scrollbar-thumb:active {
   display: none;
 }
 
+/* The ring is a scaled pseudo-element rather than an animated box-shadow: transform and opacity run on the
+   compositor, while a box-shadow animation repaints the whole menu bar (and its backdrop blur) every frame. */
 @keyframes os-ping {
-  70% {
-    box-shadow: 0 0 0 8px rgba(67, 217, 173, 0);
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
   }
+  70%,
   100% {
-    box-shadow: 0 0 0 0 rgba(67, 217, 173, 0);
+    transform: scale(3);
+    opacity: 0;
   }
 }
 
 .os-live-dot {
-  box-shadow: 0 0 0 0 rgba(67, 217, 173, 0.6);
-  animation: os-ping 1.8s infinite;
+  position: relative;
+}
+
+.os-live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(67, 217, 173);
+  animation: os-ping 1.8s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os-live-dot::after {
+    animation: none;
+    opacity: 0;
+  }
 }
