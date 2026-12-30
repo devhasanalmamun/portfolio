@@ -203,6 +203,10 @@ main::-webkit-scrollbar-thumb:active {
     linear-gradient(180deg, #011221, #03203a);
 }
 
+.os-wallpaper-image {
+  background: var(--os-wallpaper, url('/wallpapers/terrain.webp')) center / cover no-repeat;
+}
+
 .os-phone-wallpaper {
   background:
     radial-gradient(260px 260px at 80% 10%, rgba(67, 217, 173, 0.35), transparent 60%),

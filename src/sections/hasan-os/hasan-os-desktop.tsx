@@ -1,11 +1,13 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { OsIcon, OsIconName } from '@/sections/hasan-os/os-icons'
 import ContactForm from '@/sections/hasan-os/contact-form'
-import Wallpaper from '@/sections/hasan-os/wallpaper/wallpaper'
+import ContextMenu, { ContextMenuItem, IContextMenu } from '@/sections/hasan-os/context-menu'
+import WallpaperPicker from '@/sections/hasan-os/wallpaper-picker'
+import { WALLPAPERS } from '@/sections/hasan-os/wallpapers'
 import { useOs, WindowId } from '@/sections/hasan-os/os-context'
 import { apps, CONTACT } from '@/sections/hasan-os/os-data'
 import { useDhakaTime } from '@/sections/hasan-os/use-dhaka-time'
@@ -41,6 +43,7 @@ const desktopIcons: Launcher[] = [
   { label: 'about.ts', icon: 'about', window: 'editor' },
   { label: 'web-work/', icon: 'web', window: 'browser' },
   { label: 'android/', icon: 'android', window: 'phone' },
+  { label: 'wallpapers/', icon: 'folder', window: 'wallpapers' },
   { label: 'cv.pdf', icon: 'cv', href: CONTACT.cv },
   { label: 'snake.exe', icon: 'snake', window: 'snake' },
 ]
@@ -63,11 +66,24 @@ function DesktopIcons() {
           'block w-[84px] rounded-lg border border-transparent px-0.5 py-1.5 text-center hover:border-os-dim/25 hover:bg-os-dim/10'
 
         return icon.href ? (
-          <a key={icon.label} href={icon.href} target="_blank" rel="noopener noreferrer" className={className}>
+          <a
+            key={icon.label}
+            data-launcher={icon.label}
+            href={icon.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={className}
+          >
             {content}
           </a>
         ) : (
-          <button key={icon.label} type="button" onClick={() => openWindow(icon.window!)} className={className}>
+          <button
+            key={icon.label}
+            data-launcher={icon.label}
+            type="button"
+            onClick={() => openWindow(icon.window!)}
+            className={className}
+          >
             {content}
           </button>
         )
@@ -165,8 +181,62 @@ function Dock() {
 
 export default function HasanOsDesktop() {
   const deskRef = useRef<HTMLDivElement>(null)
-  const { closeWindow } = useOs()
+  const { closeWindow, openWindow, openWindows, wallpaperId, setWallpaper } = useOs()
   const [isMounted, setIsMounted] = useState(false)
+  const [contextMenu, setContextMenu] = useState<IContextMenu | null>(null)
+  const closeContextMenu = useCallback(() => setContextMenu(null), [])
+
+  const desktopMenu = (): ContextMenuItem[] => {
+    const nextWallpaper = WALLPAPERS[(WALLPAPERS.findIndex((item) => item.id === wallpaperId) + 1) % WALLPAPERS.length]
+
+    return [
+      { label: 'New Terminal Window', onSelect: () => openWindow('terminal') },
+      { label: 'Change Wallpaper…', onSelect: () => openWindow('wallpapers') },
+      { label: `Next Wallpaper: ${nextWallpaper.name}`, onSelect: () => setWallpaper(nextWallpaper.id) },
+      'separator',
+      { label: 'Open about.ts', onSelect: () => openWindow('editor') },
+      { label: 'Browse Web Work', onSelect: () => openWindow('browser') },
+      { label: 'Android Apps', onSelect: () => openWindow('phone') },
+      { label: 'Play Snake', onSelect: () => openWindow('snake') },
+      'separator',
+      { label: 'Email Hasan', onSelect: () => openWindow('mail') },
+      { label: 'Copy Email Address', onSelect: () => void navigator.clipboard?.writeText(CONTACT.email) },
+      { label: 'Download CV', onSelect: () => window.open(CONTACT.cv, '_blank', 'noopener') },
+      'separator',
+      {
+        label: 'Close All Windows',
+        isDisabled: openWindows.length === 0,
+        onSelect: () => openWindows.forEach((id) => closeWindow(id)),
+      },
+    ]
+  }
+
+  const launcherMenu = (label: string): ContextMenuItem[] => {
+    const launcher = desktopIcons.find((icon) => icon.label === label)
+    if (!launcher) return desktopMenu()
+    const open = () => (launcher.href ? window.open(launcher.href, '_blank', 'noopener') : openWindow(launcher.window!))
+
+    return [
+      { label: 'Open', onSelect: open },
+      'separator',
+      launcher.href
+        ? { label: 'Copy Link', onSelect: () => void navigator.clipboard?.writeText(launcher.href!) }
+        : { label: 'Copy Name', onSelect: () => void navigator.clipboard?.writeText(launcher.label) },
+    ]
+  }
+
+  // Right-clicks inside windows keep the browser's own menu, so text in the terminal or editor can still be copied.
+  const openContextMenu = (event: React.MouseEvent) => {
+    const target = event.target as HTMLElement
+    if (target.closest('[data-os-window]')) return
+    event.preventDefault()
+    const launcher = target.closest<HTMLElement>('[data-launcher]')?.dataset.launcher
+    setContextMenu({
+      x: event.clientX,
+      y: event.clientY,
+      items: launcher ? launcherMenu(launcher) : desktopMenu(),
+    })
+  }
 
   // On narrow or short screens there isn't room for the browser next to the name, so it starts closed there.
   useEffect(() => {
@@ -178,8 +248,14 @@ export default function HasanOsDesktop() {
     <div className="hidden h-dvh overflow-hidden lg:block">
       <MenuBar />
 
-      <div ref={deskRef} className="os-wallpaper fixed inset-x-0 top-7 bottom-0 overflow-hidden">
-        <Wallpaper />
+      <div
+        ref={deskRef}
+        onContextMenu={openContextMenu}
+        className="os-wallpaper fixed inset-x-0 top-7 bottom-0 overflow-hidden"
+      >
+        <div className="os-wallpaper-image absolute inset-0" />
+        {/* Darkens whatever wallpaper is set just behind the name, so the heading always stays readable. */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_38%_30%_at_24%_78%,rgba(1,18,33,0.78),transparent_72%)]" />
 
         <header className="pointer-events-none absolute bottom-[118px] left-[130px] leading-[0.86]">
           <p className="mb-3.5 text-sm text-os-dim">{"// hello world, I'm"}</p>
@@ -240,6 +316,15 @@ export default function HasanOsDesktop() {
         </OsWindow>
 
         <OsWindow
+          id="wallpapers"
+          title="wallpapers — Finder"
+          constraintsRef={deskRef}
+          className="top-[80px] left-[calc(50%-290px)] h-[min(350px,calc(100dvh-28px-80px-96px))] w-[580px]"
+        >
+          <WallpaperPicker />
+        </OsWindow>
+
+        <OsWindow
           id="snake"
           title="snake.exe"
           isResizable={false}
@@ -264,6 +349,8 @@ export default function HasanOsDesktop() {
       </div>
 
       <Dock />
+
+      {contextMenu && <ContextMenu {...contextMenu} onClose={closeContextMenu} />}
     </div>
   )
 }

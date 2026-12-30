@@ -41,7 +41,8 @@ interface IProps {
 
 export default function RootLayout(props: IProps) {
   return (
-    <html lang="en">
+    // The wallpaper boot script sets a CSS variable on <html> before React hydrates.
+    <html lang="en" suppressHydrationWarning>
       <body className="font-quicksand flex h-[100vh] flex-col bg-gray-50">{props.children}</body>
     </html>
   )

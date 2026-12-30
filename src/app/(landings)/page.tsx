@@ -4,6 +4,7 @@ import HasanOsDesktop from '@/sections/hasan-os/hasan-os-desktop'
 import HasanOsMobile from '@/sections/hasan-os/hasan-os-mobile'
 import { OsProvider } from '@/sections/hasan-os/os-context'
 import { CONTACT } from '@/sections/hasan-os/os-data'
+import { wallpaperBootScript } from '@/sections/hasan-os/wallpapers'
 import { SITE } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
@@ -51,6 +52,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c') }}
       />
+      <script dangerouslySetInnerHTML={{ __html: wallpaperBootScript }} />
       <OsProvider>
         <HasanOsDesktop />
         <HasanOsMobile />

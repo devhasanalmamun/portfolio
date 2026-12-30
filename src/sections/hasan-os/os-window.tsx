@@ -173,6 +173,7 @@ export default function OsWindow(props: IProps) {
         <motion.section
           ref={sectionRef}
           key={props.id}
+          data-os-window
           aria-label={props.title}
           aria-hidden={isMinimized || undefined}
           inert={isMinimized}

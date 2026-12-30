@@ -1,10 +1,16 @@
 'use client'
 
-import { createContext, useCallback, useContext, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 
 import { sites } from '@/sections/hasan-os/os-data'
+import {
+  applyWallpaper,
+  DEFAULT_WALLPAPER_ID,
+  findWallpaper,
+  WALLPAPER_STORAGE_KEY,
+} from '@/sections/hasan-os/wallpapers'
 
-export type WindowId = 'terminal' | 'phone' | 'browser' | 'editor' | 'snake' | 'mail'
+export type WindowId = 'terminal' | 'phone' | 'browser' | 'editor' | 'snake' | 'mail' | 'wallpapers'
 
 interface IOsContext {
   openWindows: WindowId[]
@@ -12,6 +18,7 @@ interface IOsContext {
   stack: WindowId[]
   activeAppId: string | null
   activeSiteId: string
+  wallpaperId: string
   openWindow: (id: WindowId) => void
   closeWindow: (id: WindowId) => void
   minimizeWindow: (id: WindowId) => void
@@ -19,6 +26,7 @@ interface IOsContext {
   openApp: (id: string) => void
   closeApp: () => void
   showSite: (id: string) => void
+  setWallpaper: (id: string) => void
 }
 
 const OsContext = createContext<IOsContext | null>(null)
@@ -31,6 +39,26 @@ export function OsProvider(props: { children: React.ReactNode }) {
   const [stack, setStack] = useState<WindowId[]>(initialOpen)
   const [activeAppId, setActiveAppId] = useState<string | null>(null)
   const [activeSiteId, setActiveSiteId] = useState<string>(sites[0]?.id ?? '')
+  const [wallpaperId, setWallpaperId] = useState(DEFAULT_WALLPAPER_ID)
+
+  // The boot script already painted the saved wallpaper; this only syncs React state for the picker.
+  useEffect(() => {
+    try {
+      setWallpaperId(findWallpaper(localStorage.getItem(WALLPAPER_STORAGE_KEY)).id)
+    } catch {
+      // Storage blocked: keep the default.
+    }
+  }, [])
+
+  const setWallpaper = useCallback((id: string) => {
+    setWallpaperId(id)
+    applyWallpaper(id)
+    try {
+      localStorage.setItem(WALLPAPER_STORAGE_KEY, id)
+    } catch {
+      // Storage blocked: the choice lasts for this visit only.
+    }
+  }, [])
 
   const focusWindow = useCallback((id: WindowId) => {
     setStack((current) => (current.at(-1) === id ? current : [...current.filter((item) => item !== id), id]))
@@ -80,6 +108,7 @@ export function OsProvider(props: { children: React.ReactNode }) {
       stack,
       activeAppId,
       activeSiteId,
+      wallpaperId,
       openWindow,
       closeWindow,
       minimizeWindow,
@@ -87,6 +116,7 @@ export function OsProvider(props: { children: React.ReactNode }) {
       openApp,
       closeApp,
       showSite,
+      setWallpaper,
     }),
     [
       openWindows,
@@ -94,6 +124,7 @@ export function OsProvider(props: { children: React.ReactNode }) {
       stack,
       activeAppId,
       activeSiteId,
+      wallpaperId,
       openWindow,
       closeWindow,
       minimizeWindow,
@@ -101,6 +132,7 @@ export function OsProvider(props: { children: React.ReactNode }) {
       openApp,
       closeApp,
       showSite,
+      setWallpaper,
     ],
   )
 

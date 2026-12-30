@@ -255,6 +255,8 @@ export default function Terminal(props: IProps) {
           return print(
             <>
               <span className="text-os-violet">android/</span> <span className="text-os-violet">web-work/</span>{' '}
+              {/* The wallpapers folder only exists on the desktop layout. */}
+              {props.variant === 'desktop' && <span className="text-os-violet">wallpapers/ </span>}
               about.ts cv.pdf snake.exe
             </>,
           )
