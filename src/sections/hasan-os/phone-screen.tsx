@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 
-import { apps, FEATURED_APP_ID, IOsApp } from '@/sections/hasan-os/os-data'
-import { useOs } from '@/sections/hasan-os/os-context'
+import { apps, CONTACT, FEATURED_APP_ID, IOsApp } from '@/sections/hasan-os/os-data'
+import { useOs, WindowId } from '@/sections/hasan-os/os-context'
+import { glyphStyles, WhatsAppGlyph } from '@/sections/hasan-os/os-icons'
 import { useDhakaTime } from '@/sections/hasan-os/use-dhaka-time'
 import { cn } from '@/lib/utils'
 
@@ -20,6 +21,7 @@ function AppIcon(props: { app: IOsApp; size?: 'md' | 'sm'; showLabel?: boolean }
     <button
       type="button"
       data-app-id={props.app.id}
+      aria-label={props.showLabel === false ? props.app.title : undefined}
       onClick={() => openApp(props.app.id)}
       className="group flex min-w-0 flex-col items-center gap-1.5 transition-transform hover:-translate-y-0.5 active:scale-90"
     >
@@ -40,20 +42,30 @@ function AppIcon(props: { app: IOsApp; size?: 'md' | 'sm'; showLabel?: boolean }
   )
 }
 
-function TerminalShortcut() {
+const dockButtonClass =
+  'grid size-[46px] place-items-center rounded-[14px] shadow-[0_6px_14px_rgba(0,0,0,0.4)] transition-transform hover:-translate-y-0.5 active:scale-90'
+
+// Opens the desktop window, and on the stacked mobile layout scrolls to the matching panel instead.
+function WindowShortcut(props: {
+  window: WindowId
+  panelId: string
+  label: string
+  className: string
+  children: React.ReactNode
+}) {
   const { openWindow } = useOs()
 
   return (
     <button
       type="button"
-      aria-label="Open the terminal"
+      aria-label={props.label}
       onClick={() => {
-        openWindow('terminal')
-        document.getElementById('terminal')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        openWindow(props.window)
+        document.getElementById(props.panelId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       }}
-      className="grid size-[46px] place-items-center rounded-[14px] border border-os-line bg-os-win text-sm font-semibold text-os-mint transition-transform hover:-translate-y-0.5 active:scale-90"
+      className={cn(dockButtonClass, props.className)}
     >
-      &gt;_
+      {props.children}
     </button>
   )
 }
@@ -207,9 +219,33 @@ export default function PhoneScreen(props: { className?: string }) {
 
       <div className="absolute right-3.5 bottom-[30px] left-3.5 flex h-[70px] items-center justify-around rounded-[26px] bg-white/[0.07]">
         {dockApps.map((app) => (
-          <AppIcon key={app.id} app={app} size="sm" />
+          <AppIcon key={app.id} app={app} size="sm" showLabel={false} />
         ))}
-        <TerminalShortcut />
+        <WindowShortcut
+          window="mail"
+          panelId="contact"
+          label="Email Hasan"
+          className={cn(glyphStyles.mail, 'text-lg font-semibold')}
+        >
+          @
+        </WindowShortcut>
+        <a
+          href={CONTACT.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp Hasan"
+          className={cn(dockButtonClass, glyphStyles.whatsapp)}
+        >
+          <WhatsAppGlyph />
+        </a>
+        <WindowShortcut
+          window="terminal"
+          panelId="terminal"
+          label="Open the terminal"
+          className="border border-os-line bg-os-win text-sm font-semibold text-os-mint"
+        >
+          &gt;_
+        </WindowShortcut>
       </div>
 
       <AppView app={shownApp} isOpen={!!activeAppId} origin={origin} onBack={closeApp} />
