@@ -1,4 +1,4 @@
-import { BotIcon, MonitorIcon, ServerIcon, SmartphoneIcon } from 'lucide-react'
+import { MonitorIcon, ServerIcon, SmartphoneIcon } from 'lucide-react'
 import { createElement, type ComponentType } from 'react'
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
@@ -36,11 +36,6 @@ const filterOptions: {
     label: 'Mobile App',
     value: 'mobile-app',
     icon: SmartphoneIcon,
-  },
-  {
-    label: 'Vibe Code',
-    value: 'vibe-code',
-    icon: BotIcon,
   },
 ]
 

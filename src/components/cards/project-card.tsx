@@ -1,4 +1,4 @@
-import { Globe, GlobeIcon } from 'lucide-react'
+import { GlobeIcon } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -53,15 +53,17 @@ export default function ProjectCard(props: IProps) {
         </div>
 
         {/* View Project Button */}
-        <Link
-          href={props.project.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex w-fit items-center gap-2 rounded-lg bg-slate-700/70 px-4 py-2.5 text-xs text-slate-50 transition-colors hover:bg-slate-800/80"
-        >
-          <GlobeIcon className="size-3 text-slate-200" />
-          <span>view-project</span>
-        </Link>
+        {props.project.href && (
+          <Link
+            href={props.project.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex w-fit items-center gap-2 rounded-lg bg-slate-700/70 px-4 py-2.5 text-xs text-slate-50 transition-colors hover:bg-slate-800/80"
+          >
+            <GlobeIcon className="size-3 text-slate-200" />
+            <span>view-project</span>
+          </Link>
+        )}
       </div>
     </div>
   )
