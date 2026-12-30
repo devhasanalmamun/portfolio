@@ -56,6 +56,7 @@ const fragmentShader = /* glsl */ `
   uniform vec3 uNear;
   uniform vec3 uFar;
   uniform vec3 uFill;
+  uniform vec2 uResolution;
   varying vec2 vGrid;
   varying float vDepth;
 
@@ -72,10 +73,19 @@ const fragmentShader = /* glsl */ `
 
     // The surface itself is drawn in the wallpaper colour, so nearer ridges hide the lines behind them.
     vec3 color = mix(uFill, lineColor, line * strength);
-    gl_FragColor = vec4(color, horizon);
+
+    // Fade out behind the name so the heading stays easy to read. Done here rather than with a CSS mask,
+    // which would make the browser re-composite the whole canvas through the mask on every frame.
+    vec2 uv = gl_FragCoord.xy / uResolution;
+    float nameFade = smoothstep(0.35, 1.0, length((uv - vec2(0.25, 0.23)) / vec2(0.34, 0.26)));
+
+    gl_FragColor = vec4(color, horizon * nameFade);
     #include <colorspace_fragment>
   }
 `
+
+// Slightly under 1000/60 so a 60Hz display, whose frames arrive a hair early or late, never skips one.
+const FRAME_INTERVAL = 1000 / 64
 
 export default function TerrainWallpaper() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -86,12 +96,14 @@ export default function TerrainWallpaper() {
 
     let renderer: THREE.WebGLRenderer
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' })
+      // No MSAA: the shader anti-aliases its own lines, so multisampling would only cost fill rate.
+      renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'low-power' })
     } catch {
       return // No WebGL: the plain wallpaper underneath stays visible.
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
+    // Soft background lines don't need retina resolution, and a 1x buffer is a quarter of the pixels on a 2x screen.
+    renderer.setPixelRatio(1)
     container.appendChild(renderer.domElement)
 
     const scene = new THREE.Scene()
@@ -112,6 +124,7 @@ export default function TerrainWallpaper() {
         uNear: { value: new THREE.Color('#43d9ad') },
         uFar: { value: new THREE.Color('#4d5bce') },
         uFill: { value: new THREE.Color('#032039') },
+        uResolution: { value: new THREE.Vector2(1, 1) },
       },
     })
     scene.add(new THREE.Mesh(geometry, material))
@@ -122,6 +135,7 @@ export default function TerrainWallpaper() {
       const height = container.clientHeight
       if (!width || !height) return
       renderer.setSize(width, height, false)
+      renderer.getDrawingBufferSize(material.uniforms.uResolution.value)
       camera.aspect = width / height
       camera.updateProjectionMatrix()
     }
@@ -149,14 +163,19 @@ export default function TerrainWallpaper() {
     } else {
       window.addEventListener('pointermove', onPointerMove)
       // requestAnimationFrame already pauses in background tabs, so the GPU idles when nobody is looking.
-      const tick = () => {
+      let lastRender = -Infinity
+      const tick = (now: number) => {
+        frame = requestAnimationFrame(tick)
+        // Cap at 60fps: 120Hz displays would otherwise draw this slow drift twice as often for no visible gain.
+        if (now - lastRender < FRAME_INTERVAL) return
+        lastRender = now
+
         material.uniforms.uTime.value = clock.getElapsedTime()
         camera.position.x += (cameraBase.x + pointer.x * 1.2 - camera.position.x) * 0.03
         camera.position.y += (cameraBase.y - pointer.y * 0.4 - camera.position.y) * 0.03
         render()
-        frame = requestAnimationFrame(tick)
       }
-      tick()
+      frame = requestAnimationFrame(tick)
     }
 
     return () => {
@@ -174,11 +193,7 @@ export default function TerrainWallpaper() {
     <div aria-hidden className="pointer-events-none absolute inset-0">
       {/* Glow where the land meets the sky. */}
       <div className="absolute inset-x-0 top-[34%] h-[30%] bg-[radial-gradient(60%_55%_at_50%_60%,rgba(67,217,173,0.16),rgba(77,91,206,0.08)_45%,transparent_75%)]" />
-      {/* Faded out behind the name so the heading stays easy to read. */}
-      <div
-        ref={containerRef}
-        className="absolute inset-0 mask-[radial-gradient(ellipse_34%_26%_at_25%_77%,transparent_35%,black_100%)] [&>canvas]:size-full"
-      />
+      <div ref={containerRef} className="absolute inset-0 [&>canvas]:size-full" />
     </div>
   )
 }
