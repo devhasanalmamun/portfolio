@@ -1,8 +1,8 @@
 import projectsData from '@/data/projects'
 import { IProject } from '@/types/global'
 
-// Fill in once WhatsApp usernames reach Hasan's account (without the @). Empty falls back to the phone number.
-const WHATSAPP_USERNAME: string = ''
+// WhatsApp username without the @. Leave empty to link the phone number instead.
+const WHATSAPP_USERNAME: string = 'devhasan'
 const WHATSAPP_NUMBER = '8801903098148'
 
 export const CONTACT = {
