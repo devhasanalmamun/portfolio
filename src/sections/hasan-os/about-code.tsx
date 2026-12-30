@@ -22,9 +22,20 @@ const lines: React.ReactNode[] = [
   <>
     {'  '}web: [<S>React</S>, <S>Next.js</S>, <S>TypeScript</S>, <S>Laravel</S>, <S>Inertia</S>],
   </>,
+  <>{'  '}ai: [</>,
   <>
-    {'  '}ai: [<S>RAG</S>, <S>AI features</S>],
+    {'    '}
+    <S>RAG Systems</S>, <S>AI Chatbot Integration</S>,
   </>,
+  <>
+    {'    '}
+    <S>Prompt Engineering</S>, <S>Context Engineering</S>,
+  </>,
+  <>
+    {'    '}
+    <S>Agentic Coding</S>, <S>Rapid Prototyping</S>,
+  </>,
+  <>{'  '}],</>,
   <>
     {'  '}mobile: [<S>Kotlin</S>, <S>Jetpack Compose</S>, <S>KMP</S>],
   </>,

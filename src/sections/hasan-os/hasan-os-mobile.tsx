@@ -78,7 +78,7 @@ export default function HasanOsMobile() {
           <BrowserContent />
         </Panel>
 
-        <Panel id="about" title="about.ts" className="max-h-[420px]">
+        <Panel id="about" title="about.ts" className="max-h-[500px]">
           <AboutCode />
         </Panel>
 

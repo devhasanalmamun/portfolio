@@ -214,7 +214,7 @@ export default function HasanOsDesktop() {
           id="editor"
           title="about.ts — hasan-portfolio"
           constraintsRef={deskRef}
-          className="top-[90px] left-[calc(50%-300px)] h-[460px] w-[600px]"
+          className="top-[90px] left-[calc(50%-300px)] h-[min(510px,calc(100dvh-28px-90px-96px))] w-[600px]"
         >
           <AboutCode />
         </OsWindow>
