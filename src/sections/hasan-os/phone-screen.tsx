@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import Image from 'next/image'
+import Image, { getImageProps } from 'next/image'
 
 import { apps, CONTACT, FEATURED_APP_ID, IOsApp } from '@/sections/hasan-os/os-data'
 import { useOs, WindowId } from '@/sections/hasan-os/os-context'
@@ -14,6 +14,32 @@ const homeApps = apps.filter((app) => app.id !== FEATURED_APP_ID)
 const gridApps = homeApps.slice(0, 8)
 const dockApps = homeApps.slice(8)
 
+// The app view's header image, with the exact srcset next/image renders, so a preload hits the same cached file.
+function heroImageProps(app: IOsApp) {
+  return getImageProps({ src: app.imageSrc, alt: app.imageAlt, fill: true, sizes: '300px' }).props
+}
+
+const preloadedHeroes = new Map<string, { image: HTMLImageElement; ready: Promise<void> }>()
+
+// Started on hover, focus or press, so the header is usually decoded before the app finishes opening.
+function preloadHero(app: IOsApp) {
+  let entry = preloadedHeroes.get(app.id)
+  if (!entry) {
+    const { src, srcSet, sizes } = heroImageProps(app)
+    const image = new window.Image()
+    image.sizes = sizes ?? ''
+    image.srcset = srcSet ?? ''
+    image.src = src
+    const ready = image.decode().catch(() => {
+      // Failed: forget it so the next attempt retries.
+      preloadedHeroes.delete(app.id)
+    })
+    entry = { image, ready }
+    preloadedHeroes.set(app.id, entry)
+  }
+  return entry.ready
+}
+
 function AppIcon(props: { app: IOsApp; size?: 'md' | 'sm'; showLabel?: boolean }) {
   const { openApp } = useOs()
 
@@ -23,6 +49,9 @@ function AppIcon(props: { app: IOsApp; size?: 'md' | 'sm'; showLabel?: boolean }
       data-app-id={props.app.id}
       aria-label={props.showLabel === false ? props.app.title : undefined}
       onClick={() => openApp(props.app.id)}
+      onPointerEnter={() => preloadHero(props.app)}
+      onPointerDown={() => preloadHero(props.app)}
+      onFocus={() => preloadHero(props.app)}
       className="group flex min-w-0 flex-col items-center gap-1.5 transition-transform hover:-translate-y-0.5 active:scale-90"
     >
       <Image
@@ -86,13 +115,8 @@ function AppView(props: { app: IOsApp | undefined; isOpen: boolean; origin: stri
             ‹
           </button>
           <div className="relative h-[190px] flex-none">
-            <Image
-              src={props.app.imageSrc}
-              alt={props.app.imageAlt}
-              fill
-              sizes="300px"
-              className="object-cover object-left"
-            />
+            {/* eslint-disable-next-line @next/next/no-img-element -- same props next/image would render, see heroImageProps */}
+            <img {...heroImageProps(props.app)} className="object-cover object-left" />
           </div>
           <div className="px-4 pb-6">
             <Image
@@ -136,28 +160,52 @@ export default function PhoneScreen(props: { className?: string }) {
   const { activeAppId, openApp, closeApp } = useOs()
   const time = useDhakaTime()
   const screenRef = useRef<HTMLDivElement>(null)
-  const [origin, setOrigin] = useState('50% 50%')
-  const [shownAppId, setShownAppId] = useState<string | null>(null)
+  // All ten headers are ~140 KB together, so fetch them once the page is idle; opening any app then never shows an
+  // empty header while the image downloads (measured ~560ms on a cold load before this).
+  useEffect(() => {
+    const preloadAll = () => apps.forEach(preloadHero)
 
-  // Zoom the app open from the icon that launched it, whether tapped or opened from the terminal.
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(preloadAll, { timeout: 4000 })
+      return () => window.cancelIdleCallback(id)
+    }
+
+    const id = setTimeout(preloadAll, 2000)
+    return () => clearTimeout(id)
+  }, [])
+
+  // Which app the view shows and the icon it zooms from, always set together so a new app never opens showing the
+  // previous one's page or zooming from the previous icon.
+  const [shown, setShown] = useState<{ appId: string; origin: string } | null>(null)
+
   useEffect(() => {
     if (!activeAppId) return
 
+    const app = apps.find((item) => item.id === activeAppId)
     const screen = screenRef.current
     const icon = screen?.querySelector<HTMLElement>(`[data-app-id="${activeAppId}"]`)
+    let origin = '50% 50%'
 
     if (screen && icon) {
       const screenBox = screen.getBoundingClientRect()
       const iconBox = icon.getBoundingClientRect()
-      setOrigin(
-        `${iconBox.left + iconBox.width / 2 - screenBox.left}px ${iconBox.top + iconBox.height / 2 - screenBox.top}px`,
-      )
+      origin = `${iconBox.left + iconBox.width / 2 - screenBox.left}px ${iconBox.top + iconBox.height / 2 - screenBox.top}px`
     }
 
-    setShownAppId(activeAppId)
+    // Wait for the header image so it doesn't pop in mid-animation, but never longer than 300ms on a slow network.
+    let isCancelled = false
+    const timeout = new Promise((resolve) => setTimeout(resolve, 300))
+    Promise.race([app ? preloadHero(app) : undefined, timeout]).then(() => {
+      if (!isCancelled) setShown({ appId: activeAppId, origin })
+    })
+
+    return () => {
+      isCancelled = true
+    }
   }, [activeAppId])
 
-  const shownApp = apps.find((app) => app.id === shownAppId)
+  const shownApp = apps.find((app) => app.id === shown?.appId)
+  const isAppOpen = !!activeAppId && shown?.appId === activeAppId
 
   return (
     <div ref={screenRef} className={cn('os-phone-wallpaper relative h-full w-full overflow-hidden', props.className)}>
@@ -172,6 +220,9 @@ export default function PhoneScreen(props: { className?: string }) {
           type="button"
           data-app-id={featuredApp.id}
           onClick={() => openApp(featuredApp.id)}
+          onPointerEnter={() => preloadHero(featuredApp)}
+          onPointerDown={() => preloadHero(featuredApp)}
+          onFocus={() => preloadHero(featuredApp)}
           className="relative mx-3.5 mt-[22px] mb-4 block h-[172px] w-[calc(100%-28px)] overflow-hidden rounded-3xl border border-white/10 bg-[#02040A] text-left shadow-[0_14px_30px_rgba(0,0,0,0.45)] transition-transform hover:-translate-y-0.5 active:scale-[0.97] [@media(max-height:819px)]:h-[128px]"
         >
           <span
@@ -233,7 +284,7 @@ export default function PhoneScreen(props: { className?: string }) {
         </WindowShortcut>
       </div>
 
-      <AppView app={shownApp} isOpen={!!activeAppId} origin={origin} onBack={closeApp} />
+      <AppView app={shownApp} isOpen={isAppOpen} origin={shown?.origin ?? '50% 50%'} onBack={closeApp} />
 
       <button
         type="button"
