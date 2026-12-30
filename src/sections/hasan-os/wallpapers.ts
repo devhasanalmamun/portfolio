@@ -23,8 +23,25 @@ export function findWallpaper(id: string | null) {
   return WALLPAPERS.find((wallpaper) => wallpaper.id === id) ?? WALLPAPERS[0]
 }
 
-export function applyWallpaper(id: string) {
-  document.documentElement.style.setProperty('--os-wallpaper', cssValue(findWallpaper(id)))
+let latestRequest = 0
+
+// Swapping the CSS variable to an image that isn't cached yet blanks the layer until it downloads, so the dotted base
+// flashes through. Load and decode first, then swap; a newer pick wins if clicks overlap.
+export async function applyWallpaper(id: string) {
+  const request = ++latestRequest
+  const wallpaper = findWallpaper(id)
+  if (wallpaper.src) {
+    const image = new Image()
+    image.src = wallpaper.src
+    try {
+      await image.decode()
+    } catch {
+      // Failed to load: set it anyway so the browser can retry the request itself.
+    }
+  }
+  if (request === latestRequest) {
+    document.documentElement.style.setProperty('--os-wallpaper', cssValue(wallpaper))
+  }
 }
 
 const cssValues = Object.fromEntries(WALLPAPERS.map((wallpaper) => [wallpaper.id, cssValue(wallpaper)]))

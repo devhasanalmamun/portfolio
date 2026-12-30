@@ -52,7 +52,7 @@ export function OsProvider(props: { children: React.ReactNode }) {
 
   const setWallpaper = useCallback((id: string) => {
     setWallpaperId(id)
-    applyWallpaper(id)
+    void applyWallpaper(id)
     try {
       localStorage.setItem(WALLPAPER_STORAGE_KEY, id)
     } catch {
