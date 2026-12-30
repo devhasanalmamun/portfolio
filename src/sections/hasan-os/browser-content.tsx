@@ -14,6 +14,22 @@ export default function BrowserContent() {
   const siteIndex = sites.indexOf(site)
   const stripRef = useRef<HTMLDivElement>(null)
   const [overflow, setOverflow] = useState({ left: false, right: false })
+  const previewRef = useRef<HTMLDivElement>(null)
+  const [previewWidth, setPreviewWidth] = useState<number | null>(null)
+
+  // The window can be resized or maximized, so a fixed `sizes` hint would keep serving the small variant stretched to
+  // full screen. Track the real width (rounded up to 200px steps so a drag doesn't thrash) and let srcset follow it.
+  useEffect(() => {
+    const preview = previewRef.current
+    if (!preview) return
+
+    const observer = new ResizeObserver(([entry]) => {
+      setPreviewWidth(Math.ceil(entry.contentRect.width / 200) * 200)
+    })
+    observer.observe(preview)
+
+    return () => observer.disconnect()
+  }, [])
 
   const measure = useCallback(() => {
     const strip = stripRef.current
@@ -119,13 +135,13 @@ export default function BrowserContent() {
         )}
       </div>
 
-      <div className="relative min-h-0 flex-1 overflow-hidden bg-white">
+      <div ref={previewRef} className="relative min-h-0 flex-1 overflow-hidden bg-white">
         <Image
           key={site.id}
           src={site.imageSrc}
           alt={site.imageAlt}
           fill
-          sizes="(min-width: 1024px) 420px, 100vw"
+          sizes={previewWidth ? `${previewWidth}px` : '(min-width: 1024px) 420px, 100vw'}
           className="animate-in object-cover object-top fade-in"
         />
         <div className="absolute right-2.5 bottom-2.5 left-2.5 rounded-[10px] border border-os-line bg-os-wall/90 px-3 py-2.5 backdrop-blur-md">
