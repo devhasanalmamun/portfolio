@@ -4,6 +4,7 @@ import { apps, CONTACT, sites } from '@/sections/hasan-os/os-data'
 import BrowserContent from '@/sections/hasan-os/browser-content'
 import PhoneScreen from '@/sections/hasan-os/phone-screen'
 import AboutCode from '@/sections/hasan-os/about-code'
+import ContactForm from '@/sections/hasan-os/contact-form'
 import Terminal from '@/sections/hasan-os/terminal'
 
 function Panel(props: { id: string; title: string; children: React.ReactNode; className?: string }) {
@@ -42,11 +43,16 @@ export default function HasanOsMobile() {
           Full-stack engineer · <span className="text-os-mint">React · Laravel · RAG / AI · Kotlin</span>
         </p>
         <div className="mt-5 flex gap-2.5 text-xs">
-          <a
-            href={`mailto:${CONTACT.email}`}
-            className="rounded-lg bg-os-mint px-4 py-2.5 font-semibold text-[#04131f]"
-          >
+          <a href="#contact" className="rounded-lg bg-os-mint px-4 py-2.5 font-semibold text-[#04131f]">
             Email Hasan
+          </a>
+          <a
+            href={CONTACT.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-lg bg-[#25d366] px-4 py-2.5 font-semibold text-[#04131f]"
+          >
+            WhatsApp
           </a>
           <a
             href={CONTACT.cv}
@@ -80,6 +86,10 @@ export default function HasanOsMobile() {
 
         <Panel id="about" title="about.ts" className="max-h-[500px]">
           <AboutCode />
+        </Panel>
+
+        <Panel id="contact" title="new message — mail">
+          <ContactForm />
         </Panel>
 
         <footer className="pt-2 text-center text-xs text-os-dim">

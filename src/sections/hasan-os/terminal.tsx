@@ -4,6 +4,7 @@ import { KeyboardEvent, ReactNode, useCallback, useEffect, useRef, useState } fr
 
 import { apps, CONTACT, findApp, findSite, sites } from '@/sections/hasan-os/os-data'
 import { useOs } from '@/sections/hasan-os/os-context'
+import { EmailActions } from '@/sections/hasan-os/email-options'
 import { cn } from '@/lib/utils'
 
 interface IProps {
@@ -214,9 +215,9 @@ export default function Terminal(props: IProps) {
           return print(
             <div className="grid grid-cols-[auto_1fr] gap-x-4">
               <K>email</K>
-              <a className="text-os-mint underline underline-offset-[3px]" href={`mailto:${CONTACT.email}`}>
-                {CONTACT.email}
-              </a>
+              <span>
+                {CONTACT.email} <EmailActions />
+              </span>
               <K>github</K>
               <a
                 className="text-os-mint underline underline-offset-[3px]"
@@ -260,14 +261,13 @@ export default function Terminal(props: IProps) {
         case 'clear':
           return setLines([])
         case 'sudo hire-me':
-          setTimeout(() => {
-            window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent("Let's talk about a role")}`
-          }, 1200)
+          if (props.variant === 'desktop') openWindow('mail')
+          reveal('contact')
           return print(
             <>
               <M>[sudo] password for recruiter: ********</M>
               <br />
-              access granted. drafting an email to Hasan… ✉
+              access granted. opened a new message to Hasan ✉
             </>,
           )
         default:

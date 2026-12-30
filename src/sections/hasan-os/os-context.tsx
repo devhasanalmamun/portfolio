@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useMemo, useState } from 'react
 
 import { sites } from '@/sections/hasan-os/os-data'
 
-export type WindowId = 'terminal' | 'phone' | 'browser' | 'editor' | 'snake'
+export type WindowId = 'terminal' | 'phone' | 'browser' | 'editor' | 'snake' | 'mail'
 
 interface IOsContext {
   openWindows: WindowId[]

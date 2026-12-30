@@ -3,7 +3,8 @@
 import { motion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 
-import { GlobeGlyph, glyphStyles, PhoneGlyph } from '@/sections/hasan-os/os-icons'
+import { GlobeGlyph, glyphStyles, PhoneGlyph, WhatsAppGlyph } from '@/sections/hasan-os/os-icons'
+import ContactForm from '@/sections/hasan-os/contact-form'
 import { useOs, WindowId } from '@/sections/hasan-os/os-context'
 import { apps, CONTACT } from '@/sections/hasan-os/os-data'
 import { useDhakaTime } from '@/sections/hasan-os/use-dhaka-time'
@@ -100,13 +101,20 @@ function StickyNote(props: { constraintsRef: React.RefObject<HTMLDivElement | nu
   )
 }
 
-const dockItems: { label: string; glyph: React.ReactNode; style: string; window?: WindowId; href?: string }[] = [
+const dockItems: {
+  label: string
+  glyph: React.ReactNode
+  style: string
+  window?: WindowId
+  href?: string
+}[] = [
   { label: 'Terminal', glyph: '>_', style: glyphStyles.terminal, window: 'terminal' },
   { label: 'Android apps', glyph: <PhoneGlyph />, style: glyphStyles.phone, window: 'phone' },
   { label: 'Web work', glyph: <GlobeGlyph />, style: glyphStyles.browser, window: 'browser' },
   { label: 'about.ts', glyph: '{}', style: glyphStyles.editor, window: 'editor' },
   { label: 'Snake', glyph: 'S', style: glyphStyles.snake, window: 'snake' },
-  { label: 'Email Hasan', glyph: '@', style: glyphStyles.mail, href: `mailto:${CONTACT.email}` },
+  { label: 'Email Hasan', glyph: '@', style: glyphStyles.mail, window: 'mail' },
+  { label: 'WhatsApp Hasan', glyph: <WhatsAppGlyph />, style: glyphStyles.whatsapp, href: CONTACT.whatsapp },
 ]
 
 function Dock() {
@@ -125,7 +133,7 @@ function Dock() {
         )
         const inner = (
           <>
-            <span className="pointer-events-none absolute bottom-[62px] rounded-md border border-os-line bg-os-bar px-2 py-0.5 text-[11px] font-normal whitespace-nowrap text-os-fg opacity-0 transition-opacity group-hover:opacity-100">
+            <span className="pointer-events-none absolute bottom-[62px] rounded-md border border-os-line bg-os-bar px-2 py-0.5 text-[11px] font-normal whitespace-nowrap text-os-fg opacity-0 transition-opacity group-hover:opacity-100 group-aria-expanded:hidden">
               {item.label}
             </span>
             {item.glyph}
@@ -139,7 +147,14 @@ function Dock() {
         )
 
         return item.href ? (
-          <a key={item.label} href={item.href} aria-label={item.label} className={className}>
+          <a
+            key={item.label}
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={item.label}
+            className={className}
+          >
             {inner}
           </a>
         ) : (
@@ -221,6 +236,15 @@ export default function HasanOsDesktop() {
           className="top-[90px] left-[calc(50%-300px)] h-[min(510px,calc(100dvh-28px-90px-96px))] w-[600px]"
         >
           <AboutCode />
+        </OsWindow>
+
+        <OsWindow
+          id="mail"
+          title="New message — Mail"
+          constraintsRef={deskRef}
+          className="top-[70px] left-[calc(50%-270px)] h-[min(470px,calc(100dvh-28px-70px-96px))] w-[540px]"
+        >
+          <ContactForm className="h-full" />
         </OsWindow>
 
         <OsWindow
