@@ -95,7 +95,7 @@ const projectsData: IProjectCard[] = [
   {
     title: 'Tattora',
     description: `Tattoo design app with 631 designs across 11 styles. Browse and search ideas, save favourites into collections, and try any design on a photo of your own skin before getting inked.`,
-    imageSrc: '/assets/images/projects/tattora.png',
+    imageSrc: '/assets/images/projects/tattora-feature.png',
     imageAlt: 'Tattora',
     href: 'https://play.google.com/store/apps/details?id=codes.noman.tattora.android',
     category: 'mobile-app',
@@ -104,7 +104,7 @@ const projectsData: IProjectCard[] = [
   {
     title: 'FitBurn',
     description: `Calorie counter and gym tracker. Log meals and macros, workouts with automatic burn estimates, water, fasting, weight and BMI. Fully offline, all data stays on the device.`,
-    imageSrc: '/assets/images/projects/fitburn.png',
+    imageSrc: '/assets/images/projects/fitburn-feature.png',
     imageAlt: 'FitBurn',
     href: 'https://play.google.com/store/apps/details?id=com.hasan.fitburn',
     category: 'mobile-app',
