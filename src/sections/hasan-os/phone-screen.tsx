@@ -5,7 +5,7 @@ import Image from 'next/image'
 
 import { apps, CONTACT, FEATURED_APP_ID, IOsApp } from '@/sections/hasan-os/os-data'
 import { useOs, WindowId } from '@/sections/hasan-os/os-context'
-import { glyphStyles, WhatsAppGlyph } from '@/sections/hasan-os/os-icons'
+import { OsIcon } from '@/sections/hasan-os/os-icons'
 import { useDhakaTime } from '@/sections/hasan-os/use-dhaka-time'
 import { cn } from '@/lib/utils'
 
@@ -42,17 +42,12 @@ function AppIcon(props: { app: IOsApp; size?: 'md' | 'sm'; showLabel?: boolean }
   )
 }
 
+// Same corner radius as the app icons beside them, clipping the desktop icon tiles to match.
 const dockButtonClass =
-  'grid size-[46px] place-items-center rounded-[14px] shadow-[0_6px_14px_rgba(0,0,0,0.4)] transition-transform hover:-translate-y-0.5 active:scale-90'
+  'grid size-[46px] place-items-center overflow-hidden rounded-[16px] shadow-[0_6px_14px_rgba(0,0,0,0.4)] transition-transform hover:-translate-y-0.5 active:scale-90'
 
 // Opens the desktop window, and on the stacked mobile layout scrolls to the matching panel instead.
-function WindowShortcut(props: {
-  window: WindowId
-  panelId: string
-  label: string
-  className: string
-  children: React.ReactNode
-}) {
+function WindowShortcut(props: { window: WindowId; panelId: string; label: string; children: React.ReactNode }) {
   const { openWindow } = useOs()
 
   return (
@@ -63,7 +58,7 @@ function WindowShortcut(props: {
         openWindow(props.window)
         document.getElementById(props.panelId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       }}
-      className={cn(dockButtonClass, props.className)}
+      className={dockButtonClass}
     >
       {props.children}
     </button>
@@ -221,30 +216,20 @@ export default function PhoneScreen(props: { className?: string }) {
         {dockApps.map((app) => (
           <AppIcon key={app.id} app={app} size="sm" showLabel={false} />
         ))}
-        <WindowShortcut
-          window="mail"
-          panelId="contact"
-          label="Email Hasan"
-          className={cn(glyphStyles.mail, 'text-lg font-semibold')}
-        >
-          @
+        <WindowShortcut window="mail" panelId="contact" label="Email Hasan">
+          <OsIcon name="mail" />
         </WindowShortcut>
         <a
           href={CONTACT.whatsapp}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="WhatsApp Hasan"
-          className={cn(dockButtonClass, glyphStyles.whatsapp)}
+          className={dockButtonClass}
         >
-          <WhatsAppGlyph />
+          <OsIcon name="whatsapp" />
         </a>
-        <WindowShortcut
-          window="terminal"
-          panelId="terminal"
-          label="Open the terminal"
-          className="border border-os-line bg-os-win text-sm font-semibold text-os-mint"
-        >
-          &gt;_
+        <WindowShortcut window="terminal" panelId="terminal" label="Open the terminal">
+          <OsIcon name="terminal" />
         </WindowShortcut>
       </div>
 

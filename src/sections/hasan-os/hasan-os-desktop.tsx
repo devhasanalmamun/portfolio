@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 
-import { GlobeGlyph, glyphStyles, PhoneGlyph, WhatsAppGlyph } from '@/sections/hasan-os/os-icons'
+import { OsIcon, OsIconName } from '@/sections/hasan-os/os-icons'
 import ContactForm from '@/sections/hasan-os/contact-form'
 import Wallpaper from '@/sections/hasan-os/wallpaper/wallpaper'
 import { useOs, WindowId } from '@/sections/hasan-os/os-context'
@@ -35,12 +35,14 @@ function MenuBar() {
   )
 }
 
-const desktopIcons: { label: string; glyph: React.ReactNode; style: string; window?: WindowId; href?: string }[] = [
-  { label: 'about.ts', glyph: '{}', style: glyphStyles.editor, window: 'editor' },
-  { label: 'web-work/', glyph: <GlobeGlyph />, style: glyphStyles.browser, window: 'browser' },
-  { label: 'android/', glyph: <PhoneGlyph />, style: glyphStyles.phone, window: 'phone' },
-  { label: 'cv.pdf', glyph: 'CV', style: glyphStyles.cv, href: CONTACT.cv },
-  { label: 'snake.exe', glyph: 'S', style: glyphStyles.snake, window: 'snake' },
+type Launcher = { label: string; icon: OsIconName; window?: WindowId; href?: string }
+
+const desktopIcons: Launcher[] = [
+  { label: 'about.ts', icon: 'about', window: 'editor' },
+  { label: 'web-work/', icon: 'web', window: 'browser' },
+  { label: 'android/', icon: 'android', window: 'phone' },
+  { label: 'cv.pdf', icon: 'cv', href: CONTACT.cv },
+  { label: 'snake.exe', icon: 'snake', window: 'snake' },
 ]
 
 function DesktopIcons() {
@@ -51,13 +53,8 @@ function DesktopIcons() {
       {desktopIcons.map((icon) => {
         const content = (
           <>
-            <span
-              className={cn(
-                'mx-auto mb-1.5 grid size-[46px] place-items-center rounded-[10px] text-xl font-semibold',
-                icon.style,
-              )}
-            >
-              {icon.glyph}
+            <span className="mx-auto mb-1.5 block size-[46px] drop-shadow-[0_4px_8px_rgba(0,0,0,0.45)]">
+              <OsIcon name={icon.icon} />
             </span>
             <span className="text-[11px] text-os-fg [text-shadow:0_1px_2px_#000]">{icon.label}</span>
           </>
@@ -102,20 +99,14 @@ function StickyNote(props: { constraintsRef: React.RefObject<HTMLDivElement | nu
   )
 }
 
-const dockItems: {
-  label: string
-  glyph: React.ReactNode
-  style: string
-  window?: WindowId
-  href?: string
-}[] = [
-  { label: 'Terminal', glyph: '>_', style: glyphStyles.terminal, window: 'terminal' },
-  { label: 'Android apps', glyph: <PhoneGlyph />, style: glyphStyles.phone, window: 'phone' },
-  { label: 'Web work', glyph: <GlobeGlyph />, style: glyphStyles.browser, window: 'browser' },
-  { label: 'about.ts', glyph: '{}', style: glyphStyles.editor, window: 'editor' },
-  { label: 'Snake', glyph: 'S', style: glyphStyles.snake, window: 'snake' },
-  { label: 'Email Hasan', glyph: '@', style: glyphStyles.mail, window: 'mail' },
-  { label: 'WhatsApp Hasan', glyph: <WhatsAppGlyph />, style: glyphStyles.whatsapp, href: CONTACT.whatsapp },
+const dockItems: Launcher[] = [
+  { label: 'Terminal', icon: 'terminal', window: 'terminal' },
+  { label: 'Android apps', icon: 'android', window: 'phone' },
+  { label: 'Web work', icon: 'web', window: 'browser' },
+  { label: 'about.ts', icon: 'about', window: 'editor' },
+  { label: 'Snake', icon: 'snake', window: 'snake' },
+  { label: 'Email Hasan', icon: 'mail', window: 'mail' },
+  { label: 'WhatsApp Hasan', icon: 'whatsapp', href: CONTACT.whatsapp },
 ]
 
 function Dock() {
@@ -128,16 +119,14 @@ function Dock() {
     >
       {dockItems.map((item) => {
         const isRunning = item.window && openWindows.includes(item.window)
-        const className = cn(
-          'group relative grid size-[50px] place-items-center rounded-[13px] text-xl font-semibold transition-transform duration-200 ease-[cubic-bezier(0.2,1.4,0.3,1)] hover:-translate-y-2 hover:scale-115',
-          item.style,
-        )
+        const className =
+          'group relative grid size-[50px] place-items-center rounded-[13px] transition-transform duration-200 ease-[cubic-bezier(0.2,1.4,0.3,1)] hover:-translate-y-2 hover:scale-115'
         const inner = (
           <>
             <span className="pointer-events-none absolute bottom-[62px] rounded-md border border-os-line bg-os-bar px-2 py-0.5 text-[11px] font-normal whitespace-nowrap text-os-fg opacity-0 transition-opacity group-hover:opacity-100 group-aria-expanded:hidden">
               {item.label}
             </span>
-            {item.glyph}
+            <OsIcon name={item.icon} />
             <i
               className={cn(
                 'absolute -bottom-1.5 size-1 rounded-full bg-os-fg opacity-0 transition-opacity',
