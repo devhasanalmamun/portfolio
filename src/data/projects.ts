@@ -1,6 +1,6 @@
-import { IProjectCard } from '@/types/global'
+import { IProject } from '@/types/global'
 
-const projectsData: IProjectCard[] = [
+const projectsData: IProject[] = [
   {
     title: 'Equiliun',
     description:
@@ -19,6 +19,15 @@ const projectsData: IProjectCard[] = [
     href: 'https://tally-hoo.netlify.app/',
     category: 'front-end',
     techs: ['React', 'Next.js', 'Typescript', 'Headless UI', 'TailwindCss'],
+  },
+  {
+    title: 'CJStudios',
+    description: `Fine-art photography and cinema studio for Jewish weddings, bar mitzvahs and simchas across the New York tri-state area. Rebuilt the legacy site into a modern platform with a public site, admin CMS, client portal and AI-assisted wedding planning.`,
+    imageSrc: '/assets/images/projects/cjstudios-home.jpg',
+    imageAlt: 'CJStudios',
+    href: 'https://cjstudios.info/',
+    category: 'full-stack',
+    techs: ['Laravel', 'React', 'Inertia.js', 'Typescript', 'TailwindCss', 'MySQL'],
   },
   {
     title: 'Maiskaa',
@@ -79,6 +88,7 @@ const projectsData: IProjectCard[] = [
     description: `Prayer times, Quran, Hadith, zikr and fasting in one calm app. Track daily salah with waqt reminders, read the Quran and hadith collections offline, count zikr, and find the qibla. No ads, no account.`,
     imageSrc: '/assets/images/projects/one-ummah-earth.png',
     imageAlt: 'One Ummah',
+    iconSrc: '/assets/images/apps/oneummah.png',
     href: 'https://play.google.com/store/apps/details?id=codes.noman.oneummah',
     category: 'mobile-app',
     techs: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Room', 'Koin', 'Glance'],
@@ -88,6 +98,7 @@ const projectsData: IProjectCard[] = [
     description: `Wishlist, shopping list, price tracker and gift planner in one. Save products with price, quantity and notes, auto-fill details from a product URL, organize with tags and priority, and set reminders.`,
     imageSrc: '/assets/images/projects/wishlist.png',
     imageAlt: 'Wishlist',
+    iconSrc: '/assets/images/apps/wishlist.png',
     href: 'https://play.google.com/store/apps/details?id=com.hasan.wishlist.tracker',
     category: 'mobile-app',
     techs: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Room', 'Koin', 'AdMob'],
@@ -97,6 +108,7 @@ const projectsData: IProjectCard[] = [
     description: `Tattoo design app with 631 designs across 11 styles. Browse and search ideas, save favourites into collections, and try any design on a photo of your own skin before getting inked.`,
     imageSrc: '/assets/images/projects/tattora-feature.png',
     imageAlt: 'Tattora',
+    iconSrc: '/assets/images/apps/tattora.png',
     href: 'https://play.google.com/store/apps/details?id=codes.noman.tattora.android',
     category: 'mobile-app',
     techs: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Room', 'Koin', 'AdMob'],
@@ -106,6 +118,7 @@ const projectsData: IProjectCard[] = [
     description: `Calorie counter and gym tracker. Log meals and macros, workouts with automatic burn estimates, water, fasting, weight and BMI. Fully offline, all data stays on the device.`,
     imageSrc: '/assets/images/projects/fitburn-feature.png',
     imageAlt: 'FitBurn',
+    iconSrc: '/assets/images/apps/fitburn.png',
     href: 'https://play.google.com/store/apps/details?id=com.hasan.fitburn',
     category: 'mobile-app',
     techs: ['Kotlin Multiplatform', 'Compose Multiplatform', 'Material 3', 'SQLDelight', 'Koin', 'AdMob'],
@@ -115,6 +128,7 @@ const projectsData: IProjectCard[] = [
     description: `Material calculator for paint, tile, flooring and concrete. Measure a room once and get a priced shopping list of everything the job needs.`,
     imageSrc: '/assets/images/projects/buildyard.png',
     imageAlt: 'BuildYard',
+    iconSrc: '/assets/images/apps/buildyard.png',
     href: 'https://play.google.com/store/apps/details?id=codes.noman.buildyard.android',
     category: 'mobile-app',
     techs: ['Kotlin Multiplatform', 'Compose Multiplatform', 'Material 3', 'SQLDelight', 'Koin', 'Play Billing'],
@@ -124,6 +138,7 @@ const projectsData: IProjectCard[] = [
     description: `Smart recipe manager. Scale any recipe to any serving size, and save steps, ingredient costs and photos. Works fully offline.`,
     imageSrc: '/assets/images/projects/recepio.png',
     imageAlt: 'Recepio',
+    iconSrc: '/assets/images/apps/recepio.png',
     href: 'https://play.google.com/store/apps/details?id=codes.noman.recepio.android',
     category: 'mobile-app',
     techs: ['Kotlin Multiplatform', 'Compose Multiplatform', 'Material 3', 'SQLDelight', 'Koin', 'Play Billing'],
@@ -133,6 +148,7 @@ const projectsData: IProjectCard[] = [
     description: `Estimate and invoice maker for contractors. Create estimates, turn them into invoices and export PDFs offline. Pay once, no subscription.`,
     imageSrc: '/assets/images/projects/clipbill.png',
     imageAlt: 'Clipbill',
+    iconSrc: '/assets/images/apps/clipbill.png',
     href: 'https://play.google.com/store/apps/details?id=codes.noman.clipbill.android',
     category: 'mobile-app',
     techs: ['Kotlin Multiplatform', 'Compose Multiplatform', 'Material 3', 'SQLDelight', 'Koin', 'Play Billing'],
@@ -142,6 +158,7 @@ const projectsData: IProjectCard[] = [
     description: `Work hours and pay tracker. Log shifts and overtime, and estimate your take-home pay before payday.`,
     imageSrc: '/assets/images/projects/shiftcheck.png',
     imageAlt: 'ShiftCheck',
+    iconSrc: '/assets/images/apps/shiftcheck.png',
     href: 'https://play.google.com/store/apps/details?id=codes.noman.shiftcheck.android',
     category: 'mobile-app',
     techs: ['Kotlin Multiplatform', 'Compose Multiplatform', 'Material 3', 'SQLDelight', 'Koin', 'Play Billing'],
@@ -151,6 +168,7 @@ const projectsData: IProjectCard[] = [
     description: `Electricity bill calculator. See what each appliance costs to run, estimate your monthly bill, and find where to save power.`,
     imageSrc: '/assets/images/projects/wattwise.png',
     imageAlt: 'WattWise',
+    iconSrc: '/assets/images/apps/wattwise.png',
     href: 'https://play.google.com/store/apps/details?id=codes.noman.wattwise.android',
     category: 'mobile-app',
     techs: ['Kotlin Multiplatform', 'Compose Multiplatform', 'Material 3', 'SQLDelight', 'Koin', 'Play Billing'],
@@ -160,6 +178,7 @@ const projectsData: IProjectCard[] = [
     description: `Travel packing list for every trip. Start from ready-made lists, check items off as you pack, and keep an eye on the live bag weight.`,
     imageSrc: '/assets/images/projects/tallypack.png',
     imageAlt: 'TallyPack',
+    iconSrc: '/assets/images/apps/tallypack.png',
     href: 'https://play.google.com/store/apps/details?id=codes.noman.tallypack.android',
     category: 'mobile-app',
     techs: ['Kotlin Multiplatform', 'Compose Multiplatform', 'Material 3', 'SQLDelight', 'Koin', 'Play Billing'],

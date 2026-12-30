@@ -5,12 +5,12 @@ import CursorSnake from '@/components/cursor-snake'
 
 export const metadata: Metadata = {
   title: 'Full Stack Laravel, Next.js, React and TypeScript Ninja',
-  description: `I am a Frontend Engineer and Full Stack Developer specializing in React, Laravel, Next.js, and modern web technologies. I build scalable,  high-performance websites with a strong focus on clean UI`,
+  description: `Hasan Al Mamun is a full-stack engineer building React, Next.js and Laravel web platforms, AI features with RAG, and native Android apps live on Google Play.`,
   metadataBase: new URL('https://hasan-codes.vercel.app/'),
 
   openGraph: {
     title: 'Full Stack Laravel, Next.js, React and TypeScript Ninja',
-    description: `I am a Frontend Engineer and Full Stack Developer specializing in React, Laravel, Next.js, and modern web technologies. I build scalable,  high-performance websites with a strong focus on clean UI`,
+    description: `Hasan Al Mamun is a full-stack engineer building React, Next.js and Laravel web platforms, AI features with RAG, and native Android apps live on Google Play.`,
     url: 'https://hasan-codes.vercel.app/',
     siteName: 'Hasan Al Mamun',
     images: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Full Stack Laravel, Next.js, React and TypeScript Ninja',
-    description: `I am a Frontend Engineer and Full Stack Developer specializing in React, Laravel, Next.js, and modern web technologies. I build scalable,  high-performance websites with a strong focus on clean UI`,
+    description: `Hasan Al Mamun is a full-stack engineer building React, Next.js and Laravel web platforms, AI features with RAG, and native Android apps live on Google Play.`,
     images: ['/assets/images/og-images/og-image.png'],
   },
 }

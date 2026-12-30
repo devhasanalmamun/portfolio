@@ -65,6 +65,21 @@
 
   --color-indigo-500: var(--color-indigo-500);
   --color-gray-950: var(--color-gray-950);
+
+  /* hasan-os */
+  --color-os-wall: #011221;
+  --color-os-win: #0b1a2c;
+  --color-os-win2: #0f2339;
+  --color-os-bar: #07111f;
+  --color-os-line: #1e2d3d;
+  --color-os-fg: #e5e9f0;
+  --color-os-dim: #607b96;
+  --color-os-peach: #fea55f;
+  --color-os-mint: #43d9ad;
+  --color-os-coral: #e99287;
+  --color-os-violet: #c98bdf;
+  --color-os-sky: #4d5bce;
+  --color-os-sticky: #ffe58a;
 }
 
 body {
@@ -171,4 +186,48 @@ main::-webkit-scrollbar-thumb:active {
 .lightning-effect {
   animation: lightning 2s ease-in-out infinite;
   color: var(--primary);
+}
+
+/* ---------- hasan-os ---------- */
+/* inline: these point at next/font variables set on <main>, so they must resolve there, not at :root */
+@theme inline {
+  --font-os-display: var(--font-bricolage), sans-serif;
+  --font-os-hand: var(--font-caveat), cursive;
+}
+
+.os-wallpaper {
+  background:
+    radial-gradient(1200px 700px at 78% 30%, rgba(67, 217, 173, 0.1), transparent 60%),
+    radial-gradient(900px 600px at 15% 85%, rgba(254, 165, 95, 0.09), transparent 60%),
+    radial-gradient(rgba(96, 123, 150, 0.18) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(180deg, #011221, #03203a);
+}
+
+.os-phone-wallpaper {
+  background:
+    radial-gradient(260px 260px at 80% 10%, rgba(67, 217, 173, 0.35), transparent 60%),
+    radial-gradient(300px 300px at 0% 90%, rgba(254, 165, 95, 0.35), transparent 60%),
+    linear-gradient(160deg, #0b2b3f, #081626 60%, #170f22);
+}
+
+.os-no-scrollbar {
+  scrollbar-width: none;
+}
+
+.os-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes os-ping {
+  70% {
+    box-shadow: 0 0 0 8px rgba(67, 217, 173, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(67, 217, 173, 0);
+  }
+}
+
+.os-live-dot {
+  box-shadow: 0 0 0 0 rgba(67, 217, 173, 0.6);
+  animation: os-ping 1.8s infinite;
 }

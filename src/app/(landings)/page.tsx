@@ -1,36 +1,24 @@
-import HomeHeroSection from '@/sections/home-page/home-hero-section'
-import { getLeaderboard } from '@/services/service-leaderboard'
-import BgMotion from '@/sections/home-page/bg-motion'
+import { Bricolage_Grotesque, Caveat } from 'next/font/google'
 
-// Force dynamic rendering and disable caching for realtime data
-export const dynamic = 'force-dynamic'
-export const revalidate = 0
+import HasanOsDesktop from '@/sections/hasan-os/hasan-os-desktop'
+import HasanOsMobile from '@/sections/hasan-os/hasan-os-mobile'
+import { OsProvider } from '@/sections/hasan-os/os-context'
+import { cn } from '@/lib/utils'
 
-const PAGE_SIZE = 10
-const PAGE_SIZE_PLUS_ONE = PAGE_SIZE + 1
+const bricolage = Bricolage_Grotesque({
+  subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-bricolage',
+})
+const caveat = Caveat({ subsets: ['latin'], weight: ['600'], variable: '--font-caveat' })
 
-export default async function Home() {
-  const snakeGameKey = 'snake_game'
-
-  const [top5, firstPagePlusOne] = await Promise.all([
-    getLeaderboard(snakeGameKey, { limit: 5 }),
-    getLeaderboard(snakeGameKey, { limit: PAGE_SIZE_PLUS_ONE }),
-  ])
-
+export default function Home() {
   return (
-    <div className="h-full overflow-hidden">
-      <section className="mx-auto h-full max-w-7xl px-4">
-        <HomeHeroSection
-          gameKey={snakeGameKey}
-          initalTop5={top5}
-          initialLeaderboard={firstPagePlusOne.slice(0, PAGE_SIZE)}
-          initialHasMore={firstPagePlusOne.length > PAGE_SIZE}
-        />
-      </section>
-
-      <div>
-        <BgMotion />
-      </div>
-    </div>
+    <main className={cn(bricolage.variable, caveat.variable, 'flex-1 bg-os-wall text-os-fg select-none')}>
+      <OsProvider>
+        <HasanOsDesktop />
+        <HasanOsMobile />
+      </OsProvider>
+    </main>
   )
 }

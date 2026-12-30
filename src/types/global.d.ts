@@ -1,14 +1,14 @@
-type PersonalInfoSection = 'bio' | 'interests' | 'diploma' | 'university'
-type ProjectFilter = 'all' | 'front-end' | 'full-stack' | 'mobile-app'
+type ProjectCategory = 'front-end' | 'full-stack' | 'mobile-app'
 
-interface IProjectCard {
+interface IProject {
   title: string
   description: string
   imageSrc: string
   imageAlt: string
   href?: string
-  category: ProjectFilter
+  iconSrc?: string
+  category: ProjectCategory
   techs: string[]
 }
 
-export type { ProjectFilter, PersonalInfoSection, IProjectCard }
+export type { ProjectCategory, IProject }
