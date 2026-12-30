@@ -1,33 +1,38 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 
 import '@/app/globals.css'
+import { SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Full Stack Laravel, Next.js, React and TypeScript Ninja',
-  description: `Hasan Al Mamun is a full-stack engineer building React, Next.js and Laravel web platforms, AI features with RAG, and native Android apps live on Google Play.`,
-  metadataBase: new URL('https://hasan-codes.vercel.app/'),
-
+  metadataBase: new URL(SITE.url),
+  title: { default: SITE.title, template: `%s · ${SITE.name}` },
+  description: SITE.description,
+  applicationName: SITE.name,
+  authors: [{ name: SITE.name, url: SITE.url }],
+  creator: SITE.name,
+  alternates: { canonical: '/' },
+  robots: { index: true, follow: true },
   openGraph: {
-    title: 'Full Stack Laravel, Next.js, React and TypeScript Ninja',
-    description: `Hasan Al Mamun is a full-stack engineer building React, Next.js and Laravel web platforms, AI features with RAG, and native Android apps live on Google Play.`,
-    url: 'https://hasan-codes.vercel.app/',
-    siteName: 'Hasan Al Mamun',
-    images: [
-      {
-        url: '/assets/images/og-images/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Hasan Al Mamun – Full Stack Developer',
-      },
-    ],
-    type: 'website',
+    title: SITE.title,
+    description: SITE.description,
+    url: '/',
+    siteName: SITE.name,
+    locale: 'en_US',
+    type: 'profile',
+    firstName: 'Hasan',
+    lastName: 'Al Mamun',
+    images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: 'Hasan Al Mamun — hasan-os portfolio desktop' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Full Stack Laravel, Next.js, React and TypeScript Ninja',
-    description: `Hasan Al Mamun is a full-stack engineer building React, Next.js and Laravel web platforms, AI features with RAG, and native Android apps live on Google Play.`,
-    images: ['/assets/images/og-images/og-image.png'],
+    title: SITE.title,
+    description: SITE.description,
+    images: [SITE.ogImage],
   },
+}
+
+export const viewport: Viewport = {
+  themeColor: SITE.themeColor,
 }
 
 interface IProps {

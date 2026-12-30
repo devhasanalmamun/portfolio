@@ -176,11 +176,15 @@ export default function HasanOsDesktop() {
       <div ref={deskRef} className="os-wallpaper fixed inset-x-0 top-7 bottom-0 overflow-hidden">
         <header className="pointer-events-none absolute bottom-[118px] left-[130px] leading-[0.86]">
           <p className="mb-3.5 text-sm text-os-dim">{"// hello world, I'm"}</p>
-          <h1 className="font-os-display text-[clamp(60px,6.4vw,112px)] font-extrabold tracking-[-0.03em] text-os-fg">
+          <p
+            role="heading"
+            aria-level={1}
+            className="font-os-display text-[clamp(60px,6.4vw,112px)] font-extrabold tracking-[-0.03em] text-os-fg"
+          >
             Hasan
             <br />
             Al Mamun<span className="text-os-peach">.</span>
-          </h1>
+          </p>
           <p className="mt-4 text-sm text-[#9fb2c6]">
             Full-stack engineer · <span className="text-os-mint">React · Laravel · RAG / AI · Kotlin</span>
           </p>
