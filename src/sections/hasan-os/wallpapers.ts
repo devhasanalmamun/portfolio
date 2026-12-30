@@ -23,6 +23,30 @@ export function findWallpaper(id: string | null) {
   return WALLPAPERS.find((wallpaper) => wallpaper.id === id) ?? WALLPAPERS[0]
 }
 
+// Decoded images kept for the whole visit. Vercel serves public files with max-age=0, so without a live reference the
+// browser would revalidate over the network on every switch.
+const loaded = new Map<string, { image: HTMLImageElement; ready: Promise<void> }>()
+
+function loadImage(src: string) {
+  let entry = loaded.get(src)
+  if (!entry) {
+    const image = new Image()
+    image.src = src
+    const ready = image.decode().catch(() => {
+      // Failed: forget it so the next attempt retries the request.
+      loaded.delete(src)
+    })
+    entry = { image, ready }
+    loaded.set(src, entry)
+  }
+  return entry.ready
+}
+
+// Called when the picker opens, so switching is instant instead of waiting on a download.
+export function preloadWallpapers() {
+  WALLPAPERS.forEach((wallpaper) => wallpaper.src && loadImage(wallpaper.src))
+}
+
 let latestRequest = 0
 
 // Swapping the CSS variable to an image that isn't cached yet blanks the layer until it downloads, so the dotted base
@@ -31,13 +55,7 @@ export async function applyWallpaper(id: string) {
   const request = ++latestRequest
   const wallpaper = findWallpaper(id)
   if (wallpaper.src) {
-    const image = new Image()
-    image.src = wallpaper.src
-    try {
-      await image.decode()
-    } catch {
-      // Failed to load: set it anyway so the browser can retry the request itself.
-    }
+    await loadImage(wallpaper.src)
   }
   if (request === latestRequest) {
     document.documentElement.style.setProperty('--os-wallpaper', cssValue(wallpaper))

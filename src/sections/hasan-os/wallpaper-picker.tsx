@@ -1,13 +1,17 @@
 'use client'
 
 import Image from 'next/image'
+import { useEffect } from 'react'
 
 import { useOs } from '@/sections/hasan-os/os-context'
-import { WALLPAPERS } from '@/sections/hasan-os/wallpapers'
+import { preloadWallpapers, WALLPAPERS } from '@/sections/hasan-os/wallpapers'
 import { cn } from '@/lib/utils'
 
 export default function WallpaperPicker() {
   const { wallpaperId, setWallpaper } = useOs()
+
+  // Mounted only while the window is open, so this runs on open.
+  useEffect(preloadWallpapers, [])
 
   return (
     <div className="h-full overflow-y-auto p-4">
