@@ -1,5 +1,6 @@
 'use client'
 
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
@@ -92,7 +93,7 @@ export default function BrowserContent() {
             onClick={() => showSiteAt(siteIndex - 1)}
             className="grid size-5 place-items-center rounded hover:bg-os-bar hover:text-os-fg"
           >
-            ‹
+            <ChevronLeft className="size-3.5" />
           </button>
           <button
             type="button"
@@ -100,7 +101,7 @@ export default function BrowserContent() {
             onClick={() => showSiteAt(siteIndex + 1)}
             className="grid size-5 place-items-center rounded hover:bg-os-bar hover:text-os-fg"
           >
-            ›
+            <ChevronRight className="size-3.5" />
           </button>
         </div>
         <div className="flex-1 truncate rounded-lg border border-os-line bg-os-bar px-3 py-1.5 text-xs text-os-dim">
@@ -160,7 +161,7 @@ function TabScrollButton(props: { direction: -1 | 1; isVisible: boolean; onClick
           props.isVisible && 'pointer-events-auto',
         )}
       >
-        {isLeft ? '‹' : '›'}
+        {isLeft ? <ChevronLeft className="size-3.5" /> : <ChevronRight className="size-3.5" />}
       </button>
     </div>
   )
