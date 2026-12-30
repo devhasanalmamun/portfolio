@@ -121,6 +121,7 @@ const dockItems: Launcher[] = [
   { label: 'Web work', icon: 'web', window: 'browser' },
   { label: 'about.ts', icon: 'about', window: 'editor' },
   { label: 'Snake', icon: 'snake', window: 'snake' },
+  { label: 'Wallpapers', icon: 'folder', window: 'wallpapers' },
   { label: 'Email Hasan', icon: 'mail', window: 'mail' },
   { label: 'WhatsApp Hasan', icon: 'whatsapp', href: CONTACT.whatsapp },
 ]
@@ -319,7 +320,7 @@ export default function HasanOsDesktop() {
           id="wallpapers"
           title="wallpapers — Finder"
           constraintsRef={deskRef}
-          className="top-[80px] left-[calc(50%-290px)] h-[min(350px,calc(100dvh-28px-80px-96px))] w-[580px]"
+          className="top-[60px] left-[calc(50%-360px)] h-[min(600px,calc(100dvh-28px-60px-96px))] w-[720px]"
         >
           <WallpaperPicker />
         </OsWindow>
