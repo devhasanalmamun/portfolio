@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { GlobeGlyph, glyphStyles, PhoneGlyph, WhatsAppGlyph } from '@/sections/hasan-os/os-icons'
 import ContactForm from '@/sections/hasan-os/contact-form'
+import Wallpaper from '@/sections/hasan-os/wallpaper/wallpaper'
 import { useOs, WindowId } from '@/sections/hasan-os/os-context'
 import { apps, CONTACT } from '@/sections/hasan-os/os-data'
 import { useDhakaTime } from '@/sections/hasan-os/use-dhaka-time'
@@ -189,6 +190,8 @@ export default function HasanOsDesktop() {
       <MenuBar />
 
       <div ref={deskRef} className="os-wallpaper fixed inset-x-0 top-7 bottom-0 overflow-hidden">
+        <Wallpaper />
+
         <header className="pointer-events-none absolute bottom-[118px] left-[130px] leading-[0.86]">
           <p className="mb-3.5 text-sm text-os-dim">{"// hello world, I'm"}</p>
           <p
