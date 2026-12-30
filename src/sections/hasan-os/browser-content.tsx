@@ -220,7 +220,7 @@ export default function BrowserContent() {
         <div className="absolute right-2.5 bottom-2.5 left-2.5 rounded-[10px] border border-os-line bg-os-wall/90 px-3 py-2.5 backdrop-blur-md">
           <h4 className="font-os-display text-[17px] font-semibold tracking-tight text-os-fg">{shownSite.title}</h4>
           <p className="mt-1 line-clamp-2 text-[10.5px] leading-normal text-[#b7c3d0]">{shownSite.description}</p>
-          <p className="mt-1.5 truncate text-[10px] text-os-mint">{shownSite.techs.join(' · ')}</p>
+          <p className="mt-1.5 line-clamp-2 text-[10px] leading-normal text-os-mint">{shownSite.techs.join(' · ')}</p>
         </div>
       </div>
     </div>
