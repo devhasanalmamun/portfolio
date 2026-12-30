@@ -1,33 +1,38 @@
-import { ArrowBigDown, ArrowBigLeft, ArrowBigRight, ArrowBigUp } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from 'lucide-react'
 
 export default function ControlsHint() {
   return (
-    <div className="space-y-3 rounded-lg bg-slate-800 p-2.5">
-      <div className="text-sm text-slate-50">
-        <p>// enter to start</p>
-        <p>// arrows to play</p>
+    <div className="space-y-3 rounded-lg border border-os-line bg-os-bar/60 p-3">
+      <div className="text-xs leading-relaxed text-os-dim">
+        <p>{'// enter to start'}</p>
+        <p>{'// arrows to play'}</p>
       </div>
 
-      <div className="grid grid-cols-3 items-center gap-2">
+      <div className="grid grid-cols-3 gap-1.5">
         <div />
         <Key>
-          <ArrowBigUp />
+          <ArrowUp />
         </Key>
         <div />
         <Key>
-          <ArrowBigLeft />
+          <ArrowLeft />
         </Key>
         <Key>
-          <ArrowBigDown />
+          <ArrowDown />
         </Key>
         <Key>
-          <ArrowBigRight />
+          <ArrowRight />
         </Key>
       </div>
     </div>
   )
 }
 
+// A keycap: the thicker bottom border gives it a little depth without leaving the flat theme.
 function Key({ children }: { children: React.ReactNode }) {
-  return <div className="flex justify-center rounded-lg border border-theme-stroke bg-gray-950 p-1.5">{children}</div>
+  return (
+    <div className="flex h-8 items-center justify-center rounded-md border border-b-2 border-os-line bg-os-win text-os-fg [&_svg]:size-3.5">
+      {children}
+    </div>
+  )
 }

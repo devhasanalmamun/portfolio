@@ -10,7 +10,6 @@ import Leaderboard from '@/components/snake-game/ui/leaderboard'
 import GameCanvas from '@/components/snake-game/ui/game-canvas'
 import useSnakeGame from '@/components/snake-game/useSnakeGame'
 import { GameKey, IGameLeaderboard } from '@/types/games'
-import Screws from '@/components/snake-game/ui/screws'
 import { normalizeName } from '@/lib/utils'
 
 interface IProps {
@@ -52,9 +51,9 @@ export default function SnakeGame(props: IProps) {
   }, [])
 
   return (
-    <div className="relative flex gap-6 rounded-lg border border-theme-stroke bg-gradient-to-br from-teal-800 via-teal-900 p-8">
-      {/* Left Side */}
-      <div className="relative overflow-hidden">
+    <div className="flex gap-5 p-5 text-os-fg">
+      {/* Board */}
+      <div className="relative overflow-hidden rounded-lg border border-os-line">
         <GameCanvas snake={snake} food={food} previousSnake={previousSnake} lastTick={lastTick} />
         {!isRunning && savedUsername && <StartOverlay startGame={startGame} />}
         {!savedUsername && (
@@ -67,25 +66,21 @@ export default function SnakeGame(props: IProps) {
         )}
       </div>
 
-      {/* Right Side */}
-      <div className="flex w-[220px] flex-col justify-between">
-        <div className="space-y-6">
-          <ControlsHint />
-          <Leaderboard
-            gameKey={props.gameKey}
-            initialTop5={props.initialTop5}
-            initialLeaderboard={props.initialLeaderboard}
-            initialHasMore={props.initialHasMore}
-          />
+      {/* Side panel */}
+      <div className="flex w-[220px] flex-col gap-4">
+        <ControlsHint />
+        <Leaderboard
+          gameKey={props.gameKey}
+          initialTop5={props.initialTop5}
+          initialLeaderboard={props.initialLeaderboard}
+          initialHasMore={props.initialHasMore}
+        />
 
-          <p className="text-sm text-theme-foreground">
-            {savedUsername ? `${savedUsername}'s score:` : 'score:'} <span className="text-primary">{score}</span>
-          </p>
+        <div className="mt-auto rounded-lg border border-os-line bg-os-bar/60 p-3">
+          <p className="truncate text-xs text-os-dim">{savedUsername ? `// ${savedUsername}'s score` : '// score'}</p>
+          <p className="mt-1 font-os-display text-3xl leading-none font-bold text-os-peach tabular-nums">{score}</p>
         </div>
       </div>
-
-      {/* screws */}
-      <Screws />
     </div>
   )
 }

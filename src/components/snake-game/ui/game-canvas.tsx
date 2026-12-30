@@ -55,31 +55,36 @@ export default function GameCanvas(props: IProps) {
       const elapsed = timestamp! - props.lastTick
       const alpha = Math.min(elapsed / SNAKE_SPEED, 1)
 
-      // Draw snake with interpolation
-      props.snake.forEach((segment, i) => {
+      // Draw snake with interpolation. Tail first so the head is painted on top.
+      for (let i = props.snake.length - 1; i >= 0; i--) {
+        const segment = props.snake[i]
         const prev = props.previousSnake[i] ?? segment
 
         const x = lerp(prev.x, segment.x, alpha)
         const y = lerp(prev.y, segment.y, alpha)
 
-        ctx.fillStyle = i === 0 ? 'green' : 'lightgreen'
-        ctx.fillRect(x * CELL_SIZE, y * CELL_SIZE, CELL_SIZE, CELL_SIZE)
+        // Head in peach; the body shifts toward coral and fades a little toward the tail.
+        const t = props.snake.length > 1 ? i / (props.snake.length - 1) : 0
+        ctx.globalAlpha = i === 0 ? 1 : 1 - t * 0.3
+        ctx.fillStyle = i === 0 ? HEAD_COLOR : mix(BODY_FROM, BODY_TO, t)
+        fillCell(ctx, x * CELL_SIZE, y * CELL_SIZE, i === 0 ? 4 : 3)
+        ctx.globalAlpha = 1
 
-        // Draw eyes on the head
-        if (i === 0) {
-          drawEyes(ctx, x * CELL_SIZE, y * CELL_SIZE, eyesOpen)
-        }
-      })
+        if (i === 0) drawEyes(ctx, x * CELL_SIZE, y * CELL_SIZE, eyesOpen)
+      }
 
       // Draw food with pulsating effect
       const time = timestamp! / 1000
       const pulse = Math.sin(time * 3) * 0.1 + 1 // Oscillates between 0.9 and 1.1
       const foodRadius = (CELL_SIZE / 3.2) * pulse
 
-      ctx.fillStyle = '#46ecd5'
+      ctx.fillStyle = FOOD_COLOR
+      ctx.shadowColor = FOOD_COLOR
+      ctx.shadowBlur = 10
       ctx.beginPath()
       ctx.arc(p(props.food.x), p(props.food.y), foodRadius, 0, Math.PI * 2)
       ctx.fill()
+      ctx.shadowBlur = 0
 
       animationId = requestAnimationFrame(draw)
     }
@@ -94,9 +99,29 @@ export default function GameCanvas(props: IProps) {
       ref={ref}
       width={WIDTH}
       height={HEIGHT}
-      className="rounded-lg bg-slate-800 shadow-[inset_0_2px_8px_rgba(0,0,0,0.3),inset_0_4px_12px_rgba(0,0,0,0.2)]"
+      // One faint dot per cell centre, so the grid reads without competing with the snake.
+      className="block bg-os-bar bg-[radial-gradient(circle,rgba(96,123,150,0.22)_1px,transparent_1.5px)] bg-size-[15px_15px]"
     />
   )
+}
+
+const HEAD_COLOR = '#fea55f' // os-peach
+const BODY_FROM: Rgb = [254, 165, 95] // os-peach
+const BODY_TO: Rgb = [233, 146, 135] // os-coral
+const FOOD_COLOR = '#43d9ad' // os-mint
+const EYE_INK = '#011221' // os-wall
+
+type Rgb = [number, number, number]
+
+function mix(a: Rgb, b: Rgb, t: number) {
+  return `rgb(${a.map((value, i) => Math.round(value + (b[i] - value) * t)).join(',')})`
+}
+
+// A cell with a 1px gap on each side and rounded corners, so segments read as a chain rather than one slab.
+function fillCell(ctx: CanvasRenderingContext2D, x: number, y: number, radius: number) {
+  ctx.beginPath()
+  ctx.roundRect(x + 1, y + 1, CELL_SIZE - 2, CELL_SIZE - 2, radius)
+  ctx.fill()
 }
 
 // Convert grid position to pixel position
@@ -128,7 +153,7 @@ function drawEyes(ctx: CanvasRenderingContext2D, x: number, y: number, isOpen: b
     ctx.fill()
 
     // Draw pupils
-    ctx.fillStyle = 'black'
+    ctx.fillStyle = EYE_INK
     ctx.beginPath()
     ctx.arc(leftEyeX, eyeY, eyeSize / 2, 0, Math.PI * 2)
     ctx.fill()
@@ -138,7 +163,7 @@ function drawEyes(ctx: CanvasRenderingContext2D, x: number, y: number, isOpen: b
   }
 
   if (!isOpen) {
-    ctx.strokeStyle = 'black'
+    ctx.strokeStyle = EYE_INK
     ctx.lineWidth = 2
     ctx.lineCap = 'round'
 

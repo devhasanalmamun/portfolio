@@ -1,3 +1,4 @@
+import { Trophy } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
@@ -10,7 +11,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog'
-import IconLeaderboard from '@/components/icons/icon-leaderboard'
 import { VisuallyHidden } from '@/components/ui/visually-hidden'
 import { getLeaderboard } from '@/services/service-leaderboard'
 import { getSupabaseClient } from '@/lib/supabase/client-supabase'
@@ -86,14 +86,18 @@ export default function Leaderboard(props: LeaderboardProps) {
   }, [])
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-2.5 rounded-lg border border-os-line bg-os-bar/60 p-3">
       <div className="flex items-center justify-between">
-        <p className="text-sm text-slate-50">
-          // leaderboard <span className="text-xs text-teal-500">top (5)</span>
+        <p className="text-xs text-os-dim">
+          {'// leaderboard '}
+          <span className="text-os-mint">top 5</span>
         </p>
         <Dialog>
-          <DialogTrigger>
-            <IconLeaderboard />
+          <DialogTrigger
+            aria-label="Full leaderboard"
+            className="rounded p-0.5 text-os-dim transition-colors hover:text-os-fg"
+          >
+            <Trophy className="size-4" />
           </DialogTrigger>
 
           <DialogContent>
@@ -105,13 +109,7 @@ export default function Leaderboard(props: LeaderboardProps) {
             </DialogHeader>
             <div className="custom-scrollbar max-h-59 space-y-1 overflow-y-auto pr-4">
               {leaderboard?.map((item, index) => (
-                <div key={index} className="flex items-center justify-between gap-3 text-sm">
-                  <div className="flex items-center gap-2">
-                    <p>{index + 1}.</p>
-                    <p className={cn(index === 0 && 'lightning-effect')}>{item.player_name}</p>
-                  </div>
-                  <p>{item.score}</p>
-                </div>
+                <ScoreRow key={index} rank={index + 1} name={item.player_name} score={item.score} className="text-sm" />
               ))}
             </div>
 
@@ -126,17 +124,25 @@ export default function Leaderboard(props: LeaderboardProps) {
         </Dialog>
       </div>
 
-      <div className="ml-3 space-y-1">
-        {props.initialTop5.map((item, index) => (
-          <div key={item.player_name} className="flex items-center justify-between gap-3 text-sm">
-            <div className="flex items-center gap-2">
-              <p>{index + 1}.</p>
-              <p className={cn(index === 0 && 'lightning-effect')}>{item.player_name}</p>
-            </div>
-            <p>{item.score}</p>
-          </div>
-        ))}
-      </div>
+      {props.initialTop5.length === 0 ? (
+        <p className="text-xs text-os-dim/70">no scores yet. be the first.</p>
+      ) : (
+        <div className="space-y-1">
+          {props.initialTop5.map((item, index) => (
+            <ScoreRow key={item.player_name} rank={index + 1} name={item.player_name} score={item.score} />
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function ScoreRow(props: { rank: number; name: string; score: number; className?: string }) {
+  return (
+    <div className={cn('flex items-center gap-2 text-xs', props.className)}>
+      <span className="w-4 text-os-dim tabular-nums">{props.rank}.</span>
+      <span className={cn('min-w-0 flex-1 truncate', props.rank === 1 && 'lightning-effect')}>{props.name}</span>
+      <span className="text-os-peach tabular-nums">{props.score}</span>
     </div>
   )
 }
