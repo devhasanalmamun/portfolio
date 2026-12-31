@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { COLS, ROWS, SNAKE_GAME_KEY, SNAKE_SPEED } from '@/components/snake-game/game-config'
 import { updateOrSaveScore } from '@/services/service-leaderboard'
+import { isTypingTarget } from '@/components/games/game-panels'
 import { Direction, Point } from '@/components/snake-game/types'
 import sfx from '@/lib/sfx'
 
@@ -21,7 +22,14 @@ function getRandomDirection(): Direction {
 
 const INITIAL_SNAKE: Point[] = [{ x: Math.floor(COLS / 2), y: Math.floor(ROWS / 2) }]
 
-export default function useSnakeGame(savedUsername: string) {
+interface IOptions {
+  playerName: string
+  // Only the focused games window takes the keyboard, so typing in the terminal never steers the snake.
+  isActive: boolean
+  onScoreSaved: () => void
+}
+
+export default function useSnakeGame(options: IOptions) {
   // React state = UI // Rendering
   const [snake, setSnake] = useState<Point[]>(INITIAL_SNAKE)
   const [food, setFood] = useState<Point>(() => getRandomPoint())
@@ -33,14 +41,16 @@ export default function useSnakeGame(savedUsername: string) {
   const foodRef = useRef(food)
   const directionRef = useRef<Direction>('UP')
   const runningRef = useRef(false)
-  const savedUsernameRef = useRef(savedUsername)
+  const savedUsernameRef = useRef(options.playerName)
+  const optionsRef = useRef(options)
   const scoreRef = useRef(0)
 
   // Refs for interpolation smooth rendering on the canvas
   const previousSnakeRef = useRef<Point[]>(INITIAL_SNAKE)
   const lastTickRef = useRef<number>(performance.now())
 
-  savedUsernameRef.current = savedUsername
+  savedUsernameRef.current = options.playerName
+  optionsRef.current = options
 
   function startGame() {
     const newFood = getRandomPoint()
@@ -119,6 +129,7 @@ export default function useSnakeGame(savedUsername: string) {
     // save the score to the leaderboard
     async function saveScoreToLeaderboard() {
       await updateOrSaveScore(SNAKE_GAME_KEY, savedUsernameRef.current, scoreRef.current)
+      optionsRef.current.onScoreSaved()
     }
 
     // updateOrSaveScore logs its own errors; a failed save must not surface as an unhandled rejection.
@@ -137,6 +148,8 @@ export default function useSnakeGame(savedUsername: string) {
   // Handle keydown events
   useEffect(() => {
     function handleKey(event: globalThis.KeyboardEvent) {
+      if (!optionsRef.current.isActive || isTypingTarget(event.target)) return
+
       // Press Enter to start the game only if the username is saved and the game is not running
       if (!runningRef.current && event.key === 'Enter' && savedUsernameRef.current) {
         startGame()

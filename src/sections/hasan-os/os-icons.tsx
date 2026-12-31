@@ -2,7 +2,18 @@ import Image from 'next/image'
 
 import { cn } from '@/lib/utils'
 
-export type OsIconName = 'terminal' | 'android' | 'web' | 'about' | 'cv' | 'snake' | 'mail' | 'whatsapp' | 'folder'
+export type OsIconName =
+  | 'terminal'
+  | 'android'
+  | 'web'
+  | 'about'
+  | 'cv'
+  | 'snake'
+  | 'shooter'
+  | 'games'
+  | 'mail'
+  | 'whatsapp'
+  | 'folder'
 
 // App icons for hasan-os, each a full rounded tile with its own background, so callers only size and clip them.
 export function OsIcon(props: { name: OsIconName; className?: string }) {

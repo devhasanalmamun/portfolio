@@ -1,10 +1,16 @@
-type SFX = 'blast' | 'tick'
+type SFX = 'blast' | 'tick' | 'shoot' | 'hit' | 'pop' | 'power'
 
 let audioContext: AudioContext | null = null
 
 function getAudioContext() {
   if (!audioContext) audioContext = new AudioContext()
   return audioContext
+}
+
+// Creating the audio context is slow (tens of ms). Doing it as a game starts keeps that stall off the first shot.
+export function warmUpAudio() {
+  const ctx = getAudioContext()
+  if (ctx.state === 'suspended') void ctx.resume()
 }
 
 export default function sfx(type: SFX) {
@@ -46,4 +52,21 @@ export default function sfx(type: SFX) {
     oscillator.stop(now + 0.09)
     return
   }
+
+  // Arcade sounds for the shooter. Kept quiet: 'shoot' fires several times a second while Space is held.
+  const tones: Record<'shoot' | 'hit' | 'pop' | 'power', [OscillatorType, number, number, number, number]> = {
+    // type, start Hz, end Hz, peak gain, seconds
+    shoot: ['square', 1100, 420, 0.035, 0.06],
+    hit: ['square', 260, 180, 0.05, 0.05],
+    pop: ['sawtooth', 220, 50, 0.12, 0.16],
+    power: ['triangle', 440, 1320, 0.15, 0.22],
+  }
+  const [wave, from, to, peak, length] = tones[type]
+  oscillator.type = wave
+  oscillator.frequency.setValueAtTime(from, now)
+  oscillator.frequency.exponentialRampToValueAtTime(to, now + length)
+  gainNode.gain.setValueAtTime(peak, now)
+  gainNode.gain.exponentialRampToValueAtTime(0.001, now + length)
+  oscillator.start()
+  oscillator.stop(now + length + 0.02)
 }

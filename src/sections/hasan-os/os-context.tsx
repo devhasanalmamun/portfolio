@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 
+import { GameId } from '@/sections/hasan-os/games-data'
 import { sites } from '@/sections/hasan-os/os-data'
 import {
   applyWallpaper,
@@ -10,7 +11,7 @@ import {
   WALLPAPER_STORAGE_KEY,
 } from '@/sections/hasan-os/wallpapers'
 
-export type WindowId = 'terminal' | 'phone' | 'browser' | 'editor' | 'snake' | 'mail' | 'wallpapers'
+export type WindowId = 'terminal' | 'phone' | 'browser' | 'editor' | 'games' | 'mail' | 'wallpapers'
 
 interface IOsContext {
   openWindows: WindowId[]
@@ -18,6 +19,7 @@ interface IOsContext {
   stack: WindowId[]
   activeAppId: string | null
   activeSiteId: string
+  activeGameId: GameId | null
   wallpaperId: string
   openWindow: (id: WindowId) => void
   closeWindow: (id: WindowId) => void
@@ -26,6 +28,7 @@ interface IOsContext {
   openApp: (id: string) => void
   closeApp: () => void
   showSite: (id: string) => void
+  openGame: (id: GameId | null) => void
   setWallpaper: (id: string) => void
 }
 
@@ -39,6 +42,7 @@ export function OsProvider(props: { children: React.ReactNode }) {
   const [stack, setStack] = useState<WindowId[]>(initialOpen)
   const [activeAppId, setActiveAppId] = useState<string | null>(null)
   const [activeSiteId, setActiveSiteId] = useState<string>(sites[0]?.id ?? '')
+  const [activeGameId, setActiveGameId] = useState<GameId | null>(null)
   const [wallpaperId, setWallpaperId] = useState(DEFAULT_WALLPAPER_ID)
 
   // The boot script already painted the saved wallpaper; this only syncs React state for the picker.
@@ -76,6 +80,8 @@ export function OsProvider(props: { children: React.ReactNode }) {
   const closeWindow = useCallback((id: WindowId) => {
     setOpenWindows((current) => current.filter((item) => item !== id))
     setMinimizedWindows((current) => current.filter((item) => item !== id))
+    // Reopening the games window starts at the folder, not inside the last game played.
+    if (id === 'games') setActiveGameId(null)
   }, [])
 
   // Minimized windows stay mounted (and keep their state, like terminal history) and remain "running" in the dock.
@@ -101,6 +107,15 @@ export function OsProvider(props: { children: React.ReactNode }) {
     [openWindow],
   )
 
+  // null shows the games folder itself; an id opens that game inside the same window.
+  const openGame = useCallback(
+    (id: GameId | null) => {
+      openWindow('games')
+      setActiveGameId(id)
+    },
+    [openWindow],
+  )
+
   const value = useMemo(
     () => ({
       openWindows,
@@ -108,6 +123,7 @@ export function OsProvider(props: { children: React.ReactNode }) {
       stack,
       activeAppId,
       activeSiteId,
+      activeGameId,
       wallpaperId,
       openWindow,
       closeWindow,
@@ -116,6 +132,7 @@ export function OsProvider(props: { children: React.ReactNode }) {
       openApp,
       closeApp,
       showSite,
+      openGame,
       setWallpaper,
     }),
     [
@@ -124,6 +141,7 @@ export function OsProvider(props: { children: React.ReactNode }) {
       stack,
       activeAppId,
       activeSiteId,
+      activeGameId,
       wallpaperId,
       openWindow,
       closeWindow,
@@ -132,6 +150,7 @@ export function OsProvider(props: { children: React.ReactNode }) {
       openApp,
       closeApp,
       showSite,
+      openGame,
       setWallpaper,
     ],
   )

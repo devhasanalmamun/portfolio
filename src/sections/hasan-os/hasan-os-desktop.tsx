@@ -13,7 +13,7 @@ import { useOs, WindowId } from '@/sections/hasan-os/os-context'
 import { apps, CONTACT } from '@/sections/hasan-os/os-data'
 import { useDhakaTime } from '@/sections/hasan-os/use-dhaka-time'
 import BrowserContent from '@/sections/hasan-os/browser-content'
-import SnakeContent from '@/sections/hasan-os/snake-content'
+import GamesContent from '@/sections/hasan-os/games-content'
 import PhoneScreen from '@/sections/hasan-os/phone-screen'
 import AboutCode from '@/sections/hasan-os/about-code'
 import OsWindow from '@/sections/hasan-os/os-window'
@@ -46,7 +46,7 @@ const desktopIcons: Launcher[] = [
   { label: 'android/', icon: 'android', window: 'phone' },
   { label: 'wallpapers/', icon: 'folder', window: 'wallpapers' },
   { label: 'cv.pdf', icon: 'cv', href: CONTACT.cv },
-  { label: 'snake.exe', icon: 'snake', window: 'snake' },
+  { label: 'games/', icon: 'games', window: 'games' },
 ]
 
 // A drag ends with a pointerup on the same element, which the browser also reports as a click. Remember that a drag
@@ -161,7 +161,7 @@ const dockItems: Launcher[] = [
   { label: 'Android apps', icon: 'android', window: 'phone' },
   { label: 'Web work', icon: 'web', window: 'browser' },
   { label: 'about.ts', icon: 'about', window: 'editor' },
-  { label: 'Snake', icon: 'snake', window: 'snake' },
+  { label: 'Games', icon: 'games', window: 'games' },
   { label: 'Wallpapers', icon: 'folder', window: 'wallpapers' },
   { label: 'Email Hasan', icon: 'mail', window: 'mail' },
   { label: 'WhatsApp Hasan', icon: 'whatsapp', href: CONTACT.whatsapp },
@@ -231,7 +231,7 @@ function Dock() {
 
 export default function HasanOsDesktop() {
   const deskRef = useRef<HTMLDivElement>(null)
-  const { closeWindow, openWindow, openWindows, wallpaperId, setWallpaper } = useOs()
+  const { closeWindow, openWindow, openWindows, wallpaperId, setWallpaper, openGame } = useOs()
   const [isMounted, setIsMounted] = useState(false)
   const [contextMenu, setContextMenu] = useState<IContextMenu | null>(null)
   const closeContextMenu = useCallback(() => setContextMenu(null), [])
@@ -247,7 +247,8 @@ export default function HasanOsDesktop() {
       { label: 'Open about.ts', onSelect: () => openWindow('editor') },
       { label: 'Browse Web Work', onSelect: () => openWindow('browser') },
       { label: 'Android Apps', onSelect: () => openWindow('phone') },
-      { label: 'Play Snake', onSelect: () => openWindow('snake') },
+      { label: 'Play Snake', onSelect: () => openGame('snake') },
+      { label: 'Play Space Shooter', onSelect: () => openGame('shooter') },
       'separator',
       { label: 'Email Hasan', onSelect: () => openWindow('mail') },
       { label: 'Copy Email Address', onSelect: () => void navigator.clipboard?.writeText(CONTACT.email) },
@@ -385,13 +386,13 @@ export default function HasanOsDesktop() {
         </OsWindow>
 
         <OsWindow
-          id="snake"
-          title="snake.exe"
+          id="games"
+          title="games — Arcade"
           isResizable={false}
           constraintsRef={deskRef}
-          className="top-[60px] left-[calc(50%-300px)]"
+          className="top-[50px] left-[calc(50%-300px)]"
         >
-          <SnakeContent />
+          <GamesContent />
         </OsWindow>
 
         <OsWindow

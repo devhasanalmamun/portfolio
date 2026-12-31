@@ -33,16 +33,25 @@ export default function UsernameDialog(props: IProps) {
           <DialogTitle>Enter your user_name</DialogTitle>
           <DialogDescription>Please enter your user_name to save your score</DialogDescription>
         </DialogHeader>
-        <Input
-          type="text"
-          placeholder="Enter your user_name"
-          value={props.usernameInput}
-          onChange={(e) => props.onUsernameInputChange(e.target.value)}
-        />
-        {props.errorMessage && <FormError message={props.errorMessage} />}
-        <Button variant="primary" className="h-8 w-full" onClick={props.onSave}>
-          Save
-        </Button>
+        {/* A form so Enter in the field saves, like the button. */}
+        <form
+          className="grid gap-4"
+          onSubmit={(event) => {
+            event.preventDefault()
+            props.onSave()
+          }}
+        >
+          <Input
+            type="text"
+            placeholder="Enter your user_name"
+            value={props.usernameInput}
+            onChange={(e) => props.onUsernameInputChange(e.target.value)}
+          />
+          {props.errorMessage && <FormError message={props.errorMessage} />}
+          <Button type="submit" variant="primary" className="h-8 w-full">
+            Save
+          </Button>
+        </form>
       </DialogContent>
     </Dialog>
   )

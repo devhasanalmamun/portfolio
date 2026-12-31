@@ -1,6 +1,7 @@
+'use client'
+
 import { Trophy } from 'lucide-react'
-import { useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 import {
   Dialog,
@@ -18,72 +19,72 @@ import { GameKey, IGameLeaderboard } from '@/types/games'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
-interface LeaderboardProps {
+interface IProps {
   gameKey: GameKey
-  initialTop5: IGameLeaderboard[]
-  initialLeaderboard: IGameLeaderboard[]
-  initialHasMore: boolean
+  // Bumped by the game after it saves a score, so the board refetches even where realtime isn't enabled.
+  refreshKey: number
 }
 
 const PAGE_SIZE = 10
-const PAGE_SIZE_PLUS_ONE = PAGE_SIZE + 1
 
-export default function Leaderboard(props: LeaderboardProps) {
-  const router = useRouter()
+type Board = { status: 'loading' } | { status: 'failed' } | { status: 'ready'; rows: IGameLeaderboard[] }
 
-  const [leaderboard, setLeaderboard] = useState<IGameLeaderboard[]>()
-  const [hasMore, setHasMore] = useState<boolean>()
+export default function Leaderboard(props: IProps) {
+  const [board, setBoard] = useState<Board>({ status: 'loading' })
+  const [page, setPage] = useState<IGameLeaderboard[]>([])
+  const [hasMore, setHasMore] = useState(false)
   const [isLoadingMore, setIsLoadingMore] = useState(false)
 
+  // The first page doubles as the top 5; one extra row tells whether a second page exists.
+  const load = useCallback(async () => {
+    try {
+      const rows = await getLeaderboard(props.gameKey, { limit: PAGE_SIZE + 1 })
+      setBoard({ status: 'ready', rows })
+      setPage(rows.slice(0, PAGE_SIZE))
+      setHasMore(rows.length > PAGE_SIZE)
+    } catch (error) {
+      console.warn(`leaderboard ${props.gameKey} unavailable`, error)
+      setBoard((current) => (current.status === 'ready' ? current : { status: 'failed' }))
+    }
+  }, [props.gameKey])
+
   useEffect(() => {
-    setLeaderboard(props.initialLeaderboard)
-    setHasMore(props.initialHasMore)
-  }, [props.initialLeaderboard, props.initialHasMore])
+    void load()
+  }, [load, props.refreshKey])
+
+  // Live updates when someone else posts a score. Optional: without a backend the board just stays as loaded.
+  useEffect(() => {
+    let supabase: ReturnType<typeof getSupabaseClient>
+    try {
+      supabase = getSupabaseClient()
+    } catch {
+      return
+    }
+
+    const channel = supabase
+      .channel(`leaderboard:${props.gameKey}`)
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'leaderboards', filter: `game_key=eq.${props.gameKey}` },
+        () => void load(),
+      )
+      .subscribe()
+
+    return () => void supabase.removeChannel(channel)
+  }, [props.gameKey, load])
 
   async function handleLoadMore() {
     setIsLoadingMore(true)
     try {
-      // Fetch PAGE_SIZE_PLUS_ONE items to check if there are more
-      const newData = await getLeaderboard(props.gameKey, {
-        offset: leaderboard?.length ?? 0,
-        limit: PAGE_SIZE_PLUS_ONE,
-      })
-
-      setHasMore(newData.length > PAGE_SIZE)
-      setLeaderboard((prev) => [...(prev ?? []), ...newData.slice(0, PAGE_SIZE)])
+      const rows = await getLeaderboard(props.gameKey, { offset: page.length, limit: PAGE_SIZE + 1 })
+      setHasMore(rows.length > PAGE_SIZE)
+      setPage((current) => [...current, ...rows.slice(0, PAGE_SIZE)])
     } catch (error) {
       console.error(error)
     } finally {
       setIsLoadingMore(false)
     }
   }
-
-  // Realtime subscription to the leaderboard
-  useEffect(() => {
-    let supabase: ReturnType<typeof getSupabaseClient>
-    try {
-      supabase = getSupabaseClient()
-    } catch {
-      return // No backend configured: the board just doesn't update live.
-    }
-
-    // subscribe to only the rows for this game
-    const subscription = supabase
-      .channel(`leaderboard:${props.gameKey}`)
-      .on(
-        'postgres_changes',
-        {
-          event: '*', // listen to all events (insert, update, delete)
-          schema: 'public',
-          table: 'leaderboards',
-          filter: `game_key=eq.${props.gameKey}`,
-        },
-        () => router.refresh(),
-      )
-      .subscribe()
-
-    return () => void supabase.removeChannel(subscription)
-  }, [])
 
   return (
     <div className="space-y-2.5 rounded-lg border border-os-line bg-os-bar/60 p-3">
@@ -108,7 +109,8 @@ export default function Leaderboard(props: LeaderboardProps) {
               </VisuallyHidden>
             </DialogHeader>
             <div className="custom-scrollbar max-h-59 space-y-1 overflow-y-auto pr-4">
-              {leaderboard?.map((item, index) => (
+              {page.length === 0 && <p className="text-sm text-os-dim">no scores yet.</p>}
+              {page.map((item, index) => (
                 <ScoreRow key={index} rank={index + 1} name={item.player_name} score={item.score} className="text-sm" />
               ))}
             </div>
@@ -124,11 +126,14 @@ export default function Leaderboard(props: LeaderboardProps) {
         </Dialog>
       </div>
 
-      {props.initialTop5.length === 0 ? (
+      {board.status === 'loading' && <p className="text-xs text-os-dim/70">loading scores…</p>}
+      {board.status === 'failed' && <p className="text-xs text-os-dim/70">scores unavailable right now.</p>}
+      {board.status === 'ready' && board.rows.length === 0 && (
         <p className="text-xs text-os-dim/70">no scores yet. be the first.</p>
-      ) : (
+      )}
+      {board.status === 'ready' && board.rows.length > 0 && (
         <div className="space-y-1">
-          {props.initialTop5.map((item, index) => (
+          {board.rows.slice(0, 5).map((item, index) => (
             <ScoreRow key={item.player_name} rank={index + 1} name={item.player_name} score={item.score} />
           ))}
         </div>

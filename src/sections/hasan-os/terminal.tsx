@@ -27,7 +27,9 @@ const COMMAND_NAMES = [
   'about',
   'cv',
   'contact',
+  'games',
   'snake',
+  'shooter',
   'ls',
   'clear',
   'sudo hire-me',
@@ -45,7 +47,7 @@ const Prompt = () => (
 )
 
 export default function Terminal(props: IProps) {
-  const { openWindow, openApp, showSite } = useOs()
+  const { openWindow, openApp, showSite, openGame } = useOs()
   const [lines, setLines] = useState<ILine[]>([])
   const [input, setInput] = useState('')
   const [isBooting, setIsBooting] = useState(true)
@@ -137,7 +139,7 @@ export default function Terminal(props: IProps) {
                 ['about', 'the short bio'],
                 ['cv', 'download CV'],
                 ['contact', 'ways to reach me'],
-                ['snake', 'play snake'],
+                ['games', 'snake & space shooter'],
                 ['clear', 'clear the screen'],
               ].map(([name, text]) => (
                 <span key={name} className="contents">
@@ -247,17 +249,30 @@ export default function Terminal(props: IProps) {
               </a>
             </div>,
           )
+        case 'games':
         case 'snake':
-          if (props.variant === 'mobile') return print(<D>snake needs a keyboard. try it on a laptop.</D>)
-          openWindow('snake')
-          return print(<D>launching snake.exe… arrow keys to steer, Enter to start</D>)
+        case 'shooter': {
+          if (props.variant === 'mobile') return print(<D>the games need a keyboard. try them on a laptop.</D>)
+          if (command === 'games') {
+            openGame(null)
+            return print(<D>opening games/… snake.exe and shooter.exe inside</D>)
+          }
+          openGame(command === 'snake' ? 'snake' : 'shooter')
+          return print(
+            <D>
+              {command === 'snake'
+                ? 'launching snake.exe… arrow keys to steer, Enter to start'
+                : 'launching shooter.exe… arrows to fly, Space to fire, Enter to start'}
+            </D>,
+          )
+        }
         case 'ls':
           return print(
             <>
               <span className="text-os-violet">android/</span> <span className="text-os-violet">web-work/</span>{' '}
               {/* The wallpapers folder only exists on the desktop layout. */}
-              {props.variant === 'desktop' && <span className="text-os-violet">wallpapers/ </span>}
-              about.ts cv.pdf snake.exe
+              {props.variant === 'desktop' && <span className="text-os-violet">wallpapers/ games/ </span>}
+              about.ts cv.pdf
             </>,
           )
         case 'clear':
@@ -280,7 +295,7 @@ export default function Terminal(props: IProps) {
           )
       }
     },
-    [openApp, openWindow, print, props.variant, reveal, showSite],
+    [openApp, openGame, openWindow, print, props.variant, reveal, showSite],
   )
 
   // Boot: type a couple of commands so the first screen already says who this is.
