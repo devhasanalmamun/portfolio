@@ -41,7 +41,7 @@ export default function SnakeGame(props: { isActive: boolean }) {
       {/* Side panel */}
       <div className="flex w-[220px] flex-col gap-3">
         <ControlsHint />
-        <Leaderboard gameKey={SNAKE_GAME_KEY} refreshKey={refreshKey} />
+        <Leaderboard gameKey={SNAKE_GAME_KEY} refreshKey={refreshKey} isGameRunning={isRunning} />
         <ScorePanel name={player.name} score={score} />
       </div>
     </div>

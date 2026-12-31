@@ -102,6 +102,9 @@ export function createEngine(canvas: HTMLCanvasElement, events: IEngineEvents) {
   ctx.imageSmoothingEnabled = false
 
   const sprites = buildSprites(PIXEL, dpr)
+  // Positions snap to device pixels, not CSS pixels: on a 2x screen that halves the step, so motion is smooth
+  // instead of moving in uneven 2-3px jumps, and the art stays on the pixel grid so it never blurs or shimmers.
+  const snap = (value: number) => Math.round(value * dpr) / dpr
 
   // --- pools -------------------------------------------------------------------------------------------------------
   const playerBullets = pool(48, bullet)
@@ -569,11 +572,10 @@ export function createEngine(canvas: HTMLCanvasElement, events: IEngineEvents) {
 
   // --- render ------------------------------------------------------------------------------------------------------
   function blit(sprite: ISprite, x: number, y: number, flash = false) {
-    // Whole-pixel positions keep the pixel art from shimmering as it moves.
     ctx.drawImage(
       flash ? sprite.flash : sprite.image,
-      Math.round(x - sprite.w / 2),
-      Math.round(y - sprite.h / 2),
+      snap(x - sprite.w / 2),
+      snap(y - sprite.h / 2),
       sprite.w,
       sprite.h,
     )
@@ -586,12 +588,12 @@ export function createEngine(canvas: HTMLCanvasElement, events: IEngineEvents) {
 
     for (const layer of stars) {
       ctx.fillStyle = layer.color
-      for (let i = 0; i < layer.count; i++) ctx.fillRect(layer.xs[i] | 0, layer.ys[i] | 0, layer.size, layer.size)
+      for (let i = 0; i < layer.count; i++) ctx.fillRect(snap(layer.xs[i]), snap(layer.ys[i]), layer.size, layer.size)
     }
 
     if (shake > 0) {
       const magnitude = shake * 10
-      ctx.translate((Math.random() - 0.5) * magnitude, (Math.random() - 0.5) * magnitude)
+      ctx.translate(snap((Math.random() - 0.5) * magnitude), snap((Math.random() - 0.5) * magnitude))
     }
 
     if (state !== 'idle') {
@@ -608,13 +610,13 @@ export function createEngine(canvas: HTMLCanvasElement, events: IEngineEvents) {
       ctx.fillStyle = COLORS.enemyBullet
       for (let i = 0; i < enemyBullets.length; i++) {
         const b = enemyBullets[i]
-        if (b.active) ctx.fillRect(Math.round(b.x - 2), Math.round(b.y - 2), 4, 4)
+        if (b.active) ctx.fillRect(snap(b.x - 2), snap(b.y - 2), 4, 4)
       }
 
       ctx.fillStyle = COLORS.playerBullet
       for (let i = 0; i < playerBullets.length; i++) {
         const b = playerBullets[i]
-        if (b.active) ctx.fillRect(Math.round(b.x - 1), Math.round(b.y - 5), 3, 9)
+        if (b.active) ctx.fillRect(snap(b.x - 1.5), snap(b.y - 5), 3, 9)
       }
 
       // Blink while invulnerable after a hit.
@@ -622,7 +624,7 @@ export function createEngine(canvas: HTMLCanvasElement, events: IEngineEvents) {
       if (player.alive && visible) {
         const bottom = player.y + sprites.player.h / 2
         ctx.fillStyle = COLORS.flame[Math.floor(clock * 20) % 2]
-        ctx.fillRect(Math.round(player.x - 1.5), Math.round(bottom), 3, 3 + (Math.floor(clock * 30) % 2) * 3)
+        ctx.fillRect(snap(player.x - 1.5), snap(bottom), 3, 3 + (Math.floor(clock * 30) % 2) * 3)
         blit(sprites.player, player.x, player.y)
       }
     }
@@ -631,7 +633,7 @@ export function createEngine(canvas: HTMLCanvasElement, events: IEngineEvents) {
       if (plife[i] <= 0) continue
       ctx.globalAlpha = plife[i] / pmax[i]
       ctx.fillStyle = pcolor[i]
-      ctx.fillRect(px[i] | 0, py[i] | 0, PIXEL, PIXEL)
+      ctx.fillRect(snap(px[i]), snap(py[i]), PIXEL, PIXEL)
     }
     ctx.globalAlpha = 1
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)

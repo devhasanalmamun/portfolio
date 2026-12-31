@@ -6,6 +6,7 @@ import { ComponentType, useEffect, useState } from 'react'
 import { findGame, GameId, GAMES, IGame } from '@/sections/hasan-os/games-data'
 import { useOs } from '@/sections/hasan-os/os-context'
 import { OsIcon } from '@/sections/hasan-os/os-icons'
+import { warmUpAudioWhenIdle } from '@/lib/sfx'
 
 type GameComponent = ComponentType<{ isActive: boolean }>
 
@@ -35,6 +36,9 @@ function GameLoader(props: { game: IGame; isActive: boolean }) {
       cancelled = true
     }
   }, [props.game.id])
+
+  // Every game plays sound; creating the audio context now keeps its stall off the moment play starts.
+  useEffect(() => (state.status === 'ready' ? warmUpAudioWhenIdle() : undefined), [state.status])
 
   if (state.status === 'ready') return <state.Game isActive={props.isActive} />
 

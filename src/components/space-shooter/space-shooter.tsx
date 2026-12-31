@@ -1,7 +1,7 @@
 'use client'
 
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { memo, useEffect, useRef, useState } from 'react'
 
 import { createEngine, Engine, EngineState, FIELD_H, FIELD_W } from '@/components/space-shooter/engine'
 import { isTypingTarget, KeyCap, ScorePanel } from '@/components/games/game-panels'
@@ -157,14 +157,15 @@ export default function SpaceShooter(props: { isActive: boolean }) {
       {/* Side panel */}
       <div className="flex w-[220px] flex-col gap-3">
         <ControlsHint />
-        <Leaderboard gameKey={GAME_KEY} refreshKey={refreshKey} />
+        <Leaderboard gameKey={GAME_KEY} refreshKey={refreshKey} isGameRunning={state === 'playing'} />
         <ScorePanel name={player.name} score={score} />
       </div>
     </div>
   )
 }
 
-function ControlsHint() {
+// Static, and memoised so the per-kill score updates skip it.
+const ControlsHint = memo(function ControlsHint() {
   return (
     <div className="space-y-2 rounded-lg border border-os-line bg-os-bar/60 p-3">
       <div className="flex items-center gap-1.5">
@@ -196,4 +197,4 @@ function ControlsHint() {
       </div>
     </div>
   )
-}
+})

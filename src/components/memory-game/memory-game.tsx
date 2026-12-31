@@ -152,7 +152,7 @@ export default function MemoryGame(props: { isActive: boolean }) {
       {/* Side panel */}
       <div className="flex w-[220px] flex-col gap-3">
         <ControlsHint />
-        <Leaderboard gameKey={MEMORY_GAME_KEY} refreshKey={refreshKey} />
+        <Leaderboard gameKey={MEMORY_GAME_KEY} refreshKey={refreshKey} isGameRunning={game.phase === 'playing'} />
         <ScorePanel name={player.name} score={game.score} />
       </div>
     </div>

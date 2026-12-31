@@ -1,7 +1,7 @@
 'use client'
 
 import { Trophy } from 'lucide-react'
-import { useCallback, useEffect, useState } from 'react'
+import { memo, useCallback, useEffect, useState } from 'react'
 
 import {
   Dialog,
@@ -23,13 +23,15 @@ interface IProps {
   gameKey: GameKey
   // Bumped by the game after it saves a score, so the board refetches even where realtime isn't enabled.
   refreshKey: number
+  // The leader's glow repaints every frame; it rests while a game is running so it never competes with it.
+  isGameRunning?: boolean
 }
 
 const PAGE_SIZE = 10
 
 type Board = { status: 'loading' } | { status: 'failed' } | { status: 'ready'; rows: IGameLeaderboard[] }
 
-export default function Leaderboard(props: IProps) {
+function Leaderboard(props: IProps) {
   const [board, setBoard] = useState<Board>({ status: 'loading' })
   const [page, setPage] = useState<IGameLeaderboard[]>([])
   const [hasMore, setHasMore] = useState(false)
@@ -134,7 +136,13 @@ export default function Leaderboard(props: IProps) {
       {board.status === 'ready' && board.rows.length > 0 && (
         <div className="space-y-1">
           {board.rows.slice(0, 5).map((item, index) => (
-            <ScoreRow key={item.player_name} rank={index + 1} name={item.player_name} score={item.score} />
+            <ScoreRow
+              key={item.player_name}
+              rank={index + 1}
+              name={item.player_name}
+              score={item.score}
+              isGlowPaused={props.isGameRunning}
+            />
           ))}
         </div>
       )}
@@ -142,11 +150,22 @@ export default function Leaderboard(props: IProps) {
   )
 }
 
-function ScoreRow(props: { rank: number; name: string; score: number; className?: string }) {
+// Memoised so a game's per-kill score updates don't re-render the board (and its dialog) every time.
+export default memo(Leaderboard)
+
+function ScoreRow(props: { rank: number; name: string; score: number; className?: string; isGlowPaused?: boolean }) {
   return (
     <div className={cn('flex items-center gap-2 text-xs', props.className)}>
       <span className="w-4 text-os-dim tabular-nums">{props.rank}.</span>
-      <span className={cn('min-w-0 flex-1 truncate', props.rank === 1 && 'lightning-effect')}>{props.name}</span>
+      <span
+        className={cn(
+          'min-w-0 flex-1 truncate',
+          props.rank === 1 && 'lightning-effect',
+          props.isGlowPaused && '[animation-play-state:paused]',
+        )}
+      >
+        {props.name}
+      </span>
       <span className="text-os-peach tabular-nums">{props.score}</span>
     </div>
   )

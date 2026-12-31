@@ -7,10 +7,25 @@ function getAudioContext() {
   return audioContext
 }
 
-// Creating the audio context is slow (tens of ms). Doing it as a game starts keeps that stall off the first shot.
+// Creating the audio context blocks the main thread for ~80ms. Games call this while their title screen is
+// showing, so the stall lands there instead of on the first frames of play; on start it just resumes the context.
 export function warmUpAudio() {
   const ctx = getAudioContext()
   if (ctx.state === 'suspended') void ctx.resume()
+}
+
+// Warm up once the page is idle and any open animation has finished. Returns a cancel function.
+export function warmUpAudioWhenIdle(delay = 600) {
+  if (audioContext) return () => {}
+  let idle = 0
+  const timer = window.setTimeout(() => {
+    idle = window.requestIdleCallback?.(() => warmUpAudio(), { timeout: 2000 }) ?? window.setTimeout(warmUpAudio)
+  }, delay)
+  return () => {
+    window.clearTimeout(timer)
+    if (window.cancelIdleCallback) window.cancelIdleCallback(idle)
+    else window.clearTimeout(idle)
+  }
 }
 
 export default function sfx(type: SFX) {
