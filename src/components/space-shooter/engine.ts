@@ -11,7 +11,8 @@ const PIXEL = 3 // CSS pixels per art pixel
 const PLAYER_SPEED = 175
 const PLAYER_FIRE_EVERY = 0.16
 const PLAYER_BULLET_SPEED = 360
-const PLAYER_MIN_Y = FIELD_H * 0.5
+// The ship can fly the whole field, stopping just under the score and wave readout.
+const HUD_H = 22
 const SPREAD_DURATION = 8
 const INVULNERABLE_FOR = 2
 const START_LIVES = 3
@@ -367,7 +368,7 @@ export function createEngine(canvas: HTMLCanvasElement, events: IEngineEvents) {
     player.x = Math.min(FIELD_W - half, Math.max(half, player.x + dx * length * PLAYER_SPEED * dt))
     player.y = Math.min(
       FIELD_H - sprites.player.h / 2 - 6,
-      Math.max(PLAYER_MIN_Y, player.y + dy * length * PLAYER_SPEED * dt),
+      Math.max(HUD_H + sprites.player.h / 2, player.y + dy * length * PLAYER_SPEED * dt),
     )
 
     player.invulnerable = Math.max(0, player.invulnerable - dt)
