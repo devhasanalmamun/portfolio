@@ -8,6 +8,7 @@ export default function ControlsHint() {
       <div className="text-xs leading-relaxed text-os-dim">
         <p>{'// enter to start'}</p>
         <p>{'// arrows to play'}</p>
+        <p>{'// P to pause'}</p>
       </div>
 
       <div className="grid grid-cols-3 gap-1.5">

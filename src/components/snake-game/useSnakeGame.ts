@@ -36,6 +36,7 @@ export default function useSnakeGame(options: IOptions) {
   const [snake, setSnake] = useState<Point[]>(INITIAL_SNAKE)
   const [food, setFood] = useState<Point>(() => getRandomPoint())
   const [isRunning, setIsRunning] = useState(false)
+  const [isPaused, setIsPaused] = useState(false)
   const [score, setScore] = useState(0)
 
   // Refs = game engine state
@@ -43,6 +44,7 @@ export default function useSnakeGame(options: IOptions) {
   const foodRef = useRef(food)
   const directionRef = useRef<Direction>('UP')
   const runningRef = useRef(false)
+  const pausedRef = useRef(false)
   const savedUsernameRef = useRef(options.playerName)
   const optionsRef = useRef(options)
   const scoreRef = useRef(0)
@@ -61,8 +63,10 @@ export default function useSnakeGame(options: IOptions) {
     snakeRef.current = INITIAL_SNAKE
     directionRef.current = getRandomDirection()
     runningRef.current = true
+    pausedRef.current = false
 
     setSnake(INITIAL_SNAKE)
+    setIsPaused(false)
     setFood(newFood)
     setIsRunning(true)
     setScore(0)
@@ -71,12 +75,26 @@ export default function useSnakeGame(options: IOptions) {
   // Turning straight back into the neck would end the run on the spot, so that one turn is ignored. The check is
   // against the way the head last moved, not the queued direction, so two quick turns in one tick can't do it either.
   function steer(next: Direction) {
+    if (pausedRef.current) return
     const [head, neck] = snakeRef.current
     if (neck) {
       const moved: Direction = head.x > neck.x ? 'RIGHT' : head.x < neck.x ? 'LEFT' : head.y > neck.y ? 'DOWN' : 'UP'
       if (next === OPPOSITE[moved]) return
     }
     directionRef.current = next
+  }
+
+  // A paused run keeps its snake, food and score; the tick interval just stops until resume.
+  function pause() {
+    if (!runningRef.current || pausedRef.current) return
+    pausedRef.current = true
+    setIsPaused(true)
+  }
+
+  function resume() {
+    if (!pausedRef.current) return
+    pausedRef.current = false
+    setIsPaused(false)
   }
 
   function getNextHead(head: Point, dir: Direction) {
@@ -93,7 +111,7 @@ export default function useSnakeGame(options: IOptions) {
   }
 
   const updateGame = useCallback(() => {
-    if (!runningRef.current) return
+    if (!runningRef.current || pausedRef.current) return
 
     // Interpolation smooth rendering on the canvas
     previousSnakeRef.current = snakeRef.current
@@ -137,6 +155,8 @@ export default function useSnakeGame(options: IOptions) {
   function endGame() {
     setIsRunning(false)
     runningRef.current = false
+    pausedRef.current = false
+    setIsPaused(false)
     sfx('blast')
 
     // save the score to the leaderboard
@@ -152,11 +172,16 @@ export default function useSnakeGame(options: IOptions) {
 
   // Update the game state every SNAKE_SPEED milliseconds
   useEffect(() => {
-    if (!isRunning) return
+    if (!isRunning || isPaused) return
 
     const interval = setInterval(updateGame, SNAKE_SPEED)
     return () => clearInterval(interval)
-  }, [isRunning])
+  }, [isRunning, isPaused])
+
+  // Losing focus (another window on desktop, scrolled off screen on a phone) pauses a running game, like the others.
+  useEffect(() => {
+    if (!options.isActive) pause()
+  }, [options.isActive])
 
   // Handle keydown events
   useEffect(() => {
@@ -166,6 +191,13 @@ export default function useSnakeGame(options: IOptions) {
       // Press Enter to start the game only if the username is saved and the game is not running
       if (!runningRef.current && event.key === 'Enter' && savedUsernameRef.current) {
         startGame()
+      }
+
+      if (runningRef.current && event.code === 'KeyP') {
+        event.preventDefault()
+        if (pausedRef.current) resume()
+        else pause()
+        return
       }
 
       const map: Record<string, Direction> = {
@@ -193,7 +225,10 @@ export default function useSnakeGame(options: IOptions) {
     food,
     score,
     isRunning,
+    isPaused,
     startGame,
+    pause,
+    resume,
     steer,
     previousSnake: previousSnakeRef.current,
     lastTick: lastTickRef.current,
