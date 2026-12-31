@@ -249,6 +249,7 @@ export default function HasanOsDesktop() {
       { label: 'Android Apps', onSelect: () => openWindow('phone') },
       { label: 'Play Snake', onSelect: () => openGame('snake') },
       { label: 'Play Space Shooter', onSelect: () => openGame('shooter') },
+      { label: 'Play Memory', onSelect: () => openGame('memory') },
       'separator',
       { label: 'Email Hasan', onSelect: () => openWindow('mail') },
       { label: 'Copy Email Address', onSelect: () => void navigator.clipboard?.writeText(CONTACT.email) },

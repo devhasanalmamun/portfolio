@@ -10,6 +10,7 @@ export type OsIconName =
   | 'cv'
   | 'snake'
   | 'shooter'
+  | 'memory'
   | 'games'
   | 'mail'
   | 'whatsapp'

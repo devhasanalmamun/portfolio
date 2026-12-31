@@ -255,3 +255,25 @@ main::-webkit-scrollbar-thumb:active {
     opacity: 0;
   }
 }
+
+/* Memory game: cards slide in when a board is dealt, and pop once when matched. */
+@keyframes memory-deal {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+  }
+}
+
+@keyframes memory-match {
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memory-card,
+  .memory-card * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

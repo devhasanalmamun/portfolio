@@ -30,6 +30,7 @@ const COMMAND_NAMES = [
   'games',
   'snake',
   'shooter',
+  'memory',
   'ls',
   'clear',
   'sudo hire-me',
@@ -139,7 +140,7 @@ export default function Terminal(props: IProps) {
                 ['about', 'the short bio'],
                 ['cv', 'download CV'],
                 ['contact', 'ways to reach me'],
-                ['games', 'snake & space shooter'],
+                ['games', 'snake, space shooter & memory'],
                 ['clear', 'clear the screen'],
               ].map(([name, text]) => (
                 <span key={name} className="contents">
@@ -251,18 +252,23 @@ export default function Terminal(props: IProps) {
           )
         case 'games':
         case 'snake':
-        case 'shooter': {
+        case 'shooter':
+        case 'memory': {
           if (props.variant === 'mobile') return print(<D>the games need a keyboard. try them on a laptop.</D>)
           if (command === 'games') {
             openGame(null)
-            return print(<D>opening games/… snake.exe and shooter.exe inside</D>)
+            return print(<D>opening games/… snake.exe, shooter.exe and memory.exe inside</D>)
           }
-          openGame(command === 'snake' ? 'snake' : 'shooter')
+          openGame(command)
           return print(
             <D>
-              {command === 'snake'
-                ? 'launching snake.exe… arrow keys to steer, Enter to start'
-                : 'launching shooter.exe… arrows to fly, Space to fire, Enter to start'}
+              {
+                {
+                  snake: 'launching snake.exe… arrow keys to steer, Enter to start',
+                  shooter: 'launching shooter.exe… arrows to fly, Space to fire, Enter to start',
+                  memory: 'launching memory.exe… click or use arrows + Space to flip, Enter to start',
+                }[command]
+              }
             </D>,
           )
         }

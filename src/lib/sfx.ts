@@ -1,4 +1,4 @@
-type SFX = 'blast' | 'tick' | 'shoot' | 'hit' | 'pop' | 'power'
+type SFX = 'blast' | 'tick' | 'shoot' | 'hit' | 'pop' | 'power' | 'flip' | 'match' | 'miss'
 
 let audioContext: AudioContext | null = null
 
@@ -53,13 +53,16 @@ export default function sfx(type: SFX) {
     return
   }
 
-  // Arcade sounds for the shooter. Kept quiet: 'shoot' fires several times a second while Space is held.
-  const tones: Record<'shoot' | 'hit' | 'pop' | 'power', [OscillatorType, number, number, number, number]> = {
+  // Arcade sounds for the shooter and memory. Kept quiet: 'shoot' fires several times a second while Space is held.
+  const tones: Record<Exclude<SFX, 'blast' | 'tick'>, [OscillatorType, number, number, number, number]> = {
     // type, start Hz, end Hz, peak gain, seconds
     shoot: ['square', 1100, 420, 0.035, 0.06],
     hit: ['square', 260, 180, 0.05, 0.05],
     pop: ['sawtooth', 220, 50, 0.12, 0.16],
     power: ['triangle', 440, 1320, 0.15, 0.22],
+    flip: ['triangle', 520, 760, 0.07, 0.05],
+    match: ['triangle', 660, 1320, 0.12, 0.14],
+    miss: ['square', 210, 150, 0.04, 0.12],
   }
   const [wave, from, to, peak, length] = tones[type]
   oscillator.type = wave
