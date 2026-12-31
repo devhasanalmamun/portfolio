@@ -5,23 +5,12 @@ import { memo, useState } from 'react'
 
 import useCodeTyper, { CODE_TYPER_KEY } from '@/components/code-typer/use-code-typer'
 import { KeyCap, ScorePanel } from '@/components/games/game-panels'
-import { TokenKind } from '@/components/code-typer/snippets'
+import { KIND_COLORS, TokenKind } from '@/components/games/code-highlight'
 import UsernameDialog from '@/components/games/username-dialog'
 import usePlayerName from '@/components/games/use-player-name'
 import StartOverlay from '@/components/games/start-overlay'
 import Leaderboard from '@/components/games/leaderboard'
 import { cn } from '@/lib/utils'
-
-const KIND_COLORS: Record<TokenKind, string> = {
-  plain: 'text-os-fg',
-  keyword: 'text-os-violet',
-  string: 'text-os-mint',
-  number: 'text-os-peach',
-  comment: 'text-os-dim',
-  call: 'text-[#8b96f0]',
-  type: 'text-os-coral',
-  punct: 'text-os-fg/70',
-}
 
 interface ILineProps {
   text: string

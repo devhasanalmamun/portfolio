@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { highlight, SNIPPETS, TokenKind } from '@/components/code-typer/snippets'
+import { highlight, TokenKind } from '@/components/games/code-highlight'
+import { SNIPPETS } from '@/components/code-typer/snippets'
 import { isTypingTarget } from '@/components/games/game-panels'
 import { updateOrSaveScore } from '@/services/service-leaderboard'
 import sfx, { warmUpAudio } from '@/lib/sfx'
