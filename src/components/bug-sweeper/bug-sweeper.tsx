@@ -22,6 +22,8 @@ interface ICellProps {
   phase: Phase
   isExploded: boolean
   isCursor: boolean
+  // On a phone the cell stretches to fill its grid column, so a fingertip has more to hit.
+  isLarge: boolean
   onReveal: (index: number) => void
   onFlag: (index: number) => void
 }
@@ -42,7 +44,8 @@ const Cell = memo(function Cell(props: ICellProps) {
       }}
       aria-label={props.state === 'open' ? (props.bug ? 'Bug' : `${props.near} bugs near`) : props.state}
       className={cn(
-        'grid size-[27px] place-items-center rounded-[4px] text-[13px] leading-none font-bold outline-none [&_svg]:size-3.5',
+        'grid place-items-center rounded-[4px] leading-none font-bold outline-none',
+        props.isLarge ? 'aspect-square w-full text-[15px] [&_svg]:size-4' : 'size-[27px] text-[13px] [&_svg]:size-3.5',
         props.state === 'open'
           ? cn('bg-os-wall', props.isExploded && 'bg-os-coral/35')
           : 'border border-b-2 border-[#22405e] bg-[#132a43] hover:bg-[#19344f]',
@@ -85,7 +88,12 @@ export default function BugSweeper(props: { isActive: boolean }) {
   )
 
   const board = (
-    <div className="relative flex h-[392px] w-[302px] flex-col self-start overflow-hidden rounded-lg border border-os-line bg-os-wall">
+    <div
+      className={cn(
+        'relative flex flex-col overflow-hidden rounded-lg border border-os-line bg-os-wall',
+        isTouch ? 'w-full' : 'h-[392px] w-[302px] self-start',
+      )}
+    >
       <div className="flex h-9 shrink-0 items-center gap-3 border-b border-os-line/70 px-3 text-xs text-os-dim">
         <span>
           board <span className="text-os-fg tabular-nums">{game.board}</span>
@@ -103,7 +111,9 @@ export default function BugSweeper(props: { isActive: boolean }) {
         </span>
       </div>
 
-      <div className="grid flex-1 grid-cols-10 content-center justify-center gap-px px-2.5">
+      <div
+        className={cn('grid grid-cols-10 gap-px', isTouch ? 'p-1.5' : 'flex-1 content-center justify-center px-2.5')}
+      >
         {game.cells.map((cell, index) => (
           <Cell
             key={index}
@@ -114,6 +124,7 @@ export default function BugSweeper(props: { isActive: boolean }) {
             phase={game.phase}
             isExploded={game.exploded === index}
             isCursor={game.cursor === index}
+            isLarge={isTouch}
             onReveal={isFlagMode ? game.flagCell : game.clickCell}
             onFlag={game.flagCell}
           />
@@ -183,6 +194,7 @@ export default function BugSweeper(props: { isActive: boolean }) {
       board={board}
       controls={<ControlsHint />}
       touch={sweeperTouch}
+      isWideOnTouch
       leaderboard={
         <Leaderboard gameKey={BUG_SWEEPER_KEY} refreshKey={refreshKey} isGameRunning={game.phase === 'playing'} />
       }

@@ -20,6 +20,8 @@ interface IProps {
   touch: ReactNode
   leaderboard: ReactNode
   score: ReactNode
+  // Lets a board that scales with its cells (the sweeper) use the phone's whole width instead of the 304px column.
+  isWideOnTouch?: boolean
 }
 
 // The frame every game shares: board with a side panel on desktop, everything stacked in one column on a phone.
@@ -27,12 +29,14 @@ export default function GameLayout(props: IProps) {
   const variant = useGameVariant()
 
   if (variant === 'touch') {
+    const column = props.isWideOnTouch ? 'w-full max-w-[420px]' : 'w-[304px]'
+
     return (
       <div className="flex flex-col items-center gap-3 px-2 py-4 text-os-fg">
         {/* A row, so the board's own self-start (it aligns to the top beside the desktop panel) can't pull it left. */}
-        <div className="flex w-[304px] justify-center">{props.board}</div>
-        <div className="w-[304px]">{props.touch}</div>
-        <div className="grid w-[304px] gap-3">
+        <div className={cn('flex justify-center', column)}>{props.board}</div>
+        <div className={column}>{props.touch}</div>
+        <div className={cn('grid gap-3', column)}>
           {props.score}
           {props.leaderboard}
         </div>
