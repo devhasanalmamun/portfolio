@@ -1,7 +1,7 @@
 import type { OsIconName } from '@/sections/hasan-os/os-icons'
 import type { GameKey } from '@/types/games'
 
-export type GameId = 'snake' | 'shooter' | 'memory' | 'runner' | 'breaker' | 'sweeper' | 'typer'
+export type GameId = 'snake' | 'shooter' | 'memory' | 'runner' | 'breaker' | 'sweeper' | 'typer' | 'merge'
 
 export interface IGame {
   id: GameId
@@ -85,6 +85,16 @@ export const GAMES: IGame[] = [
     icon: 'typer',
     gameKey: 'code_typer',
     isTouchReady: false,
+  },
+  {
+    id: 'merge',
+    file: 'merge.exe',
+    name: 'Merge Conflict',
+    description: 'One side of each conflict has a bug. Keep the side that works, fast.',
+    controls: 'up or down',
+    icon: 'merge',
+    gameKey: 'merge_conflict',
+    isTouchReady: true,
   },
 ]
 

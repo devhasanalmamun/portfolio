@@ -21,6 +21,7 @@ const loaders: Record<GameId, () => Promise<{ default: GameComponent }>> = {
   breaker: () => import('@/components/brick-breaker/brick-breaker'),
   sweeper: () => import('@/components/bug-sweeper/bug-sweeper'),
   typer: () => import('@/components/code-typer/code-typer'),
+  merge: () => import('@/components/merge-conflict/merge-conflict'),
 }
 
 type LoadState = { status: 'loading' } | { status: 'ready'; Game: GameComponent } | { status: 'failed' }
@@ -83,7 +84,7 @@ function GamesFolder() {
         {'// '}
         {GAMES.length} games, each with its own leaderboard
       </p>
-      {/* Two columns of compact cards: seven games fit without the window growing past a laptop screen. */}
+      {/* Two columns of compact cards: eight games fit without the window growing past a laptop screen. */}
       <div className="grid grid-cols-2 gap-2.5">
         {GAMES.map((game) => (
           <button

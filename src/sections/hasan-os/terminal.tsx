@@ -35,6 +35,7 @@ const COMMAND_NAMES = [
   'breaker',
   'sweeper',
   'typer',
+  'merge',
   'ls',
   'clear',
   'sudo hire-me',
@@ -144,7 +145,7 @@ export default function Terminal(props: IProps) {
                 ['about', 'the short bio'],
                 ['cv', 'download CV'],
                 ['contact', 'ways to reach me'],
-                ['games', 'seven arcade games'],
+                ['games', 'eight arcade games'],
                 ['clear', 'clear the screen'],
               ].map(([name, text]) => (
                 <span key={name} className="contents">
@@ -261,7 +262,8 @@ export default function Terminal(props: IProps) {
         case 'runner':
         case 'breaker':
         case 'sweeper':
-        case 'typer': {
+        case 'typer':
+        case 'merge': {
           if (props.variant === 'mobile') {
             if (command === 'typer') return print(<D>typer.exe needs a real keyboard. try it on a laptop.</D>)
             openMobileGame(command === 'games' ? null : command)
@@ -272,7 +274,8 @@ export default function Terminal(props: IProps) {
             openGame(null)
             return print(
               <D>
-                opening games/… seven games inside, or type one: snake, shooter, memory, runner, breaker, sweeper, typer
+                opening games/… eight games inside, or type one: snake, shooter, memory, runner, breaker, sweeper,
+                typer, merge
               </D>,
             )
           }
@@ -288,6 +291,7 @@ export default function Terminal(props: IProps) {
                   breaker: 'launching breaker.exe… mouse or arrows to move, Space to launch, Enter to start',
                   sweeper: 'launching sweeper.exe… click to open, right-click to flag, Enter to start',
                   typer: 'launching typer.exe… type the code as shown, Enter to start, Esc to pause',
+                  merge: 'launching merge.exe… ↑ keeps ours, ↓ keeps theirs, Enter to start',
                 }[command]
               }
             </D>,

@@ -15,5 +15,6 @@ type GameKey =
   | 'brick_breaker'
   | 'bug_sweeper'
   | 'code_typer'
+  | 'merge_conflict'
 
 export type { IGameLeaderboard, GameKey }
