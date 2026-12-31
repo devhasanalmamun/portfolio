@@ -31,6 +31,9 @@ const COMMAND_NAMES = [
   'snake',
   'shooter',
   'memory',
+  'runner',
+  'breaker',
+  'sweeper',
   'ls',
   'clear',
   'sudo hire-me',
@@ -140,7 +143,7 @@ export default function Terminal(props: IProps) {
                 ['about', 'the short bio'],
                 ['cv', 'download CV'],
                 ['contact', 'ways to reach me'],
-                ['games', 'snake, space shooter & memory'],
+                ['games', 'six arcade games'],
                 ['clear', 'clear the screen'],
               ].map(([name, text]) => (
                 <span key={name} className="contents">
@@ -253,11 +256,16 @@ export default function Terminal(props: IProps) {
         case 'games':
         case 'snake':
         case 'shooter':
-        case 'memory': {
+        case 'memory':
+        case 'runner':
+        case 'breaker':
+        case 'sweeper': {
           if (props.variant === 'mobile') return print(<D>the games need a keyboard. try them on a laptop.</D>)
           if (command === 'games') {
             openGame(null)
-            return print(<D>opening games/… snake.exe, shooter.exe and memory.exe inside</D>)
+            return print(
+              <D>opening games/… six games inside, or type one: snake, shooter, memory, runner, breaker, sweeper</D>,
+            )
           }
           openGame(command)
           return print(
@@ -267,6 +275,9 @@ export default function Terminal(props: IProps) {
                   snake: 'launching snake.exe… arrow keys to steer, Enter to start',
                   shooter: 'launching shooter.exe… arrows to fly, Space to fire, Enter to start',
                   memory: 'launching memory.exe… click or use arrows + Space to flip, Enter to start',
+                  runner: 'launching runner.exe… Space to jump, ↓ to duck, Enter to start',
+                  breaker: 'launching breaker.exe… mouse or arrows to move, Space to launch, Enter to start',
+                  sweeper: 'launching sweeper.exe… click to open, right-click to flag, Enter to start',
                 }[command]
               }
             </D>,

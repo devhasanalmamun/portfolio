@@ -7,6 +7,6 @@ interface IGameLeaderboard {
   updated_at?: string
 }
 
-type GameKey = 'snake_game' | 'space_shooter' | 'memory_game'
+type GameKey = 'snake_game' | 'space_shooter' | 'memory_game' | 'bug_runner' | 'brick_breaker' | 'bug_sweeper'
 
 export type { IGameLeaderboard, GameKey }

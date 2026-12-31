@@ -1,4 +1,18 @@
-type SFX = 'blast' | 'tick' | 'shoot' | 'hit' | 'pop' | 'power' | 'flip' | 'match' | 'miss'
+export type SFX =
+  | 'blast'
+  | 'tick'
+  | 'shoot'
+  | 'hit'
+  | 'pop'
+  | 'power'
+  | 'flip'
+  | 'match'
+  | 'miss'
+  | 'jump'
+  | 'coin'
+  | 'bounce'
+  | 'brick'
+  | 'flag'
 
 let audioContext: AudioContext | null = null
 
@@ -78,6 +92,11 @@ export default function sfx(type: SFX) {
     flip: ['triangle', 520, 760, 0.07, 0.05],
     match: ['triangle', 660, 1320, 0.12, 0.14],
     miss: ['square', 210, 150, 0.04, 0.12],
+    jump: ['square', 300, 640, 0.04, 0.12],
+    coin: ['square', 990, 1480, 0.04, 0.09],
+    bounce: ['triangle', 540, 500, 0.09, 0.05],
+    brick: ['square', 720, 960, 0.035, 0.06],
+    flag: ['triangle', 880, 660, 0.08, 0.07],
   }
   const [wave, from, to, peak, length] = tones[type]
   oscillator.type = wave

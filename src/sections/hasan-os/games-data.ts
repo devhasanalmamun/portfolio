@@ -1,7 +1,7 @@
 import type { OsIconName } from '@/sections/hasan-os/os-icons'
 import type { GameKey } from '@/types/games'
 
-export type GameId = 'snake' | 'shooter' | 'memory'
+export type GameId = 'snake' | 'shooter' | 'memory' | 'runner' | 'breaker' | 'sweeper'
 
 export interface IGame {
   id: GameId
@@ -36,10 +36,37 @@ export const GAMES: IGame[] = [
     id: 'memory',
     file: 'memory.exe',
     name: 'Memory',
-    description: 'Match the pairs before the clock runs out. Combos score more and buy time.',
+    description: 'Match the pairs before the clock runs out. Combos buy time.',
     controls: 'click, or arrows + space',
     icon: 'memory',
     gameKey: 'memory_game',
+  },
+  {
+    id: 'runner',
+    file: 'runner.exe',
+    name: 'Bug Runner',
+    description: 'Endless runner. Jump the bugs, duck the flyers, grab the coffee.',
+    controls: 'space to jump',
+    icon: 'runner',
+    gameKey: 'bug_runner',
+  },
+  {
+    id: 'breaker',
+    file: 'breaker.exe',
+    name: 'Brick Breaker',
+    description: 'Paddle, ball, five walls of bricks and four power-ups.',
+    controls: 'mouse or arrows',
+    icon: 'breaker',
+    gameKey: 'brick_breaker',
+  },
+  {
+    id: 'sweeper',
+    file: 'sweeper.exe',
+    name: 'Bug Sweeper',
+    description: 'Open every safe cell without touching a bug. Each board has more.',
+    controls: 'click, right-click flags',
+    icon: 'sweeper',
+    gameKey: 'bug_sweeper',
   },
 ]
 

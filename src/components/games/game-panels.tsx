@@ -27,3 +27,33 @@ export function KeyCap(props: { children: React.ReactNode; className?: string })
 export function isTypingTarget(target: EventTarget | null) {
   return target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))
 }
+
+interface IControlRow {
+  keys: React.ReactNode[]
+  label: string
+}
+
+// The controls panel for the canvas games: each row is a set of keycaps and what they do, then start and pause.
+export function ControlsCard(props: { note?: string; rows: IControlRow[] }) {
+  return (
+    <div className="space-y-2 rounded-lg border border-os-line bg-os-bar/60 p-3">
+      {props.note && <p className="text-xs leading-relaxed text-os-dim">{props.note}</p>}
+      {props.rows.map((row) => (
+        <div key={row.label} className="flex items-center gap-1.5">
+          <div className="grid flex-1 gap-1" style={{ gridTemplateColumns: `repeat(${row.keys.length}, 1fr)` }}>
+            {row.keys.map((key, index) => (
+              <KeyCap key={index}>{key}</KeyCap>
+            ))}
+          </div>
+          <span className="w-10 text-[11px] text-os-dim">{row.label}</span>
+        </div>
+      ))}
+      <div className="flex items-center gap-1.5">
+        <KeyCap className="flex-1">enter</KeyCap>
+        <span className="w-9 text-[11px] text-os-dim">start</span>
+        <KeyCap className="w-9">P</KeyCap>
+        <span className="text-[11px] text-os-dim">pause</span>
+      </div>
+    </div>
+  )
+}

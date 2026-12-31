@@ -15,6 +15,9 @@ const loaders: Record<GameId, () => Promise<{ default: GameComponent }>> = {
   snake: () => import('@/components/snake-game/snake-game'),
   shooter: () => import('@/components/space-shooter/space-shooter'),
   memory: () => import('@/components/memory-game/memory-game'),
+  runner: () => import('@/components/bug-runner/bug-runner'),
+  breaker: () => import('@/components/brick-breaker/brick-breaker'),
+  sweeper: () => import('@/components/bug-sweeper/bug-sweeper'),
 }
 
 type LoadState = { status: 'loading' } | { status: 'ready'; Game: GameComponent } | { status: 'failed' }
@@ -71,27 +74,30 @@ function GamesFolder() {
         {'// '}
         {GAMES.length} games, each with its own leaderboard
       </p>
-      <div className="grid gap-2.5">
+      {/* Two columns of cards: six games fit without the window growing past a laptop screen. */}
+      <div className="grid grid-cols-2 gap-2.5">
         {GAMES.map((game) => (
           <button
             key={game.id}
             type="button"
             onClick={() => openGame(game.id)}
-            className="group flex items-center gap-4 rounded-lg border border-os-line bg-os-bar/60 p-3.5 text-left transition-colors hover:border-os-dim/50 hover:bg-os-bar"
+            className="group flex flex-col items-start gap-2 rounded-lg border border-os-line bg-os-bar/60 p-3 text-left transition-colors hover:border-os-dim/50 hover:bg-os-bar"
           >
-            <span className="size-12 shrink-0 drop-shadow-[0_4px_8px_rgba(0,0,0,0.45)] transition-transform group-hover:-translate-y-0.5">
-              <OsIcon name={game.icon} />
+            <span className="flex w-full items-center gap-3">
+              <span className="size-10 shrink-0 drop-shadow-[0_4px_8px_rgba(0,0,0,0.45)] transition-transform group-hover:-translate-y-0.5">
+                <OsIcon name={game.icon} />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-os-display text-base leading-tight font-bold whitespace-nowrap text-os-fg">
+                  {game.name}
+                </span>
+                <span className="block text-[11px] text-os-dim">{game.file}</span>
+              </span>
             </span>
-            <span className="w-[140px] shrink-0 whitespace-nowrap">
-              <span className="block font-os-display text-lg leading-tight font-bold text-os-fg">{game.name}</span>
-              <span className="block text-xs text-os-dim">{game.file}</span>
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-xs leading-relaxed text-[#9fb2c6]">{game.description}</span>
-              <span className="mt-1 block text-[11px] text-os-dim">{game.controls}</span>
-            </span>
-            <span className="shrink-0 text-xs text-os-peach transition-transform group-hover:translate-x-0.5">
-              play →
+            <span className="line-clamp-2 text-[11px] leading-relaxed text-[#9fb2c6]">{game.description}</span>
+            <span className="mt-auto flex w-full items-center justify-between text-[11px]">
+              <span className="text-os-dim">{game.controls}</span>
+              <span className="text-os-peach transition-transform group-hover:translate-x-0.5">play →</span>
             </span>
           </button>
         ))}
