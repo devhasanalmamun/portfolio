@@ -4,6 +4,6 @@ export const SITE = {
   title: 'Hasan Al Mamun — Full-Stack & Android Developer',
   description:
     'Hasan Al Mamun is a full-stack developer building React, Next.js and Laravel web platforms, RAG-powered AI chatbots, and native Android apps live on Google Play.',
-  ogImage: '/assets/images/og-images/og-image.png',
+  ogImage: '/assets/images/og-images/og-image.jpg',
   themeColor: '#011221',
 }
