@@ -18,6 +18,7 @@ const loaders: Record<GameId, () => Promise<{ default: GameComponent }>> = {
   runner: () => import('@/components/bug-runner/bug-runner'),
   breaker: () => import('@/components/brick-breaker/brick-breaker'),
   sweeper: () => import('@/components/bug-sweeper/bug-sweeper'),
+  typer: () => import('@/components/code-typer/code-typer'),
 }
 
 type LoadState = { status: 'loading' } | { status: 'ready'; Game: GameComponent } | { status: 'failed' }
@@ -74,7 +75,7 @@ function GamesFolder() {
         {'// '}
         {GAMES.length} games, each with its own leaderboard
       </p>
-      {/* Two columns of cards: six games fit without the window growing past a laptop screen. */}
+      {/* Two columns of compact cards: seven games fit without the window growing past a laptop screen. */}
       <div className="grid grid-cols-2 gap-2.5">
         {GAMES.map((game) => (
           <button
@@ -87,18 +88,17 @@ function GamesFolder() {
               <span className="size-10 shrink-0 drop-shadow-[0_4px_8px_rgba(0,0,0,0.45)] transition-transform group-hover:-translate-y-0.5">
                 <OsIcon name={game.icon} />
               </span>
-              <span className="min-w-0">
+              <span className="min-w-0 flex-1">
                 <span className="block font-os-display text-base leading-tight font-bold whitespace-nowrap text-os-fg">
                   {game.name}
                 </span>
-                <span className="block text-[11px] text-os-dim">{game.file}</span>
+                <span className="block truncate text-[11px] text-os-dim">{game.controls}</span>
+              </span>
+              <span className="self-start text-[11px] text-os-peach transition-transform group-hover:translate-x-0.5">
+                play →
               </span>
             </span>
             <span className="line-clamp-2 text-[11px] leading-relaxed text-[#9fb2c6]">{game.description}</span>
-            <span className="mt-auto flex w-full items-center justify-between text-[11px]">
-              <span className="text-os-dim">{game.controls}</span>
-              <span className="text-os-peach transition-transform group-hover:translate-x-0.5">play →</span>
-            </span>
           </button>
         ))}
       </div>

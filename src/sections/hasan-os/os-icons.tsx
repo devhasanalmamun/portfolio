@@ -14,6 +14,7 @@ export type OsIconName =
   | 'runner'
   | 'breaker'
   | 'sweeper'
+  | 'typer'
   | 'games'
   | 'mail'
   | 'whatsapp'

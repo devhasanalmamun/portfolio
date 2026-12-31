@@ -34,6 +34,7 @@ const COMMAND_NAMES = [
   'runner',
   'breaker',
   'sweeper',
+  'typer',
   'ls',
   'clear',
   'sudo hire-me',
@@ -143,7 +144,7 @@ export default function Terminal(props: IProps) {
                 ['about', 'the short bio'],
                 ['cv', 'download CV'],
                 ['contact', 'ways to reach me'],
-                ['games', 'six arcade games'],
+                ['games', 'seven arcade games'],
                 ['clear', 'clear the screen'],
               ].map(([name, text]) => (
                 <span key={name} className="contents">
@@ -259,12 +260,15 @@ export default function Terminal(props: IProps) {
         case 'memory':
         case 'runner':
         case 'breaker':
-        case 'sweeper': {
+        case 'sweeper':
+        case 'typer': {
           if (props.variant === 'mobile') return print(<D>the games need a keyboard. try them on a laptop.</D>)
           if (command === 'games') {
             openGame(null)
             return print(
-              <D>opening games/… six games inside, or type one: snake, shooter, memory, runner, breaker, sweeper</D>,
+              <D>
+                opening games/… seven games inside, or type one: snake, shooter, memory, runner, breaker, sweeper, typer
+              </D>,
             )
           }
           openGame(command)
@@ -278,6 +282,7 @@ export default function Terminal(props: IProps) {
                   runner: 'launching runner.exe… Space to jump, ↓ to duck, Enter to start',
                   breaker: 'launching breaker.exe… mouse or arrows to move, Space to launch, Enter to start',
                   sweeper: 'launching sweeper.exe… click to open, right-click to flag, Enter to start',
+                  typer: 'launching typer.exe… type the code as shown, Enter to start, Esc to pause',
                 }[command]
               }
             </D>,

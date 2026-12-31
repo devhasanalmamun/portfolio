@@ -1,7 +1,7 @@
 import type { OsIconName } from '@/sections/hasan-os/os-icons'
 import type { GameKey } from '@/types/games'
 
-export type GameId = 'snake' | 'shooter' | 'memory' | 'runner' | 'breaker' | 'sweeper'
+export type GameId = 'snake' | 'shooter' | 'memory' | 'runner' | 'breaker' | 'sweeper' | 'typer'
 
 export interface IGame {
   id: GameId
@@ -28,7 +28,7 @@ export const GAMES: IGame[] = [
     file: 'shooter.exe',
     name: 'Space Shooter',
     description: 'Old-school arcade shooter. Survive the waves, grab the power-ups.',
-    controls: 'arrows + space to fire',
+    controls: 'arrows + space',
     icon: 'shooter',
     gameKey: 'space_shooter',
   },
@@ -37,7 +37,7 @@ export const GAMES: IGame[] = [
     file: 'memory.exe',
     name: 'Memory',
     description: 'Match the pairs before the clock runs out. Combos buy time.',
-    controls: 'click, or arrows + space',
+    controls: 'click or arrows',
     icon: 'memory',
     gameKey: 'memory_game',
   },
@@ -64,9 +64,18 @@ export const GAMES: IGame[] = [
     file: 'sweeper.exe',
     name: 'Bug Sweeper',
     description: 'Open every safe cell without touching a bug. Each board has more.',
-    controls: 'click, right-click flags',
+    controls: 'click, right-click',
     icon: 'sweeper',
     gameKey: 'bug_sweeper',
+  },
+  {
+    id: 'typer',
+    file: 'typer.exe',
+    name: 'Code Typer',
+    description: 'Type real code from my stack against the clock. Clean runs add time.',
+    controls: 'just type',
+    icon: 'typer',
+    gameKey: 'code_typer',
   },
 ]
 
