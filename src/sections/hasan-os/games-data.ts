@@ -11,6 +11,8 @@ export interface IGame {
   controls: string
   icon: OsIconName
   gameKey: GameKey
+  // Playable by touch on a phone. Code Typer needs a real keyboard, so it's left out there.
+  isTouchReady: boolean
 }
 
 export const GAMES: IGame[] = [
@@ -22,6 +24,7 @@ export const GAMES: IGame[] = [
     controls: 'arrows to steer',
     icon: 'snake',
     gameKey: 'snake_game',
+    isTouchReady: true,
   },
   {
     id: 'shooter',
@@ -31,6 +34,7 @@ export const GAMES: IGame[] = [
     controls: 'arrows + space',
     icon: 'shooter',
     gameKey: 'space_shooter',
+    isTouchReady: true,
   },
   {
     id: 'memory',
@@ -40,6 +44,7 @@ export const GAMES: IGame[] = [
     controls: 'click or arrows',
     icon: 'memory',
     gameKey: 'memory_game',
+    isTouchReady: true,
   },
   {
     id: 'runner',
@@ -49,6 +54,7 @@ export const GAMES: IGame[] = [
     controls: 'space to jump',
     icon: 'runner',
     gameKey: 'bug_runner',
+    isTouchReady: true,
   },
   {
     id: 'breaker',
@@ -58,6 +64,7 @@ export const GAMES: IGame[] = [
     controls: 'mouse or arrows',
     icon: 'breaker',
     gameKey: 'brick_breaker',
+    isTouchReady: true,
   },
   {
     id: 'sweeper',
@@ -67,6 +74,7 @@ export const GAMES: IGame[] = [
     controls: 'click, right-click',
     icon: 'sweeper',
     gameKey: 'bug_sweeper',
+    isTouchReady: true,
   },
   {
     id: 'typer',
@@ -76,6 +84,7 @@ export const GAMES: IGame[] = [
     controls: 'just type',
     icon: 'typer',
     gameKey: 'code_typer',
+    isTouchReady: false,
   },
 ]
 

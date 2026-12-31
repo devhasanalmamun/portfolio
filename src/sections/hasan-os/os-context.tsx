@@ -20,6 +20,9 @@ interface IOsContext {
   activeAppId: string | null
   activeSiteId: string
   activeGameId: GameId | null
+  // The phone layout's games panel. Kept apart from activeGameId: the desktop is only hidden by CSS on a phone,
+  // so sharing it would mount a second copy of the game in the invisible desktop window.
+  mobileGameId: GameId | null
   wallpaperId: string
   openWindow: (id: WindowId) => void
   closeWindow: (id: WindowId) => void
@@ -29,6 +32,7 @@ interface IOsContext {
   closeApp: () => void
   showSite: (id: string) => void
   openGame: (id: GameId | null) => void
+  openMobileGame: (id: GameId | null) => void
   setWallpaper: (id: string) => void
 }
 
@@ -43,6 +47,7 @@ export function OsProvider(props: { children: React.ReactNode }) {
   const [activeAppId, setActiveAppId] = useState<string | null>(null)
   const [activeSiteId, setActiveSiteId] = useState<string>(sites[0]?.id ?? '')
   const [activeGameId, setActiveGameId] = useState<GameId | null>(null)
+  const [mobileGameId, setMobileGameId] = useState<GameId | null>(null)
   const [wallpaperId, setWallpaperId] = useState(DEFAULT_WALLPAPER_ID)
 
   // The boot script already painted the saved wallpaper; this only syncs React state for the picker.
@@ -124,6 +129,7 @@ export function OsProvider(props: { children: React.ReactNode }) {
       activeAppId,
       activeSiteId,
       activeGameId,
+      mobileGameId,
       wallpaperId,
       openWindow,
       closeWindow,
@@ -133,6 +139,7 @@ export function OsProvider(props: { children: React.ReactNode }) {
       closeApp,
       showSite,
       openGame,
+      openMobileGame: setMobileGameId,
       setWallpaper,
     }),
     [
@@ -142,6 +149,7 @@ export function OsProvider(props: { children: React.ReactNode }) {
       activeAppId,
       activeSiteId,
       activeGameId,
+      mobileGameId,
       wallpaperId,
       openWindow,
       closeWindow,

@@ -528,9 +528,10 @@ export function createEngine(canvas: HTMLCanvasElement, events: IArcadeEvents) {
     onPress(action) {
       if (action === 'launch') launch()
     },
-    pointer(x, isDown) {
+    pointer(x, _y, phase) {
+      if (phase === 'up') return
       pointerX = x
-      if (isDown) launch()
+      if (phase === 'down') launch()
     },
   })
 

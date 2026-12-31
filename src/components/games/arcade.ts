@@ -19,13 +19,16 @@ export interface IArcadeEngine {
   resume: () => void
   // Returns true when the key belongs to the game, so the caller can stop the page from scrolling.
   key: (code: string, isDown: boolean) => boolean
-  // Optional pointer control, in field coordinates.
-  pointer?: (x: number, isDown: boolean) => void
+  // Optional pointer control (mouse or touch), in field coordinates.
+  pointer?: PointerHandler
   setAwake: (isAwake: boolean) => void
   releaseKeys: () => void
   getState: () => ArcadeState
   destroy: () => void
 }
+
+export type PointerPhase = 'down' | 'move' | 'up'
+export type PointerHandler = (x: number, y: number, phase: PointerPhase) => void
 
 export type CreateArcadeEngine = (canvas: HTMLCanvasElement, events: IArcadeEvents) => IArcadeEngine
 
@@ -54,7 +57,7 @@ interface IGame<Action extends string> {
   render: (state: ArcadeState) => void
   // Edge-triggered actions (jump, launch) that should fire once per press, not every frame the key is held.
   onPress?: (action: Action) => void
-  pointer?: (x: number, isDown: boolean) => void
+  pointer?: PointerHandler
 }
 
 export function createArcadeLoop<Action extends string>(game: IGame<Action>) {
@@ -118,7 +121,8 @@ export function createArcadeLoop<Action extends string>(game: IGame<Action>) {
       game.keys[action] = isDown
       return true
     },
-    pointer: game.pointer && ((x, isDown) => state === 'playing' && game.pointer!(x, isDown)),
+    // A lifted finger always gets through, so nothing stays held after a pause or game over.
+    pointer: game.pointer && ((x, y, phase) => (state === 'playing' || phase === 'up') && game.pointer!(x, y, phase)),
     // Asleep when the window is minimized or another window has focus: a running game pauses, and the idle
     // animation stops drawing, so a games window left open in the background uses no CPU.
     setAwake(isAwake) {

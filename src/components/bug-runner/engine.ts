@@ -348,6 +348,13 @@ export function createEngine(canvas: HTMLCanvasElement, events: IArcadeEvents) {
     ctx.fillText(coffeeText, FIELD_W - 8, 8)
   }
 
+  function jump() {
+    if (!player.onGround || !player.alive) return
+    player.vy = JUMP_VELOCITY
+    player.onGround = false
+    events.onSound('jump')
+  }
+
   const arcade = createArcadeLoop({
     keyMap: {
       Space: 'jump',
@@ -362,10 +369,16 @@ export function createEngine(canvas: HTMLCanvasElement, events: IArcadeEvents) {
     update,
     render,
     onPress(action) {
-      if (action !== 'jump' || !player.onGround || !player.alive) return
-      player.vy = JUMP_VELOCITY
-      player.onGround = false
-      events.onSound('jump')
+      if (action === 'jump') jump()
+    },
+    // Touching the field is the jump button: press to jump, hold to go higher, lift to cut it short.
+    pointer(_x, _y, phase) {
+      if (phase === 'down') {
+        if (!keys.jump) jump()
+        keys.jump = true
+      } else if (phase === 'up') {
+        keys.jump = false
+      }
     },
   })
 

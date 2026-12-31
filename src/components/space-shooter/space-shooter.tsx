@@ -39,6 +39,7 @@ export default function SpaceShooter(props: { isActive: boolean }) {
       title={TITLE}
       startHint="press enter to launch"
       overTitle="game over"
+      touchHint="drag to fly; it fires on its own"
       controls={CONTROLS}
     />
   )

@@ -7,6 +7,7 @@ import BrowserContent from '@/sections/hasan-os/browser-content'
 import PhoneScreen from '@/sections/hasan-os/phone-screen'
 import AboutCode from '@/sections/hasan-os/about-code'
 import ContactForm from '@/sections/hasan-os/contact-form'
+import MobileGames from '@/sections/hasan-os/mobile-games'
 import Terminal from '@/sections/hasan-os/terminal'
 
 function Panel(props: { id: string; title: string; children: React.ReactNode; className?: string }) {
@@ -97,6 +98,10 @@ export default function HasanOsMobile() {
 
         <Panel id="about" title="about.ts" className="max-h-[500px]">
           <AboutCode />
+        </Panel>
+
+        <Panel id="games" title="games — arcade">
+          <MobileGames />
         </Panel>
 
         <Panel id="contact" title="new message — mail">

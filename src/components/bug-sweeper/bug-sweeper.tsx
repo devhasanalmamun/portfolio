@@ -1,10 +1,11 @@
 'use client'
 
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Bug, Flag, X } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Bug, Flag, Pickaxe, X } from 'lucide-react'
 import { memo, useState } from 'react'
 
 import useBugSweeper, { BUG_SWEEPER_KEY, CellState, Phase } from '@/components/bug-sweeper/use-bug-sweeper'
 import { KeyCap, ScorePanel } from '@/components/games/game-panels'
+import GameLayout, { TouchBar, TouchButton, useGameVariant } from '@/components/games/game-layout'
 import UsernameDialog from '@/components/games/username-dialog'
 import usePlayerName from '@/components/games/use-player-name'
 import StartOverlay from '@/components/games/start-overlay'
@@ -61,116 +62,132 @@ const Cell = memo(function Cell(props: ICellProps) {
 export default function BugSweeper(props: { isActive: boolean }) {
   const player = usePlayerName(BUG_SWEEPER_KEY)
   const [refreshKey, setRefreshKey] = useState(0)
+  const isTouch = useGameVariant() === 'touch'
+  // A phone has no right-click, so a toggle decides what a tap does. Android's long-press still flags directly.
+  const [isFlagMode, setIsFlagMode] = useState(false)
   const game = useBugSweeper({
     playerName: player.name,
     isActive: props.isActive,
     onScoreSaved: () => setRefreshKey((key) => key + 1),
   })
 
-  return (
-    <div className="flex gap-5 p-5 text-os-fg">
-      {/* Board */}
-      <div className="relative flex h-[392px] w-[302px] flex-col self-start overflow-hidden rounded-lg border border-os-line bg-os-wall">
-        <div className="flex h-9 shrink-0 items-center gap-3 border-b border-os-line/70 px-3 text-xs text-os-dim">
-          <span>
-            board <span className="text-os-fg tabular-nums">{game.board}</span>
-          </span>
-          <span className="flex items-center gap-1">
-            <Flag className="size-3 text-os-peach" aria-hidden />
-            <span className="text-os-fg tabular-nums">{game.flagsLeft}</span>
-          </span>
-          <span className="flex items-center gap-1">
-            <Bug className="size-3 text-os-coral" aria-hidden />
-            <span className="tabular-nums">{game.bugs}</span>
-          </span>
-          <span
-            ref={game.timerTextRef}
-            className="ml-auto font-os-display text-base font-bold text-os-mint tabular-nums"
-          >
-            0s
-          </span>
-        </div>
+  const sweeperTouch = (
+    <TouchBar hint={isFlagMode ? 'tap to flag' : 'tap to open'}>
+      <div className="flex gap-1.5">
+        <TouchButton label="Open cells" isActive={!isFlagMode} onPress={() => setIsFlagMode(false)}>
+          <Pickaxe aria-hidden /> open
+        </TouchButton>
+        <TouchButton label="Place flags" isActive={isFlagMode} onPress={() => setIsFlagMode(true)}>
+          <Flag aria-hidden /> flag
+        </TouchButton>
+      </div>
+    </TouchBar>
+  )
 
-        <div className="grid flex-1 grid-cols-10 content-center justify-center gap-px px-2.5">
-          {game.cells.map((cell, index) => (
-            <Cell
-              key={index}
-              index={index}
-              state={cell.state}
-              bug={cell.bug}
-              near={cell.near}
-              phase={game.phase}
-              isExploded={game.exploded === index}
-              isCursor={game.cursor === index}
-              onReveal={game.clickCell}
-              onFlag={game.flagCell}
-            />
-          ))}
-        </div>
+  const board = (
+    <div className="relative flex h-[392px] w-[302px] flex-col self-start overflow-hidden rounded-lg border border-os-line bg-os-wall">
+      <div className="flex h-9 shrink-0 items-center gap-3 border-b border-os-line/70 px-3 text-xs text-os-dim">
+        <span>
+          board <span className="text-os-fg tabular-nums">{game.board}</span>
+        </span>
+        <span className="flex items-center gap-1">
+          <Flag className="size-3 text-os-peach" aria-hidden />
+          <span className="text-os-fg tabular-nums">{game.flagsLeft}</span>
+        </span>
+        <span className="flex items-center gap-1">
+          <Bug className="size-3 text-os-coral" aria-hidden />
+          <span className="tabular-nums">{game.bugs}</span>
+        </span>
+        <span ref={game.timerTextRef} className="ml-auto font-os-display text-base font-bold text-os-mint tabular-nums">
+          0s
+        </span>
+      </div>
 
-        {game.phase !== 'playing' && (
-          <div
-            className={cn(
-              'pointer-events-none absolute inset-0 grid place-items-center text-center',
-              // Over: a light veil, so the revealed bugs stay readable behind the message.
-              game.phase === 'over' ? 'bg-os-wall/45' : 'bg-os-wall/75',
+      <div className="grid flex-1 grid-cols-10 content-center justify-center gap-px px-2.5">
+        {game.cells.map((cell, index) => (
+          <Cell
+            key={index}
+            index={index}
+            state={cell.state}
+            bug={cell.bug}
+            near={cell.near}
+            phase={game.phase}
+            isExploded={game.exploded === index}
+            isCursor={game.cursor === index}
+            onReveal={isFlagMode ? game.flagCell : game.clickCell}
+            onFlag={game.flagCell}
+          />
+        ))}
+      </div>
+
+      {game.phase !== 'playing' && (
+        <div
+          className={cn(
+            'pointer-events-none absolute inset-0 grid place-items-center text-center',
+            // Over: a light veil, so the revealed bugs stay readable behind the message.
+            game.phase === 'over' ? 'bg-os-wall/45' : 'bg-os-wall/75',
+          )}
+        >
+          <div className="-mt-16 space-y-2 rounded-lg px-4 py-3 [text-shadow:0_2px_10px_rgba(1,18,33,0.9)]">
+            {game.phase === 'idle' && (
+              <>
+                <p className="font-os-display text-3xl font-extrabold tracking-tight text-os-fg">
+                  BUG
+                  <br />
+                  SWEEPER<span className="text-os-peach">.</span>
+                </p>
+                <p className="text-xs text-os-dim">
+                  {player.name ? 'clear the board without touching a bug' : 'enter a name to play'}
+                </p>
+              </>
             )}
-          >
-            <div className="-mt-16 space-y-2 rounded-lg px-4 py-3 [text-shadow:0_2px_10px_rgba(1,18,33,0.9)]">
-              {game.phase === 'idle' && (
-                <>
-                  <p className="font-os-display text-3xl font-extrabold tracking-tight text-os-fg">
-                    BUG
-                    <br />
-                    SWEEPER<span className="text-os-peach">.</span>
-                  </p>
-                  <p className="text-xs text-os-dim">
-                    {player.name ? 'clear the board without touching a bug' : 'enter a name to play'}
-                  </p>
-                </>
-              )}
-              {game.phase === 'paused' && (
-                <>
-                  <p className="font-os-display text-2xl font-extrabold text-os-fg">paused</p>
-                  <p className="text-xs text-os-dim">press P to resume</p>
-                </>
-              )}
-              {game.phase === 'over' && (
-                <>
-                  <p className="font-os-display text-2xl font-extrabold text-os-coral">bug found</p>
-                  <p className="text-xs text-os-fg">
-                    score <span className="text-os-peach tabular-nums">{game.score}</span> · board{' '}
-                    <span className="tabular-nums">{game.board}</span> · enter to retry
-                  </p>
-                </>
-              )}
-            </div>
+            {game.phase === 'paused' && (
+              <>
+                <p className="font-os-display text-2xl font-extrabold text-os-fg">paused</p>
+                <p className="text-xs text-os-dim">{isTouch ? 'tap resume to carry on' : 'press P to resume'}</p>
+              </>
+            )}
+            {game.phase === 'over' && (
+              <>
+                <p className="font-os-display text-2xl font-extrabold text-os-coral">bug found</p>
+                <p className="text-xs text-os-fg">
+                  score <span className="text-os-peach tabular-nums">{game.score}</span> · board{' '}
+                  <span className="tabular-nums">{game.board}</span>
+                  {isTouch ? '' : ' · enter to retry'}
+                </p>
+              </>
+            )}
           </div>
-        )}
+        </div>
+      )}
 
-        {player.name && game.phase !== 'playing' && (
-          <StartOverlay
-            label={game.phase === 'paused' ? 'resume' : game.phase === 'over' ? 'play again' : 'start game'}
-            onStart={game.phase === 'paused' ? game.resume : game.start}
-          />
-        )}
-        {!player.name && (
-          <UsernameDialog
-            usernameInput={player.input}
-            onSave={player.save}
-            onUsernameInputChange={player.setInput}
-            errorMessage={player.error}
-          />
-        )}
-      </div>
-
-      {/* Side panel */}
-      <div className="flex w-[220px] flex-col gap-3">
-        <ControlsHint />
-        <Leaderboard gameKey={BUG_SWEEPER_KEY} refreshKey={refreshKey} isGameRunning={game.phase === 'playing'} />
-        <ScorePanel name={player.name} score={game.score} />
-      </div>
+      {player.name && game.phase !== 'playing' && (
+        <StartOverlay
+          label={game.phase === 'paused' ? 'resume' : game.phase === 'over' ? 'play again' : 'start game'}
+          onStart={game.phase === 'paused' ? game.resume : game.start}
+        />
+      )}
+      {!player.name && (
+        <UsernameDialog
+          usernameInput={player.input}
+          onSave={player.save}
+          onUsernameInputChange={player.setInput}
+          errorMessage={player.error}
+        />
+      )}
     </div>
+  )
+
+  return (
+    <GameLayout
+      board={board}
+      controls={<ControlsHint />}
+      touch={sweeperTouch}
+      leaderboard={
+        <Leaderboard gameKey={BUG_SWEEPER_KEY} refreshKey={refreshKey} isGameRunning={game.phase === 'playing'} />
+      }
+      score={<ScorePanel name={player.name} score={game.score} />}
+    />
   )
 }
 

@@ -1,8 +1,10 @@
 'use client'
 
+import { Pause } from 'lucide-react'
 import { ReactNode, useEffect, useRef, useState } from 'react'
 
-import { ArcadeState, CreateArcadeEngine, IArcadeEngine } from '@/components/games/arcade'
+import GameLayout, { capturePointer, TouchBar, TouchButton, useGameVariant } from '@/components/games/game-layout'
+import { ArcadeState, CreateArcadeEngine, IArcadeEngine, PointerPhase } from '@/components/games/arcade'
 import { isTypingTarget, ScorePanel } from '@/components/games/game-panels'
 import { updateOrSaveScore } from '@/services/service-leaderboard'
 import UsernameDialog from '@/components/games/username-dialog'
@@ -24,6 +26,9 @@ interface IProps {
   startHint: string
   overTitle: string
   controls: ReactNode
+  // On a phone: a line of help under the board, and optional buttons that press the game's keys.
+  touchHint: string
+  touchButtons?: { label: ReactNode; code: string; className?: string }[]
 }
 
 // The React side of every canvas game: the engine owns the canvas and the frame loop, and this shell owns the
@@ -35,6 +40,7 @@ export default function CanvasGame(props: IProps) {
   const [score, setScore] = useState(0)
   const [refreshKey, setRefreshKey] = useState(0)
   const player = usePlayerName(props.gameKey)
+  const isTouch = useGameVariant() === 'touch'
 
   // The engine is created once; these refs give its callbacks and the key handler the latest values.
   const nameRef = useRef(player.name)
@@ -109,75 +115,111 @@ export default function CanvasGame(props: IProps) {
     }
   }, [])
 
-  function onPointer(event: React.PointerEvent<HTMLCanvasElement>, isDown: boolean) {
+  function onPointer(event: React.PointerEvent<HTMLCanvasElement>, phase: PointerPhase) {
     const engine = engineRef.current
     if (!engine?.pointer) return
+    // Captured, so a finger that slides off the canvas keeps steering and its release still arrives.
+    if (phase === 'down') capturePointer(event)
     const rect = event.currentTarget.getBoundingClientRect()
-    engine.pointer(((event.clientX - rect.left) / rect.width) * width, isDown)
+    const x = ((event.clientX - rect.left) / rect.width) * width
+    const y = ((event.clientY - rect.top) / rect.height) * props.height
+    engine.pointer(x, y, phase)
   }
 
-  return (
-    <div className="flex gap-5 p-5 text-os-fg">
-      {/* Board */}
-      <div className="relative self-start overflow-hidden rounded-lg border border-os-line">
-        <canvas
-          ref={canvasRef}
-          style={{ width: props.width, height: props.height }}
-          className="block touch-none [image-rendering:pixelated]"
-          aria-label={props.label}
-          onPointerMove={(event) => onPointer(event, false)}
-          onPointerDown={(event) => onPointer(event, true)}
-        />
+  const board = (
+    <div className="relative self-start overflow-hidden rounded-lg border border-os-line">
+      <canvas
+        ref={canvasRef}
+        style={{ width: props.width, height: props.height }}
+        className="block touch-none select-none [-webkit-touch-callout:none] [image-rendering:pixelated]"
+        aria-label={props.label}
+        onPointerDown={(event) => onPointer(event, 'down')}
+        onPointerMove={(event) => onPointer(event, 'move')}
+        onPointerUp={(event) => onPointer(event, 'up')}
+        onPointerCancel={(event) => onPointer(event, 'up')}
+        onContextMenu={(event) => event.preventDefault()}
+      />
 
-        {state !== 'playing' && (
-          <div className="pointer-events-none absolute inset-0 grid place-items-center bg-os-wall/65 text-center">
-            <div className="-mt-16 space-y-2">
-              {state === 'idle' && (
-                <>
-                  <p className="font-os-display text-3xl font-extrabold tracking-tight text-os-fg">{props.title}</p>
-                  <p className="text-xs text-os-dim">{player.name ? props.startHint : 'enter a name to play'}</p>
-                </>
-              )}
-              {state === 'paused' && (
-                <>
-                  <p className="font-os-display text-2xl font-extrabold text-os-fg">paused</p>
-                  <p className="text-xs text-os-dim">press P to resume</p>
-                </>
-              )}
-              {state === 'over' && (
-                <>
-                  <p className="font-os-display text-2xl font-extrabold text-os-coral">{props.overTitle}</p>
-                  <p className="text-xs text-os-dim">
-                    score <span className="text-os-peach tabular-nums">{score}</span> · enter to retry
-                  </p>
-                </>
-              )}
-            </div>
+      {state !== 'playing' && (
+        <div className="pointer-events-none absolute inset-0 grid place-items-center bg-os-wall/65 text-center">
+          <div className="-mt-16 space-y-2">
+            {state === 'idle' && (
+              <>
+                <p className="font-os-display text-3xl font-extrabold tracking-tight text-os-fg">{props.title}</p>
+                <p className="text-xs text-os-dim">
+                  {player.name ? (isTouch ? props.touchHint : props.startHint) : 'enter a name to play'}
+                </p>
+              </>
+            )}
+            {state === 'paused' && (
+              <>
+                <p className="font-os-display text-2xl font-extrabold text-os-fg">paused</p>
+                <p className="text-xs text-os-dim">{isTouch ? 'tap resume to carry on' : 'press P to resume'}</p>
+              </>
+            )}
+            {state === 'over' && (
+              <>
+                <p className="font-os-display text-2xl font-extrabold text-os-coral">{props.overTitle}</p>
+                <p className="text-xs text-os-dim">
+                  score <span className="text-os-peach tabular-nums">{score}</span>
+                  {isTouch ? '' : ' · enter to retry'}
+                </p>
+              </>
+            )}
           </div>
-        )}
+        </div>
+      )}
 
-        {player.name && state !== 'playing' && (
-          <StartOverlay
-            label={state === 'paused' ? 'resume' : state === 'over' ? 'play again' : 'start game'}
-            onStart={() => (state === 'paused' ? engineRef.current?.resume() : engineRef.current?.start())}
-          />
-        )}
-        {!player.name && (
-          <UsernameDialog
-            usernameInput={player.input}
-            onSave={player.save}
-            onUsernameInputChange={player.setInput}
-            errorMessage={player.error}
-          />
-        )}
-      </div>
-
-      {/* Side panel */}
-      <div className="flex w-[220px] flex-col gap-3">
-        {props.controls}
-        <Leaderboard gameKey={props.gameKey} refreshKey={refreshKey} isGameRunning={state === 'playing'} />
-        <ScorePanel name={player.name} score={score} />
-      </div>
+      {player.name && state !== 'playing' && (
+        <StartOverlay
+          label={state === 'paused' ? 'resume' : state === 'over' ? 'play again' : 'start game'}
+          onStart={() => (state === 'paused' ? engineRef.current?.resume() : engineRef.current?.start())}
+        />
+      )}
+      {!player.name && (
+        <UsernameDialog
+          usernameInput={player.input}
+          onSave={player.save}
+          onUsernameInputChange={player.setInput}
+          errorMessage={player.error}
+        />
+      )}
     </div>
+  )
+
+  const touch = (
+    <div className="space-y-2">
+      <TouchBar hint={props.touchHint}>
+        {state === 'playing' && (
+          <TouchButton label="Pause" className="w-11 px-0" onPress={() => engineRef.current?.pause()}>
+            <Pause aria-hidden />
+          </TouchButton>
+        )}
+      </TouchBar>
+      {props.touchButtons && (
+        <div className="flex gap-2">
+          {props.touchButtons.map((button) => (
+            <TouchButton
+              key={button.code}
+              className={button.className ?? 'flex-1'}
+              onPress={() => engineRef.current?.key(button.code, true)}
+              onRelease={() => engineRef.current?.key(button.code, false)}
+            >
+              {button.label}
+            </TouchButton>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+
+  return (
+    <GameLayout
+      board={board}
+      controls={props.controls}
+      touch={touch}
+      leaderboard={<Leaderboard gameKey={props.gameKey} refreshKey={refreshKey} isGameRunning={state === 'playing'} />}
+      score={<ScorePanel name={player.name} score={score} />}
+    />
   )
 }

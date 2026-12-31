@@ -52,7 +52,7 @@ const Prompt = () => (
 )
 
 export default function Terminal(props: IProps) {
-  const { openWindow, openApp, showSite, openGame } = useOs()
+  const { openWindow, openApp, showSite, openGame, openMobileGame } = useOs()
   const [lines, setLines] = useState<ILine[]>([])
   const [input, setInput] = useState('')
   const [isBooting, setIsBooting] = useState(true)
@@ -262,7 +262,12 @@ export default function Terminal(props: IProps) {
         case 'breaker':
         case 'sweeper':
         case 'typer': {
-          if (props.variant === 'mobile') return print(<D>the games need a keyboard. try them on a laptop.</D>)
+          if (props.variant === 'mobile') {
+            if (command === 'typer') return print(<D>typer.exe needs a real keyboard. try it on a laptop.</D>)
+            openMobileGame(command === 'games' ? null : command)
+            reveal('games')
+            return print(<D>{command === 'games' ? 'opening games/… tap one to play' : `opening ${command}.exe…`}</D>)
+          }
           if (command === 'games') {
             openGame(null)
             return print(
@@ -293,8 +298,8 @@ export default function Terminal(props: IProps) {
             <>
               <span className="text-os-violet">android/</span> <span className="text-os-violet">web-work/</span>{' '}
               {/* The wallpapers folder only exists on the desktop layout. */}
-              {props.variant === 'desktop' && <span className="text-os-violet">wallpapers/ games/ </span>}
-              about.ts cv.pdf
+              {props.variant === 'desktop' && <span className="text-os-violet">wallpapers/ </span>}
+              <span className="text-os-violet">games/</span> about.ts cv.pdf
             </>,
           )
         case 'clear':
@@ -317,7 +322,7 @@ export default function Terminal(props: IProps) {
           )
       }
     },
-    [openApp, openGame, openWindow, print, props.variant, reveal, showSite],
+    [openApp, openGame, openMobileGame, openWindow, print, props.variant, reveal, showSite],
   )
 
   // Boot: type a couple of commands so the first screen already says who this is.

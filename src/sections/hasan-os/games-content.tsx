@@ -6,7 +6,9 @@ import { ComponentType, useEffect, useState } from 'react'
 import { findGame, GameId, GAMES, IGame } from '@/sections/hasan-os/games-data'
 import { useOs } from '@/sections/hasan-os/os-context'
 import { OsIcon } from '@/sections/hasan-os/os-icons'
+import { useGameVariant } from '@/components/games/game-layout'
 import { warmUpAudioWhenIdle } from '@/lib/sfx'
+import { cn } from '@/lib/utils'
 
 type GameComponent = ComponentType<{ isActive: boolean }>
 
@@ -23,7 +25,8 @@ const loaders: Record<GameId, () => Promise<{ default: GameComponent }>> = {
 
 type LoadState = { status: 'loading' } | { status: 'ready'; Game: GameComponent } | { status: 'failed' }
 
-function GameLoader(props: { game: IGame; isActive: boolean }) {
+export function GameLoader(props: { game: IGame; isActive: boolean }) {
+  const isTouch = useGameVariant() === 'touch'
   const [state, setState] = useState<LoadState>({ status: 'loading' })
 
   useEffect(() => {
@@ -47,7 +50,12 @@ function GameLoader(props: { game: IGame; isActive: boolean }) {
   if (state.status === 'ready') return <state.Game isActive={props.isActive} />
 
   return (
-    <div className="grid h-[432px] w-[582px] place-items-center p-8 text-center text-sm text-os-dim">
+    <div
+      className={cn(
+        'grid place-items-center p-8 text-center text-sm text-os-dim',
+        isTouch ? 'h-[420px] w-full' : 'h-[432px] w-[582px]',
+      )}
+    >
       {state.status === 'loading' ? (
         `loading ${props.game.file}…`
       ) : (

@@ -1,3 +1,4 @@
+import type { PointerPhase } from '@/components/games/arcade'
 import { buildSprites, ISprite } from '@/components/space-shooter/sprites'
 
 // Canvas engine for the space shooter. Built for a steady frame rate: one requestAnimationFrame loop, every entity in
@@ -169,6 +170,8 @@ export function createEngine(canvas: HTMLCanvasElement, events: IEngineEvents) {
 
   const player = { x: FIELD_W / 2, y: FIELD_H - 40, fireIn: 0, invulnerable: 0, spread: 0, alive: true }
   const keys = { left: false, right: false, up: false, down: false, fire: false }
+  // Touch: the ship follows the finger's movement from where it went down (never jumps under it), and fires while held.
+  const drag = { active: false, fingerX: 0, fingerY: 0, shipX: 0, shipY: 0, toX: 0, toY: 0 }
 
   // HUD strings are rebuilt only when their value changes, not every frame.
   let scoreText = 'SCORE 000000'
@@ -368,17 +371,16 @@ export function createEngine(canvas: HTMLCanvasElement, events: IEngineEvents) {
     // Diagonals are normalised so they aren't faster than straight lines.
     const length = dx && dy ? Math.SQRT1_2 : 1
     const half = sprites.player.w / 2
-    player.x = Math.min(FIELD_W - half, Math.max(half, player.x + dx * length * PLAYER_SPEED * dt))
-    player.y = Math.min(
-      FIELD_H - sprites.player.h / 2 - 6,
-      Math.max(HUD_H + sprites.player.h / 2, player.y + dy * length * PLAYER_SPEED * dt),
-    )
+    const nextX = drag.active ? drag.toX : player.x + dx * length * PLAYER_SPEED * dt
+    const nextY = drag.active ? drag.toY : player.y + dy * length * PLAYER_SPEED * dt
+    player.x = Math.min(FIELD_W - half, Math.max(half, nextX))
+    player.y = Math.min(FIELD_H - sprites.player.h / 2 - 6, Math.max(HUD_H + sprites.player.h / 2, nextY))
 
     player.invulnerable = Math.max(0, player.invulnerable - dt)
     player.spread = Math.max(0, player.spread - dt)
     player.fireIn -= dt
 
-    if (keys.fire && player.fireIn <= 0) {
+    if ((keys.fire || drag.active) && player.fireIn <= 0) {
       player.fireIn = PLAYER_FIRE_EVERY
       const noseY = player.y - sprites.player.h / 2
       fire(playerBullets, player.x, noseY, 0, -PLAYER_BULLET_SPEED)
@@ -729,6 +731,7 @@ export function createEngine(canvas: HTMLCanvasElement, events: IEngineEvents) {
 
   function releaseKeys() {
     keys.left = keys.right = keys.up = keys.down = keys.fire = false
+    drag.active = false
   }
 
   run() // the idle starfield behind the start screen
@@ -760,6 +763,19 @@ export function createEngine(canvas: HTMLCanvasElement, events: IEngineEvents) {
       if (!action) return false
       keys[action] = isDown
       return true
+    },
+    pointer(x: number, y: number, phase: PointerPhase) {
+      if (phase === 'up') {
+        drag.active = false
+        return
+      }
+      if (state !== 'playing') return
+      if (phase === 'down') {
+        Object.assign(drag, { active: true, fingerX: x, fingerY: y, shipX: player.x, shipY: player.y })
+      }
+      if (!drag.active) return
+      drag.toX = drag.shipX + (x - drag.fingerX)
+      drag.toY = drag.shipY + (y - drag.fingerY)
     },
     // Asleep when the window is minimized or another window has focus: a running game pauses, and the idle starfield
     // stops drawing, so a games window left open in the background uses no CPU.

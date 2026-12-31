@@ -36,6 +36,7 @@ export default function BrickBreaker(props: { isActive: boolean }) {
       title={TITLE}
       startHint="press enter to play"
       overTitle="game over"
+      touchHint="drag to steer, tap to launch"
       controls={CONTROLS}
     />
   )

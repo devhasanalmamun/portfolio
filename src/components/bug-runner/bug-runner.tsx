@@ -16,6 +16,27 @@ const CONTROLS = (
   />
 )
 
+const TOUCH_BUTTONS = [
+  {
+    code: 'ArrowDown',
+    label: (
+      <>
+        <ArrowDown aria-hidden /> duck
+      </>
+    ),
+    className: 'w-28',
+  },
+  {
+    code: 'Space',
+    label: (
+      <>
+        <ArrowUp aria-hidden /> jump
+      </>
+    ),
+    className: 'flex-1',
+  },
+]
+
 const TITLE = (
   <>
     BUG
@@ -37,6 +58,8 @@ export default function BugRunner(props: { isActive: boolean }) {
       startHint="press enter to run"
       overTitle="crashed"
       controls={CONTROLS}
+      touchHint="tap or hold to jump higher"
+      touchButtons={TOUCH_BUTTONS}
     />
   )
 }

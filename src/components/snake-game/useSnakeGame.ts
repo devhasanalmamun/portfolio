@@ -20,6 +20,8 @@ function getRandomDirection(): Direction {
   return directions[Math.floor(Math.random() * directions.length)]
 }
 
+const OPPOSITE: Record<Direction, Direction> = { UP: 'DOWN', DOWN: 'UP', LEFT: 'RIGHT', RIGHT: 'LEFT' }
+
 const INITIAL_SNAKE: Point[] = [{ x: Math.floor(COLS / 2), y: Math.floor(ROWS / 2) }]
 
 interface IOptions {
@@ -64,6 +66,17 @@ export default function useSnakeGame(options: IOptions) {
     setFood(newFood)
     setIsRunning(true)
     setScore(0)
+  }
+
+  // Turning straight back into the neck would end the run on the spot, so that one turn is ignored. The check is
+  // against the way the head last moved, not the queued direction, so two quick turns in one tick can't do it either.
+  function steer(next: Direction) {
+    const [head, neck] = snakeRef.current
+    if (neck) {
+      const moved: Direction = head.x > neck.x ? 'RIGHT' : head.x < neck.x ? 'LEFT' : head.y > neck.y ? 'DOWN' : 'UP'
+      if (next === OPPOSITE[moved]) return
+    }
+    directionRef.current = next
   }
 
   function getNextHead(head: Point, dir: Direction) {
@@ -167,7 +180,8 @@ export default function useSnakeGame(options: IOptions) {
       // If the key is not in the map, return
       if (!next) return
 
-      directionRef.current = next
+      event.preventDefault()
+      steer(next)
     }
 
     window.addEventListener('keydown', handleKey)
@@ -180,6 +194,7 @@ export default function useSnakeGame(options: IOptions) {
     score,
     isRunning,
     startGame,
+    steer,
     previousSnake: previousSnakeRef.current,
     lastTick: lastTickRef.current,
   }
