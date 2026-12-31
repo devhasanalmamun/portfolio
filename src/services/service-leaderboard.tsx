@@ -37,12 +37,14 @@ async function getLeaderboard(
   }
 }
 
-async function updateOrSaveScore(gameKey: GameKey, playerName: string, score: number) {
-  console.log(score)
+async function updateOrSaveScore(gameKey: GameKey, playerName: string, rawScore: number) {
   const normalizedPlayerName = normalizeName(playerName)
 
   if (!normalizedPlayerName) throw new Error('Player name is required')
-  if (!Number.isFinite(score)) throw new Error('Score must be a valid number')
+  if (!Number.isFinite(rawScore)) throw new Error('Score must be a valid number')
+
+  // The score column is a bigint; a fractional value would be rejected outright.
+  const score = Math.max(0, Math.round(rawScore))
 
   try {
     // First, check if the user already exists for this game
